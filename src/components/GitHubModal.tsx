@@ -82,12 +82,12 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 font-burmese animate-fade-in">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#DFD1BF] flex flex-col max-h-[92vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 font-burmese animate-fade-in">
+      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 bg-gradient-to-r from-[#1C0F08] via-[#2D160D] to-[#180C06] text-white flex items-center justify-between border-b border-[#4A2E19]">
+        <div className="px-5 py-4 bg-gradient-to-r from-[#0B1917] via-[#102622] to-[#0F172A] text-white flex items-center justify-between border-b border-emerald-950">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-white/10 rounded-xl border border-white/20">
+            <div className="p-2 bg-white/10 rounded-xl border border-white/15">
               <Github className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -95,18 +95,18 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                 <h2 className="text-base sm:text-lg font-bold text-white">
                   ဖုန်းဖြင့် Website ပြုလုပ်/လွှင့်တင်နည်း
                 </h2>
-                <span className="text-[10px] bg-[#8B5A2B] text-[#FDEBD0] px-2 py-0.5 rounded-full font-sans">
+                <span className="text-[10px] bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-md border border-emerald-400/25 font-sans">
                   Mobile Guide
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-[#D9C4AC]">
+              <p className="text-[11px] sm:text-xs text-slate-300">
                 ကွန်ပျူတာမလိုဘဲ ဖုန်းထဲမှ အလွယ်ဆုံး Website လုပ်နည်းနှင့် လွှင့်တင်နည်း
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#D9C4AC] hover:text-white hover:bg-white/10"
+            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -114,13 +114,13 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Tab Selector: Mobile vs PC */}
-        <div className="bg-[#FAF7F2] p-1.5 border-b border-[#E8DEC9] flex gap-2">
+        <div className="bg-slate-50 p-1.5 border-b border-slate-200 flex gap-2">
           <button
             onClick={() => setActiveTab('mobile')}
             className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
               activeTab === 'mobile'
-                ? 'bg-[#8B5A2B] text-white shadow'
-                : 'text-[#664E3D] hover:bg-white/60'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-slate-600 hover:bg-white/80'
             }`}
           >
             <Smartphone className="w-4 h-4" />
@@ -131,8 +131,8 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
             onClick={() => setActiveTab('pc')}
             className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
               activeTab === 'pc'
-                ? 'bg-[#8B5A2B] text-white shadow'
-                : 'text-[#664E3D] hover:bg-white/60'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-slate-600 hover:bg-white/80'
             }`}
           >
             <Laptop className="w-4 h-4" />
@@ -141,28 +141,28 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Content Area */}
-        <div className="overflow-y-auto p-5 sm:p-6 space-y-5 flex-1 text-[#2C1810]">
+        <div className="overflow-y-auto p-5 sm:p-6 space-y-5 flex-1 text-slate-900">
           {activeTab === 'mobile' ? (
             /* MOBILE TAB CONTENT */
             <div className="space-y-4">
               {/* Box 1: Good News - Website is already live! */}
-              <div className="bg-gradient-to-br from-[#EAF7EE] to-[#D5EFE0] p-4 rounded-2xl border border-[#BDE5CB] shadow-sm">
-                <div className="flex items-center gap-2 text-[#155724] font-bold text-sm mb-1.5">
-                  <Globe className="w-4 h-4 text-[#22C55E]" />
+              <div className="bg-gradient-to-br from-emerald-50 to-teal-50/70 p-4 rounded-2xl border border-emerald-200 shadow-sm">
+                <div className="flex items-center gap-2 text-emerald-900 font-bold text-sm mb-1.5">
+                  <Globe className="w-4 h-4 text-emerald-600" />
                   <span>သတင်းကောင်း! သင့် Website သည် အခုချက်ချင်း အင်တာနက်ပေါ်တွင် Live လွှင့်တင်ပြီး ဖြစ်ပါသည်</span>
                 </div>
-                <p className="text-xs text-[#285E39] leading-relaxed mb-3">
+                <p className="text-xs text-emerald-800 leading-relaxed mb-3">
                   ကွန်ပျူတာ သို့မဟုတ် Terminal မလိုဘဲ အောက်ပါ Live Link ကို ဖုန်းထဲမှ တိုက်ရိုက်ကူးယူ၍ မည်သူမဆို
                   အင်တာနက် browser ဖြင့် ချက်ချင်း ဝင်ရောက်ကြည့်ရှုနိုင်ပါပြီ။
                 </p>
 
-                <div className="bg-white p-2.5 rounded-xl border border-[#C3E6CB] flex items-center justify-between gap-2 mb-2">
-                  <div className="text-xs text-[#155724] font-mono truncate select-all">
+                <div className="bg-white p-2.5 rounded-xl border border-emerald-200 flex items-center justify-between gap-2 mb-2">
+                  <div className="text-xs text-emerald-900 font-mono truncate select-all">
                     {liveAppUrl}
                   </div>
                   <button
                     onClick={handleCopyLink}
-                    className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-[#2E7D4E] hover:bg-[#23633E] text-white rounded-lg text-xs font-semibold shadow-sm transition-all"
+                    className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-all"
                   >
                     {copiedLink ? (
                       <>
@@ -181,41 +181,41 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                 <div className="flex gap-2">
                   <button
                     onClick={handleShareWhatsApp}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-[#1B3F2B] hover:bg-[#153423] text-white rounded-xl text-xs font-semibold shadow-sm transition-all"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-[#0B1917] hover:bg-emerald-950 text-white rounded-xl text-xs font-semibold shadow-sm transition-all"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#4ADE80]" />
+                    <MessageCircle className="w-4 h-4 text-emerald-400" />
                     <span>WhatsApp သို့ လင့်ခ်ပို့မည်</span>
                   </button>
                   <button
                     onClick={handleCopyLink}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-white hover:bg-[#FAF7F2] text-[#2C1810] border border-[#C3E6CB] rounded-xl text-xs font-semibold transition-all"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 rounded-xl text-xs font-semibold transition-all"
                   >
-                    <Share2 className="w-4 h-4 text-[#8B5A2B]" />
+                    <Share2 className="w-4 h-4 text-emerald-700" />
                     <span>Facebook / Viber သို့ Share ရန်</span>
                   </button>
                 </div>
               </div>
 
               {/* Box 2: If they really want GitHub repository using phone */}
-              <div className="bg-white p-4 rounded-2xl border border-[#DFD1BF] shadow-sm space-y-3">
-                <div className="flex items-center gap-2 font-bold text-sm text-[#3B2211]">
-                  <Github className="w-4 h-4 text-[#8B5A2B]" />
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div className="flex items-center gap-2 font-bold text-sm text-slate-900">
+                  <Github className="w-4 h-4 text-emerald-700" />
                   <span>ဖုန်း browser ဖြင့် GitHub ပေါ်တင်လိုပါက ပြုလုပ်နည်း (၃ ဆင့်)</span>
                 </div>
 
-                <div className="space-y-3 text-xs text-[#664E3D]">
-                  <div className="bg-[#FAF7F2] p-3 rounded-xl border border-[#EDE2D2] flex gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[#8B5A2B] text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
+                <div className="space-y-3 text-xs text-slate-600">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex gap-2.5">
+                    <span className="w-5 h-5 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
                       ၁
                     </span>
                     <div>
-                      <strong className="text-[#3B2211] block mb-0.5">GitHub တွင် Desktop Mode ပြောင်းပါ:</strong>
+                      <strong className="text-slate-900 block mb-0.5">GitHub တွင် Desktop Mode ပြောင်းပါ:</strong>
                       ဖုန်း Chrome Browser တွင်{' '}
                       <a
                         href="https://github.com"
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#8B5A2B] font-bold underline"
+                        className="text-emerald-700 font-bold underline"
                       >
                         github.com
                       </a>{' '}
@@ -223,22 +223,22 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                     </div>
                   </div>
 
-                  <div className="bg-[#FAF7F2] p-3 rounded-xl border border-[#EDE2D2] flex gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[#8B5A2B] text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex gap-2.5">
+                    <span className="w-5 h-5 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
                       ၂
                     </span>
                     <div>
-                      <strong className="text-[#3B2211] block mb-0.5">Repository အသစ် ဖွင့်ပါ:</strong>
+                      <strong className="text-slate-900 block mb-0.5">Repository အသစ် ဖွင့်ပါ:</strong>
                       အပေါ်ညာဘက်ရှိ <strong>"+"</strong> icon ကိုနှိပ်ပြီး <strong>"New repository"</strong> ကို နှိပ်ပါ။ နာမည်ပေးပြီး <strong>Create</strong> နှိပ်ပါ။
                     </div>
                   </div>
 
-                  <div className="bg-[#FAF7F2] p-3 rounded-xl border border-[#EDE2D2] flex gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[#8B5A2B] text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex gap-2.5">
+                    <span className="w-5 h-5 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
                       ၃
                     </span>
                     <div>
-                      <strong className="text-[#3B2211] block mb-0.5">ဖုန်းထဲမှ ဖိုင်များကို တိုက်ရိုက်တင်ပါ (Upload files):</strong>
+                      <strong className="text-slate-900 block mb-0.5">ဖုန်းထဲမှ ဖိုင်များကို တိုက်ရိုက်တင်ပါ (Upload files):</strong>
                       ကုဒ်ရိုက်စရာမလိုဘဲ <strong>"uploading an existing file"</strong> ခလုတ်ကို နှိပ်ပြီး ဖုန်းထဲမှ ဖိုင်များကို ရွေးချယ်တင်သွင်းနိုင်ပါသည်။
                     </div>
                   </div>
@@ -246,9 +246,9 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
               </div>
 
               {/* Box 3: What website do you want to build on phone? */}
-              <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#D9C4AC] text-xs text-[#543F31] space-y-1.5">
-                <div className="font-bold text-[#8B5A2B] flex items-center gap-1.5 text-xs sm:text-sm">
-                  <HelpCircle className="w-4 h-4" /> သင် ဖုန်းထဲတွင် မည်သို့သော Website မျိုး ဖန်တီးလိုပါသလဲ?
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                <div className="font-bold text-emerald-800 flex items-center gap-1.5 text-xs sm:text-sm">
+                  <HelpCircle className="w-4 h-4 text-emerald-600" /> သင် ဖုန်းထဲတွင် မည်သို့သော Website မျိုး ဖန်တီးလိုပါသလဲ?
                 </div>
                 <p>
                   • အကယ်၍ ဤ <strong>Islamic Research Academy (အစ္စလာမ့် သုတေသန အကယ်ဒမီ)</strong> ဝဘ်ဆိုက်တွင် ပြင်ဆင်လိုသည့် အချက်များ၊ စာတမ်းအသစ်၊ ပုံစံဒီဇိုင်းများ ရှိပါက ကျွန်ုပ်အား ဖုန်းထဲမှ စာရိုက်၍ တိုက်ရိုက် ပြောပြနိုင်ပါသည်။
@@ -261,12 +261,12 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
           ) : (
             /* PC / TERMINAL TAB CONTENT */
             <div className="space-y-4">
-              <div className="bg-[#FAF7F2] p-3 rounded-xl border border-[#E8DEC9] text-xs text-[#664E3D]">
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-600">
                 ကွန်ပျူတာ သို့မဟုတ် VS Code ဖြင့် GitHub သို့ Push လုပ်လိုပါက အောက်ပါ Command များကို သုံးနိုင်ပါသည်:
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#664E3D] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   GitHub Username:
                 </label>
                 <input
@@ -274,16 +274,16 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                   value={githubUsername}
                   onChange={(e) => setGithubUsername(e.target.value.trim())}
                   placeholder="ဥပမာ: my-username"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-[#D9C8B4] font-mono focus:outline-none focus:border-[#8B5A2B]"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-emerald-600"
                 />
               </div>
 
-              <div className="bg-[#1C120C] text-[#F3E5D0] p-3.5 rounded-xl font-mono text-xs overflow-x-auto space-y-1.5">
+              <div className="bg-slate-950 text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto space-y-1.5 border border-slate-800">
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 mb-2">
-                  <span className="text-[11px] text-[#D9A86B]">Terminal Commands:</span>
+                  <span className="text-[11px] text-emerald-400">Terminal Commands:</span>
                   <button
                     onClick={() => handleCopyCommand(gitCommands.join('\n'), 99)}
-                    className="text-[10px] text-white bg-white/20 hover:bg-white/30 px-2 py-0.5 rounded"
+                    className="text-[10px] text-white bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded"
                   >
                     {copiedCommandIndex === 99 ? 'အားလုံး ကူးယူပြီး ✓' : 'အားလုံး Copy ကူးရန်'}
                   </button>
@@ -293,7 +293,7 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                     <code>{cmd}</code>
                     <button
                       onClick={() => handleCopyCommand(cmd, idx)}
-                      className="opacity-70 group-hover:opacity-100 text-[10px] bg-white/20 hover:bg-white/30 text-white px-2 py-0.5 rounded"
+                      className="opacity-70 group-hover:opacity-100 text-[10px] bg-white/15 hover:bg-white/25 text-white px-2 py-0.5 rounded"
                     >
                       {copiedCommandIndex === idx ? '✓' : 'Copy'}
                     </button>
@@ -302,8 +302,8 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
               </div>
 
               {/* Vercel Deploy Notes */}
-              <div className="bg-[#EEF7FF] p-3 rounded-xl border border-[#BCE1FF] text-xs text-[#0D4B75] space-y-1">
-                <div className="font-bold flex items-center gap-1.5 text-[#0369A1]">
+              <div className="bg-sky-50 p-3 rounded-xl border border-sky-200 text-xs text-sky-900 space-y-1">
+                <div className="font-bold flex items-center gap-1.5 text-sky-800">
                   <Globe className="w-3.5 h-3.5" /> Vercel / Netlify တွင် တင်သွင်းပါက:
                 </div>
                 <p>
@@ -315,13 +315,13 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3.5 bg-[#FAF7F2] border-t border-[#DFD1BF] flex items-center justify-between">
-          <span className="text-xs text-[#7A6253]">
+        <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+          <span className="text-xs text-slate-500">
             Islamic Research Academy
           </span>
           <button
             onClick={onClose}
-            className="px-5 py-2 bg-[#8B5A2B] hover:bg-[#6E421C] text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm"
+            className="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm"
           >
             ပိတ်မည် (Close)
           </button>

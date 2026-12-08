@@ -64,6 +64,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
   const [copiedTelegramPost, setCopiedTelegramPost] = useState(false);
   const [copiedTelegramLinkOnly, setCopiedTelegramLinkOnly] = useState(false);
   const [successBanner, setSuccessBanner] = useState<string | null>(null);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
 
   // Sync initialPaperId when modal opens
   useEffect(() => {
@@ -193,9 +194,11 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
   const handleCreateFromTelegram = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || !newAuthor.trim()) {
-      alert('ကျေးဇူးပြု၍ စာအုပ်အမည်နှင့် စာရေးသူအမည် ထည့်သွင်းပေးပါ');
+      setErrorBanner('ကျေးဇူးပြု၍ စာအုပ်အမည်နှင့် စာရေးသူအမည် ထည့်သွင်းပေးပါ');
+      setTimeout(() => setErrorBanner(null), 4000);
       return;
     }
+    setErrorBanner(null);
 
     const uniqueId = `paper-tg-${Date.now()}`;
     const newPaper: Paper = {
@@ -240,12 +243,12 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-[#DFD1BF] flex flex-col max-h-[92vh] overflow-hidden animate-fade-in font-burmese">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden animate-fade-in font-burmese">
         {/* Header */}
-        <div className="px-5 sm:px-6 py-4 bg-gradient-to-r from-[#006699] via-[#229ED9] to-[#0E5276] text-white flex items-center justify-between shadow-md">
+        <div className="px-5 sm:px-6 py-4 bg-gradient-to-r from-[#0B1917] via-[#0E3347] to-[#0B4F6C] text-white flex items-center justify-between border-b border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-inner">
+            <div className="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center">
               <Send className="w-5 h-5 fill-white text-white" />
             </div>
             <div>
@@ -253,11 +256,11 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                 <h2 className="text-base sm:text-lg font-bold">
                   Telegram Post & Web တိုက်ရိုက်လင့်ခ် ထုတ်ပေးစနစ်
                 </h2>
-                <span className="text-[10px] bg-white/25 px-2 py-0.5 rounded-full font-mono uppercase tracking-wider">
+                <span className="text-[10px] bg-white/15 px-2 py-0.5 rounded-md font-mono uppercase tracking-wider">
                   Direct Link Engine
                 </span>
               </div>
-              <p className="text-xs text-white/90">
+              <p className="text-xs text-slate-300">
                 တယ်လီဂရမ်တွင် တင်လိုက်သည်နှင့် Web စာအုပ်ဆီ တန်းရောက်မည့် Link နှင့် Post Caption ထုတ်ပေးခြင်း
               </p>
             </div>
@@ -272,18 +275,18 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex border-b border-[#E8DEC9] bg-[#FAF7F2] p-1.5 gap-1.5">
+        <div className="flex border-b border-slate-200 bg-slate-50 p-1.5 gap-1.5">
           <button
             onClick={() => setMode('existing')}
             className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
               mode === 'existing'
-                ? 'bg-white text-[#0B4F6C] shadow-sm border border-[#CFE4F0]'
-                : 'text-[#6B5A4D] hover:bg-[#F2ECE1]'
+                ? 'bg-white text-sky-900 shadow-sm border border-sky-200'
+                : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            <BookOpen className="w-4 h-4 text-[#229ED9]" />
+            <BookOpen className="w-4 h-4 text-sky-600" />
             <span>စာကြည့်တိုက်ရှိ စာအုပ်များမှ Link ထုတ်ယူရန်</span>
-            <span className="text-[11px] bg-[#E8F4FD] text-[#0B4F6C] px-2 py-0.5 rounded-full font-mono">
+            <span className="text-[11px] bg-sky-50 text-sky-700 px-2 py-0.5 rounded-md font-mono tabular-nums">
               {papers.length}
             </span>
           </button>
@@ -292,20 +295,26 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
             onClick={() => setMode('new_telegram')}
             className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
               mode === 'new_telegram'
-                ? 'bg-white text-[#0B4F6C] shadow-sm border border-[#CFE4F0]'
-                : 'text-[#6B5A4D] hover:bg-[#F2ECE1]'
+                ? 'bg-white text-sky-900 shadow-sm border border-sky-200'
+                : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            <PlusCircle className="w-4 h-4 text-[#229ED9]" />
+            <PlusCircle className="w-4 h-4 text-sky-600" />
             <span>Telegram Post မှ Web သို့ ထည့်ပြီး Link ထုတ်မည်</span>
           </button>
         </div>
 
-        {/* Success Banner */}
+        {/* Success / Error Banner */}
         {successBanner && (
-          <div className="mx-6 mt-4 p-3 bg-[#E8F8F0] border border-[#A7E8C4] rounded-xl flex items-center gap-2 text-xs sm:text-sm text-[#1B5E34] animate-fade-in font-medium">
-            <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
+          <div className="mx-6 mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-xs sm:text-sm text-emerald-900 animate-fade-in font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{successBanner}</span>
+          </div>
+        )}
+        {errorBanner && (
+          <div className="mx-6 mt-4 p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2 text-xs sm:text-sm text-rose-800 animate-fade-in font-medium">
+            <X className="w-4 h-4 text-rose-600 shrink-0" />
+            <span>{errorBanner}</span>
           </div>
         )}
 
@@ -316,29 +325,29 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
             <div className="space-y-5">
               {/* Book Selector */}
               <div>
-                <label className="block text-xs font-bold text-[#3B2211] mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-bold text-slate-800 mb-1.5 flex items-center justify-between">
                   <span>၁။ စာအုပ်ရွေးချယ်ပါ (Select Book)</span>
-                  <span className="text-[11px] text-[#7A6353] font-normal">
+                  <span className="text-[11px] text-slate-500 font-normal tabular-nums">
                     စာအုပ် {papers.length} အုပ် ရရှိနိုင်ပါသည်
                   </span>
                 </label>
 
                 {/* Quick Search inside modal */}
                 <div className="relative mb-2">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#998375]" />
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     value={bookSearchQuery}
                     onChange={(e) => setBookSearchQuery(e.target.value)}
                     placeholder="စာအုပ်အမည် သို့မဟုတ် စာရေးသူအမည်ဖြင့် ရှာဖွေပါ..."
-                    className="w-full pl-9 pr-4 py-2 bg-[#FAF7F2] border border-[#DECCB5] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                    className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                   />
                 </div>
 
                 <select
                   value={selectedPaperId}
                   onChange={(e) => setSelectedPaperId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9] shadow-sm"
+                  className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500 shadow-sm"
                 >
                   {filteredPapers.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -451,11 +460,11 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                   </div>
 
                   {/* Ready-to-Post Telegram Broadcast Caption */}
-                  <div className="p-4 bg-[#FAF7F2] rounded-2xl border border-[#DFD1BF]">
+                  <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                       <div className="flex items-center gap-2">
-                        <Send className="w-4 h-4 text-[#229ED9]" />
-                        <span className="text-xs font-bold text-[#3B2211]">
+                        <Send className="w-4 h-4 text-sky-600" />
+                        <span className="text-xs font-bold text-slate-900">
                           Telegram တွင် တင်ရန် အသင့်ရေးသားပြီး Post Caption
                         </span>
                       </div>
@@ -465,8 +474,8 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                           onClick={() => handleCopyTelegramPost(generateTelegramCaption(currentPaper))}
                           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm ${
                             copiedTelegramPost
-                              ? 'bg-[#10B981] text-white'
-                              : 'bg-[#8B5A2B] hover:bg-[#70421B] text-white'
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-emerald-700 hover:bg-emerald-800 text-white'
                           }`}
                         >
                           {copiedTelegramPost ? (
@@ -486,7 +495,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                           onClick={() =>
                             handleShareDirectlyToTelegram(generateTelegramCaption(currentPaper))
                           }
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#229ED9] hover:bg-[#1B8BBF] text-white shadow-sm transition-all"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-all"
                           title="Telegram App သို့ တိုက်ရိုက်ပို့စ်တင်ရန်"
                         >
                           <Share2 className="w-3.5 h-3.5" />
@@ -497,19 +506,19 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
 
                     {/* Formatted Text Box */}
                     <div className="relative">
-                      <pre className="p-3.5 bg-white rounded-xl border border-[#D9C4AC] text-xs sm:text-sm text-[#2C1810] font-burmese whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto font-sans select-all">
+                      <pre className="p-3.5 bg-white rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 font-burmese whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto select-all">
                         {generateTelegramCaption(currentPaper)}
                       </pre>
                     </div>
 
-                    <div className="mt-3 pt-3 border-t border-[#E8DEC9] flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-2 text-[#7A6353]">
+                    <div className="mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2 text-slate-500">
                         <span>Telegram Database Link:</span>
                         <a
                           href={currentPaper.telegramLink || telegramDbUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#229ED9] hover:underline font-mono truncate max-w-[200px] sm:max-w-xs flex items-center gap-1"
+                          className="text-sky-600 hover:underline font-mono truncate max-w-[200px] sm:max-w-xs flex items-center gap-1"
                         >
                           <span>{currentPaper.telegramLink || telegramDbUrl}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -521,7 +530,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                           onSelectPaperToRead(currentPaper);
                           onClose();
                         }}
-                        className="text-[#8B5A2B] hover:text-[#5C361C] font-semibold flex items-center gap-1 hover:underline"
+                        className="text-emerald-700 hover:text-emerald-900 font-semibold flex items-center gap-1 hover:underline"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>ဝဘ်ဆိုက်တွင် ဤစာအုပ်အား ဖွင့်ကြည့်မည်</span>
@@ -535,13 +544,13 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
             /* Mode 2: Quick Add from Telegram and Generate Link */
             <form onSubmit={handleCreateFromTelegram} className="space-y-4">
               {/* Smart Auto Parse Box */}
-              <div className="p-4 bg-[#F2F8FD] rounded-2xl border border-[#CCE5F7] space-y-2.5">
+              <div className="p-4 bg-sky-50/70 rounded-2xl border border-sky-200 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F6C]">
-                    <Sparkles className="w-4 h-4 text-[#229ED9]" />
+                  <div className="flex items-center gap-2 text-xs font-bold text-sky-900">
+                    <Sparkles className="w-4 h-4 text-sky-600" />
                     <span>Telegram Post မှ စာသားကူးထည့်ပြီး အလိုအလျောက် ခွဲထုတ်ယူပါ (Auto Parse)</span>
                   </div>
-                  <span className="text-[10px] text-[#0088CC] bg-white px-2 py-0.5 rounded-md font-medium border border-[#BDE0FE]">
+                  <span className="text-[10px] text-sky-700 bg-white px-2 py-0.5 rounded-md font-medium border border-sky-200">
                     အမြန်ဖတ်စနစ်
                   </span>
                 </div>
@@ -550,12 +559,12 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                   value={rawTelegramPost}
                   onChange={(e) => setRawTelegramPost(e.target.value)}
                   placeholder="Telegram မှ စာသားကို ဤနေရာတွင် paste လုပ်ပါ (ဥပမာ- စာအုပ်အမည် - ... / ရေးသူ - ... / Link - https://t.me/...)"
-                  className="w-full p-2.5 bg-white border border-[#BDE0FE] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                  className="w-full p-2.5 bg-white border border-sky-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                 />
                 <button
                   type="button"
                   onClick={handleSmartParseRawText}
-                  className="px-3.5 py-1.5 bg-[#229ED9] hover:bg-[#1B8BBF] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all"
+                  className="px-3.5 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>စာသားမှ အချက်အလက်များကို အလိုအလျောက် ဖြည့်သွင်းပါ</span>
@@ -565,7 +574,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
               {/* Form Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာအုပ်အမည် (Book Title) *
                   </label>
                   <input
@@ -574,12 +583,12 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                     placeholder="ဥပမာ- နမားဇ်ဆိုင်ရာ ဓမ္မသတ်ကျမ်း"
-                    className="w-full px-3.5 py-2 bg-white border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာရေးသူ / ဆရာကြီးအမည် (Author) *
                   </label>
                   <input
@@ -588,12 +597,12 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                     value={newAuthor}
                     onChange={(e) => setNewAuthor(e.target.value)}
                     placeholder="ဥပမာ- မုဖ်သီ အဗ္ဗဒုလ်ကာဒိရ်"
-                    className="w-full px-3.5 py-2 bg-white border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     Telegram Message / File Link (တိုက်ရိုက်လင့်ခ်)
                   </label>
                   <input
@@ -601,18 +610,18 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                     value={newTelegramLink}
                     onChange={(e) => setNewTelegramLink(e.target.value)}
                     placeholder="https://t.me/YourChannel/123"
-                    className="w-full px-3.5 py-2 bg-white border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     ကဏ္ဍ (Category)
                   </label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as PaperCategory)}
-                    className="w-full px-3.5 py-2 bg-white border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                   >
                     {Object.entries(CATEGORIES_CONFIG).map(([key, config]) => (
                       <option key={key} value={key}>
@@ -623,13 +632,13 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     ဘာသာစကား (Language)
                   </label>
                   <select
                     value={newLanguage}
                     onChange={(e) => setNewLanguage(e.target.value as LanguageType)}
-                    className="w-full px-3.5 py-2 bg-white border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                   >
                     <option value="myanmar">မြန်မာဘာသာ (Myanmar)</option>
                     <option value="arabic">العربية (Arabic)</option>
@@ -639,7 +648,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာမျက်နှာ (Pages)
                   </label>
                   <input
@@ -647,12 +656,12 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                     min={1}
                     value={newPages}
                     onChange={(e) => setNewPages(parseInt(e.target.value, 10) || 1)}
-                    className="w-full px-3.5 py-2 bg-white border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာအုပ်အကျဉ်းချုပ် (Abstract - အချဉ်းချုပ်ဖော်ပြချက်)
                   </label>
                   <textarea
@@ -660,7 +669,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                     value={newAbstract}
                     onChange={(e) => setNewAbstract(e.target.value)}
                     placeholder="စာအုပ်အကြောင်း အကျဉ်းချုပ်ဖော်ပြချက် ရေးနိုင်ပါသည်..."
-                    className="w-full px-3.5 py-2 bg-white border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9]"
+                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
@@ -670,13 +679,13 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#665345] hover:bg-[#F2ECE1] transition-colors"
+                  className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
                 >
                   မလုပ်တော့ပါ
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#229ED9] hover:bg-[#1B8BBF] text-white shadow-md flex items-center gap-2 transition-all active:scale-[0.98]"
+                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-md flex items-center gap-2 transition-all active:scale-[0.98]"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>Web သို့ ထည့်သွင်းပြီး Direct Link ထုတ်မည်</span>
@@ -687,14 +696,14 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
         </div>
 
         {/* Modal Footer Note */}
-        <div className="px-6 py-3 bg-[#FAF7F2] border-t border-[#E8DEC9] flex flex-wrap items-center justify-between text-[11px] text-[#7A6353]">
+        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-500">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span>Web Direct Link သည် ကလစ်တစ်ချက်ဖြင့် စာအုပ်ဆီ တန်းရောက်ပါသည်</span>
           </div>
           <button
             onClick={onClose}
-            className="text-[#8B5A2B] hover:text-[#5C361C] font-semibold underline"
+            className="text-slate-700 hover:text-slate-950 font-semibold underline"
           >
             ပိတ်မည်
           </button>

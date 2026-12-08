@@ -52,10 +52,10 @@ export const TelegramConfigModal: React.FC<TelegramConfigModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#DFD1BF] flex flex-col overflow-hidden animate-fade-in font-burmese">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fade-in font-burmese">
         {/* Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-[#1777A3] via-[#229ED9] to-[#126085] text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-700 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
               <Send className="w-5 h-5 fill-white text-white" />
@@ -77,8 +77,8 @@ export const TelegramConfigModal: React.FC<TelegramConfigModalProps> = ({
 
         {/* Content */}
         <form onSubmit={handleSave} className="p-6 space-y-4">
-          <div className="p-3.5 bg-[#F0F8FF] rounded-xl border border-[#BDE0FE] flex items-start gap-3 text-xs text-[#0B4F6C]">
-            <Info className="w-5 h-5 text-[#229ED9] shrink-0 mt-0.5" />
+          <div className="p-3.5 bg-sky-50 rounded-xl border border-sky-200 flex items-start gap-3 text-xs text-sky-900">
+            <Info className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold mb-1">Telegram Database ချိတ်ဆက်ပုံ လမ်းညွှန်</p>
               <p className="leading-relaxed">
@@ -88,7 +88,7 @@ export const TelegramConfigModal: React.FC<TelegramConfigModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-semibold text-slate-800 mb-1.5">
               တရားဝင် Telegram Database လင့်ခ် (Official Link)
             </label>
             <div className="relative">
@@ -98,20 +98,20 @@ export const TelegramConfigModal: React.FC<TelegramConfigModalProps> = ({
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://t.me/Your_Islamic_Academy_Channel"
-                className="w-full pl-3 pr-24 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#229ED9] focus:ring-1 focus:ring-[#229ED9]"
+                className="w-full pl-3.5 pr-12 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-sky-600 focus:bg-white"
               />
               <div className="absolute right-2 top-2 flex items-center gap-1">
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="p-1 text-xs text-[#6B513E] hover:text-[#229ED9] rounded"
+                  className="p-1 text-xs text-slate-500 hover:text-sky-600 rounded"
                   title="လင့်ခ် ကူးယူရန်"
                 >
                   {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
             </div>
-            <p className="text-[11px] text-[#8C7667] mt-1">
+            <p className="text-[11px] text-slate-500 mt-1">
               ဥပမာ - https://t.me/IslamicResearchAcademy_DB သို့မဟုတ် သင်၏ Telegram Channel link
             </p>
           </div>
@@ -120,7 +120,7 @@ export const TelegramConfigModal: React.FC<TelegramConfigModalProps> = ({
             <button
               type="button"
               onClick={handleTestOpen}
-              className="flex-1 py-2.5 px-3 bg-[#FAF7F2] hover:bg-[#F2ECE4] text-[#229ED9] rounded-xl border border-[#BDE0FE] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+              className="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-sky-700 rounded-xl border border-sky-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
               <span>ယခု လင့်ခ်အား ဖွင့်ကြည့်မည်</span>
@@ -135,17 +135,17 @@ export const TelegramConfigModal: React.FC<TelegramConfigModalProps> = ({
           )}
 
           {/* Buttons */}
-          <div className="pt-3 border-t border-[#E8DEC9] flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-[#664C3B] hover:bg-[#FAF7F2] rounded-xl transition-colors"
+              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
             >
               ပိတ်မည်
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 bg-[#229ED9] hover:bg-[#1B8BBF] text-white text-xs font-semibold rounded-xl shadow transition-all flex items-center gap-2"
+              className="px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-all flex items-center gap-2"
             >
               <Send className="w-4 h-4 fill-white" />
               <span>သိမ်းဆည်းမည်</span>

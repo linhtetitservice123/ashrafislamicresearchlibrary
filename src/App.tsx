@@ -827,17 +827,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-[#FAF7F2] text-[#2C1810]">
+    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-slate-50 text-slate-900">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 bg-[#26150C] text-[#FAF7F2] border border-[#229ED9] px-4 py-3 rounded-xl shadow-2xl flex items-center justify-between gap-2.5 text-xs sm:text-sm font-burmese">
+        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 bg-slate-900 text-slate-50 border border-sky-500/60 px-4 py-3 rounded-xl shadow-2xl flex items-center justify-between gap-2.5 text-xs sm:text-sm font-burmese">
           <div className="flex items-center gap-2.5 min-w-0">
-            <Send className="w-4 h-4 text-[#229ED9] fill-current shrink-0" />
+            <Send className="w-4 h-4 text-sky-400 fill-current shrink-0" />
             <span className="break-words">{toastMessage}</span>
           </div>
           <button
             onClick={() => setToastMessage(null)}
-            className="text-[#D9C4AC] hover:text-white shrink-0"
+            className="text-slate-400 hover:text-white shrink-0"
             aria-label="Close notification"
           >
             <X className="w-4 h-4" />
@@ -867,14 +867,14 @@ export default function App() {
         <div
           className={`w-full px-4 py-2.5 text-xs sm:text-sm font-burmese border-b ${
             siteConfig.announcementType === 'warning'
-              ? 'bg-[#7F1D1D] text-[#FEE2E2] border-[#991B1B]'
+              ? 'bg-rose-900 text-rose-50 border-rose-800'
               : siteConfig.announcementType === 'success'
-              ? 'bg-[#14532D] text-[#DCFCE7] border-[#166534]'
-              : 'bg-[#3B2010] text-[#FDEBD0] border-[#633A18]'
+              ? 'bg-emerald-900 text-emerald-50 border-emerald-800'
+              : 'bg-slate-900 text-slate-100 border-slate-800'
           }`}
         >
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
-            <Megaphone className="w-4 h-4 shrink-0" />
+            <Megaphone className="w-4 h-4 shrink-0 text-emerald-400" />
             <span className="font-medium break-words">{siteConfig.announcementText}</span>
           </div>
         </div>
@@ -883,24 +883,24 @@ export default function App() {
       {/* Admin Notice if Maintenance Mode is active */}
       {siteConfig.maintenanceMode && isAdmin && (
         <div className="w-full bg-amber-600 text-white px-4 py-2 text-xs font-burmese text-center font-semibold">
-          ⚠️ Maintenance Mode ဖွင့်ထားပါသည် — သာမန်အသုံးပြုသူများသည် ပြင်ဆင်နေကြောင်း စာမျက်နှာကိုသာ မြင်တွေ့နေရပါသည်။
+          Maintenance Mode ဖွင့်ထားပါသည် — သာမန်အသုံးပြုသူများသည် ပြင်ဆင်နေကြောင်း စာမျက်နှာကိုသာ မြင်တွေ့နေရပါသည်။
         </div>
       )}
 
       {/* Maintenance Screen for Public Visitors */}
       {siteConfig.maintenanceMode && !isAdmin ? (
         <main className="flex-1 flex items-center justify-center px-4 py-16 font-burmese">
-          <div className="max-w-lg w-full bg-white rounded-3xl border-2 border-[#DECCB5] shadow-xl p-8 sm:p-10 text-center space-y-5">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-[#24130B] text-[#EAD8B5] flex items-center justify-center shadow-lg">
+          <div className="max-w-lg w-full bg-white rounded-3xl border border-slate-200 shadow-xl p-8 sm:p-10 text-center space-y-5">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-[#0B1917] text-emerald-400 flex items-center justify-center shadow-lg">
               <Wrench className="w-8 h-8" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#2C1810]">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
               {siteConfig.siteNameMy}
             </h1>
-            <p className="text-sm text-[#5C4535] leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               {siteConfig.maintenanceMessage}
             </p>
-            <div className="text-xs text-[#8C7667] pt-2 border-t border-[#EFE5D7]">
+            <div className="text-xs text-slate-400 pt-3 border-t border-slate-100">
               {siteConfig.siteNameEn}
             </div>
           </div>
@@ -926,22 +926,24 @@ export default function App() {
       <main className="flex-1">
         {/* TAB 1: PAPERS REPOSITORY & BOOKMARKS */}
         {(currentTab === 'papers' || currentTab === 'bookmarks') && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 font-burmese">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 font-burmese">
             {/* Header info bar for Bookmarks tab */}
             {currentTab === 'bookmarks' && (
-              <div className="mb-6 p-4 bg-white rounded-2xl border border-[#DFD1BF] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 text-[#8B5A2B] min-w-0">
-                  <Bookmark className="w-5 h-5 fill-[#8B5A2B] shrink-0" />
+              <div className="mb-6 p-4 sm:p-5 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3 text-emerald-700 min-w-0">
+                  <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-200 shrink-0">
+                    <Bookmark className="w-5 h-5 fill-emerald-600 text-emerald-600" />
+                  </div>
                   <div className="min-w-0">
-                    <h2 className="text-base sm:text-lg font-bold text-[#2C1810] truncate">
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 truncate tabular-nums">
                       သင်သိမ်းဆည်းထားသော စာအုပ်စာတမ်းများ ({bookmarks.length})
                     </h2>
-                    <p className="text-xs text-[#7A6353]">Saved Research Treatises</p>
+                    <p className="text-xs text-slate-500">Saved Research Treatises</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setCurrentTab('papers')}
-                  className="self-start sm:self-auto px-3.5 py-1.5 text-xs bg-[#FAF7F2] hover:bg-[#F0E6D8] text-[#543825] font-semibold rounded-xl border border-[#D9C4AC] shrink-0"
+                  className="self-start sm:self-auto px-4 py-2 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl border border-slate-200 shrink-0 transition-colors"
                 >
                   စာတမ်းအားလုံးသို့ ပြန်သွားမည်
                 </button>
@@ -949,15 +951,15 @@ export default function App() {
             )}
 
             {/* Filter and Category Controls */}
-            <div className="mb-6 space-y-3">
-              {/* Category Quick Filter Pills */}
+            <div className="mb-7 space-y-3">
+              {/* Category Quick Filter Buttons */}
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => setSelectedCategory('all')}
                   className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border ${
                     selectedCategory === 'all'
-                      ? 'bg-[#8B5A2B] text-white border-[#8B5A2B] shadow-md'
-                      : 'bg-white text-[#5C3B23] border-[#DFD1BF] hover:bg-[#FAF7F2]'
+                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
                   ကဏ္ဍအားလုံး (All)
@@ -972,13 +974,17 @@ export default function App() {
                       onClick={() => setSelectedCategory(key as PaperCategory)}
                       className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border flex items-center gap-1.5 ${
                         isSelected
-                          ? 'bg-[#8B5A2B] text-white border-[#8B5A2B] shadow-md'
-                          : 'bg-white text-[#5C3B23] border-[#DFD1BF] hover:bg-[#FAF7F2]'
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
                       <span>{config.nameMy}</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/30 text-white' : 'bg-[#FAF7F2] text-[#8C6D53]'}`}>
-                        {count}
+                      <span
+                        className={`text-[11px] tabular-nums ${
+                          isSelected ? 'text-emerald-100' : 'text-slate-400'
+                        }`}
+                      >
+                        ({count})
                       </span>
                     </button>
                   );
@@ -986,18 +992,18 @@ export default function App() {
               </div>
 
               {/* View Mode Toggle & Secondary Controls Bar */}
-              <div className="bg-white rounded-xl p-3 border border-[#E5DACB] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs sm:text-sm">
-                <div className="flex items-center gap-1.5 bg-[#FAF7F2] p-1 rounded-xl border border-[#DFD1BF] self-start">
+              <div className="bg-white rounded-2xl p-3 border border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs sm:text-sm shadow-sm">
+                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
                   <button
                     onClick={() => setViewMode('categories')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       viewMode === 'categories'
-                        ? 'bg-[#8B5A2B] text-white shadow-sm'
-                        : 'text-[#6B4B32] hover:text-[#2C1810]'
+                        ? 'bg-white text-slate-900 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                     title="စာအုပ်များကို ကဏ္ဍအလိုက် သပ်သပ်စီခွဲ၍ စာအုပ်စင်များအဖြစ် ကြည့်ရှုရန်"
                   >
-                    <FolderKanban className="w-3.5 h-3.5 shrink-0" />
+                    <FolderKanban className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>ကဏ္ဍအလိုက် စာအုပ်စင်များ</span>
                   </button>
 
@@ -1005,22 +1011,22 @@ export default function App() {
                     onClick={() => setViewMode('grid')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       viewMode === 'grid'
-                        ? 'bg-[#8B5A2B] text-white shadow-sm'
-                        : 'text-[#6B4B32] hover:text-[#2C1810]'
+                        ? 'bg-white text-slate-900 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                     title="စာအုပ်အားလုံးကို ဇယားကွက်ပြားဖြင့် ကြည့်ရှုရန်"
                   >
-                    <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+                    <LayoutGrid className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>ဇယားကွက်ဖြင့် (Grid)</span>
                   </button>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3">
-                  <div className="flex items-center gap-2 text-[#735A46]">
-                    <Layers className="w-4 h-4 text-[#8B5A2B] shrink-0" />
+                  <div className="flex items-center gap-2 text-slate-600">
+                    <Layers className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>
                       တွေ့ရှိသော စာအုပ်စာတမ်း:{' '}
-                      <strong className="text-[#2C1810] font-mono text-base">{filteredPapers.length}</strong> အုပ်
+                      <strong className="text-slate-900 font-semibold text-base tabular-nums">{filteredPapers.length}</strong> အုပ်
                     </span>
                     {(selectedCategory !== 'all' || searchQuery) && (
                       <button
@@ -1028,7 +1034,7 @@ export default function App() {
                           setSelectedCategory('all');
                           setSearchQuery('');
                         }}
-                        className="ml-1 px-2 py-0.5 bg-[#FAF7F2] text-[#8B5A2B] hover:text-[#5C361C] border border-[#D9C4AC] rounded-md font-semibold text-xs"
+                        className="ml-1 px-2.5 py-1 bg-slate-100 text-emerald-700 hover:bg-slate-200 border border-slate-200 rounded-lg font-semibold text-xs"
                       >
                         ရှင်းမည်
                       </button>
@@ -1037,13 +1043,13 @@ export default function App() {
 
                   {/* Sort Option */}
                   <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <span className="text-xs text-[#8C7667] flex items-center gap-1 shrink-0">
+                    <span className="text-xs text-slate-500 flex items-center gap-1 shrink-0">
                       <ArrowUpDown className="w-3.5 h-3.5" /> စီစဉ်ရန်:
                     </span>
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as any)}
-                      className="flex-1 sm:flex-initial bg-[#FAF7F2] border border-[#D9C4AC] rounded-lg px-2.5 py-1.5 text-xs text-[#3B2011] focus:outline-none font-medium"
+                      className="flex-1 sm:flex-initial bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600 font-medium"
                     >
                       <option value="recent">နောက်ဆုံးတင်ထားသော စာတမ်းများ</option>
                       <option value="popular">ဖတ်ရှုသူ အများဆုံး (Most Read)</option>
@@ -1057,16 +1063,16 @@ export default function App() {
 
             {/* Papers Display Area */}
             {filteredPapers.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-[#DFD1BF] p-8 sm:p-14 text-center text-[#8C7667] shadow-sm max-w-2xl mx-auto my-6">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DEC9] flex items-center justify-center text-[#8B5A2B] shadow-inner">
+              <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-14 text-center text-slate-500 shadow-sm max-w-2xl mx-auto my-6">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
                   <BookOpen className="w-8 h-8" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-[#34180A]">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900">
                   {papers.length === 0
                     ? 'အစ္စလာမ့် သုတေသန စာကြည့်တိုက်သို့ ကြိုဆိုပါသည်'
                     : 'ရှာဖွေမှုနှင့် ကိုက်ညီသော စာအုပ် မရှိပါ'}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#7A6353] mt-2 mb-6 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-500 mt-2 mb-6 leading-relaxed">
                   {papers.length === 0
                     ? 'ကျမ်းစာစာတမ်းသစ်များအား မကြာမီ စနစ်တကျ တင်ပေးပါမည်။ သာသနာရေးရာ ဖသ်ဝါဓမ္မသတ်များကို ဖသ်ဝါကဏ္ဍတွင် မေးမြန်းစုံစမ်းနိုင်ပါသည်။'
                     : 'သင်ရှာဖွေလိုသော အချက်အလက်နှင့် ကိုက်ညီသော စာအုပ်မရှိသေးပါ။'}
@@ -1078,23 +1084,23 @@ export default function App() {
                         setSelectedCategory('all');
                         setSearchQuery('');
                       }}
-                      className="px-4 py-2.5 bg-[#FAF7F2] hover:bg-[#F2ECE1] border border-[#D9C4AC] text-[#543825] rounded-xl text-xs font-semibold"
+                      className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 rounded-xl text-xs font-semibold"
                     >
                       ရှာဖွေမှု ပြန်လည်ရှင်းလင်းမည်
                     </button>
                   )}
                   <button
                     onClick={() => setCurrentTab('fatwa')}
-                    className="px-5 py-2.5 bg-[#402312] hover:bg-[#2C180E] text-[#FDEBD0] rounded-xl text-xs font-bold border border-[#D9A86B] shadow-sm flex items-center gap-1.5"
+                    className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5"
                   >
-                    <ShieldCheck className="w-4 h-4 text-[#D9A86B]" />
+                    <ShieldCheck className="w-4 h-4" />
                     <span>ဖသ်ဝါ မေးမြန်းရန်</span>
                   </button>
                 </div>
               </div>
             ) : viewMode === 'categories' && selectedCategory === 'all' ? (
               /* CATEGORIZED SHELVES VIEW */
-              <div className="space-y-10">
+              <div className="space-y-8">
                 {Object.entries(CATEGORIES_CONFIG).map(([catKey, config]) => {
                   const catPapers = categorizedPapersMap[catKey] || [];
                   if (catPapers.length === 0) return null;
@@ -1102,24 +1108,24 @@ export default function App() {
                   return (
                     <section
                       key={catKey}
-                      className="bg-[#FCFAF7] rounded-3xl p-5 sm:p-6 border border-[#E8DEC9] shadow-sm relative overflow-hidden"
+                      className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm relative overflow-hidden"
                     >
                       {/* Category Header Shelf Bar */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-[#E8DEC9]">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${config.color} text-white flex items-center justify-center shadow-md`}>
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+                        <div className="flex items-center gap-3.5">
+                          <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
                             {getCategoryIcon(config.iconName)}
                           </div>
                           <div>
-                            <div className="flex items-center gap-2">
-                              <h3 className="text-lg sm:text-xl font-bold text-[#34180A]">
+                            <div className="flex items-center gap-2.5 flex-wrap">
+                              <h3 className="text-lg sm:text-xl font-bold text-slate-900">
                                 {config.nameMy}
                               </h3>
-                              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#8B5A2B]/10 text-[#7A491C] border border-[#D9C4AC]">
-                                {catPapers.length} အုပ်
+                              <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+                                · {catPapers.length} အုပ်
                               </span>
                             </div>
-                            <p className="text-xs text-[#7A604D]">
+                            <p className="text-xs text-slate-500">
                               {config.nameEn}
                             </p>
                           </div>
@@ -1129,7 +1135,7 @@ export default function App() {
                         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
                           <button
                             onClick={() => setSelectedCategory(catKey as PaperCategory)}
-                            className="px-3 py-1.5 bg-white hover:bg-[#F5EDE1] text-[#633A18] rounded-xl border border-[#D9C4AC] text-xs font-semibold flex items-center gap-1 transition-colors"
+                            className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl border border-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors"
                             title="ဤကဏ္ဍတစ်ခုတည်းကို သီးသန့်ရွေးချယ်ကြည့်ရန်"
                           >
                             <span>ဤကဏ္ဍသီးသန့်ကြည့်မည်</span>
@@ -1141,7 +1147,7 @@ export default function App() {
                               href={telegramDbUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-3 py-1.5 bg-[#229ED9] hover:bg-[#1B8BBF] text-white rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors shadow-sm"
+                              className="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
                               title="ဤကဏ္ဍရှိ စာအုပ်များအား Telegram Database တွင် တိုက်ရိုက်ရှာဖွေရန်"
                             >
                               <Send className="w-3 h-3 fill-white" />
@@ -1273,13 +1279,10 @@ export default function App() {
               setAdminInquiryTopic('');
               setIsAdminModalOpen(true);
             }}
-            className="flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 bg-[#1B3F2B] hover:bg-[#153423] text-white rounded-full shadow-2xl border-2 border-[#2E7D4E] hover:scale-105 transition-all group"
+            className="flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 bg-emerald-700 hover:bg-emerald-600 text-white rounded-full shadow-xl border border-emerald-500/40 hover:scale-105 transition-all group"
             title="WhatsApp တိုက်ရိုက်ဆက်သွယ်ရန်"
           >
-            <div className="relative">
-              <MessageCircle className="w-5 h-5 text-[#4ADE80]" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#22C55E]"></span>
-            </div>
+            <MessageCircle className="w-5 h-5 text-emerald-100" />
             <span className="hidden sm:inline font-burmese text-xs sm:text-sm font-semibold pr-1">
               WhatsApp Admin
             </span>

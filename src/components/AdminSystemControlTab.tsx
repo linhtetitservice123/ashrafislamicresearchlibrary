@@ -147,14 +147,14 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
   return (
     <form onSubmit={handleSaveAll} className="space-y-6 font-burmese">
       {/* Top Banner */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E8DEC9] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3 min-w-0">
-          <div className="w-11 h-11 rounded-2xl bg-[#24130B] text-[#EAD8B5] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#0B1917] text-emerald-400 flex items-center justify-center shrink-0">
             <Sliders className="w-5 h-5" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-base sm:text-lg font-bold text-[#2C1810]">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900">
                 စနစ်တစ်ခုလုံး ထိန်းချုပ်မှု (Real-Time System Control)
               </h3>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -162,7 +162,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
                 <span>Live Sync Active</span>
               </span>
             </div>
-            <p className="text-xs text-[#7A6353] mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               ဤနေရာမှ ပြင်ဆင်သိမ်းဆည်းလိုက်သမျှ အားလုံးသည် ဝဘ်ဆိုက်ဖွင့်ထားသူ အားလုံး၏ ဖုန်းနှင့် ကွန်ပျူတာများတွင် စက္ကန့်ပိုင်းအတွင်း အလိုအလျောက် ပြောင်းလဲသွားမည် ဖြစ်ပါသည်။
             </p>
           </div>
@@ -171,7 +171,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
         <button
           type="submit"
           disabled={isSaving}
-          className="px-5 py-2.5 bg-gradient-to-r from-[#8B5A2B] to-[#633A18] hover:from-[#9D6833] hover:to-[#74451E] disabled:opacity-60 text-white font-bold rounded-xl shadow-md text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0"
+          className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0"
         >
           <Save className="w-4 h-4" />
           <span>{isSaving ? 'Sync လုပ်နေသည်...' : 'အားလုံးထံ Sync သိမ်းမည်'}</span>
@@ -179,17 +179,17 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
       </div>
 
       {/* 1. LIVE GLOBAL ANNOUNCEMENT BANNER */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E8DEC9] shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#EFE5D7]">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <Megaphone className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-base font-bold text-[#2C1810]">
+              <h4 className="text-sm sm:text-base font-bold text-slate-900">
                 အရေးကြီး အသိပေးကြေညာချက် တန်း (Live Announcement Banner)
               </h4>
-              <p className="text-xs text-[#7A6353]">
+              <p className="text-xs text-slate-500">
                 ဖွင့်ထားပါက ဝဘ်ဆိုက်အပေါ်ဆုံးတွင် အားလုံးမြင်နိုင်မည့် အသိပေးစာတန်း ချက်ချင်းပေါ်လာမည်
               </p>
             </div>
@@ -208,7 +208,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all shrink-0 ${
               draft.announcementEnabled
                 ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                : 'bg-[#FAF7F2] text-[#6B5240] border-[#D9C4AC]'
+                : 'bg-slate-50 text-slate-600 border-slate-200'
             }`}
           >
             {draft.announcementEnabled ? 'ဖွင့်ထားသည် (ON)' : 'ပိတ်ထားသည် (OFF)'}
@@ -217,7 +217,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="md:col-span-3">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ကြေညာချက် စာသား
             </label>
             <input
@@ -226,12 +226,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               value={draft.announcementText}
               onChange={(e) => setDraft({ ...draft, announcementText: e.target.value })}
               placeholder="ဥပမာ - ရမ်ဇာန်လမြတ် အထူးဖသ်ဝါ အစီအစဉ်များ စတင်နေပါပြီ..."
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               အရောင်ပုံစံ
             </label>
             <select
@@ -242,27 +242,27 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
                   announcementType: e.target.value as 'info' | 'warning' | 'success',
                 })
               }
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             >
-              <option value="info">ရွှေညိုရောင် (အသိပေးချက်)</option>
-              <option value="warning">အနီ/လိမ္မော်ရောင် (အရေးကြီး)</option>
+              <option value="info">နက်ပြာရောင် (အသိပေးချက်)</option>
+              <option value="warning">အနီရောင် (အရေးကြီး)</option>
               <option value="success">အစိမ်းရောင် (သတင်းကောင်း)</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* 2. FEATURE ON/OFF SWITCHES (INSTANT REAL-TIME SYNC) */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E8DEC9] shadow-sm space-y-4">
-        <div className="flex items-center gap-2.5 pb-3 border-b border-[#EFE5D7]">
+      {/* 2. FEATURE ON/OFF SWITCHES */}
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
           <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
             <Power className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm sm:text-base font-bold text-[#2C1810]">
+            <h4 className="text-sm sm:text-base font-bold text-slate-900">
               ဝဘ်ဆိုက် လုပ်ဆောင်ချက်များ ဖွင့်/ပိတ် ထိန်းချုပ်မှု (Instant Real-Time Switches)
             </h4>
-            <p className="text-xs text-[#7A6353]">
+            <p className="text-xs text-slate-500">
               ခလုတ်နှိပ်လိုက်သည်နှင့် ချက်ချင်း အားလုံးဆီ Real-Time Sync ဖြစ်သွားပါမည်
             </p>
           </div>
@@ -276,15 +276,15 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
                 key={item.key}
                 className={`p-4 rounded-2xl border flex items-start justify-between gap-3 transition-all ${
                   item.danger && isEnabled
-                    ? 'bg-red-50/70 border-red-300'
-                    : 'bg-[#FAF7F2] border-[#E8DEC9]'
+                    ? 'bg-rose-50/70 border-rose-300'
+                    : 'bg-slate-50 border-slate-200'
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-bold text-[#2C1810]">
+                  <div className="text-xs sm:text-sm font-bold text-slate-900">
                     {item.label}
                   </div>
-                  <p className="text-[11px] text-[#7A6353] mt-1 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -296,9 +296,9 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
                   className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none ${
                     isEnabled
                       ? item.danger
-                        ? 'bg-red-600'
+                        ? 'bg-rose-600'
                         : 'bg-emerald-600'
-                      : 'bg-gray-300'
+                      : 'bg-slate-300'
                   }`}
                   aria-pressed={isEnabled}
                 >
@@ -313,9 +313,8 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
           })}
         </div>
 
-        {/* Maintenance Message Input */}
         <div className="pt-2">
-          <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+          <label className="block text-xs font-bold text-slate-700 mb-1.5">
             Maintenance Mode ဖွင့်ထားစဉ် ပြသမည့် အသိပေးစာသား
           </label>
           <textarea
@@ -323,22 +322,22 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
             maxLength={1000}
             value={draft.maintenanceMessage}
             onChange={(e) => setDraft({ ...draft, maintenanceMessage: e.target.value })}
-            className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
           />
         </div>
       </div>
 
       {/* 3. WEBSITE BRANDING & HERO TEXT */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E8DEC9] shadow-sm space-y-4">
-        <div className="flex items-center gap-2.5 pb-3 border-b border-[#EFE5D7]">
-          <div className="w-9 h-9 rounded-xl bg-[#8B5A2B]/10 text-[#8B5A2B] flex items-center justify-center shrink-0">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
             <Globe className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm sm:text-base font-bold text-[#2C1810]">
+            <h4 className="text-sm sm:text-base font-bold text-slate-900">
               ဝဘ်ဆိုက် အမည်နှင့် ပင်မခေါင်းစဉ် စာသားများ (Branding & Hero)
             </h4>
-            <p className="text-xs text-[#7A6353]">
+            <p className="text-xs text-slate-500">
               Header၊ Hero Section နှင့် ရှာဖွေရေးဘား စာသားများကို စိတ်ကြိုက်ပြင်ဆင်နိုင်ပါသည်
             </p>
           </div>
@@ -346,7 +345,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ဝဘ်ဆိုက် အမည် (English) *
             </label>
             <input
@@ -355,12 +354,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={120}
               value={draft.siteNameEn}
               onChange={(e) => setDraft({ ...draft, siteNameEn: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm font-cinzel text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-cinzel text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ဝဘ်ဆိုက် အမည် (မြန်မာ) *
             </label>
             <input
@@ -369,12 +368,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={150}
               value={draft.siteNameMy}
               onChange={(e) => setDraft({ ...draft, siteNameMy: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ပင်မ Hero ခေါင်းစဉ် (မြန်မာ)
             </label>
             <input
@@ -382,12 +381,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={200}
               value={draft.heroTitleMy}
               onChange={(e) => setDraft({ ...draft, heroTitleMy: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ပင်မ Hero ဖော်ပြချက် စာပိုဒ်
             </label>
             <textarea
@@ -395,12 +394,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={1000}
               value={draft.heroSubtitle}
               onChange={(e) => setDraft({ ...draft, heroSubtitle: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ရှာဖွေရေးဘား (Search Placeholder)
             </label>
             <input
@@ -408,23 +407,23 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={200}
               value={draft.searchPlaceholder}
               onChange={(e) => setDraft({ ...draft, searchPlaceholder: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
         </div>
       </div>
 
       {/* 4. FATWA DEPARTMENT SETTINGS */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E8DEC9] shadow-sm space-y-4">
-        <div className="flex items-center gap-2.5 pb-3 border-b border-[#EFE5D7]">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
           <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm sm:text-base font-bold text-[#2C1810]">
+            <h4 className="text-sm sm:text-base font-bold text-slate-900">
               ဖသ်ဝါ ဓမ္မသတ်ဌာန စာသားနှင့် သတိပေးချက်များ
             </h4>
-            <p className="text-xs text-[#7A6353]">
+            <p className="text-xs text-slate-500">
               ဖသ်ဝါစာမျက်နှာ၏ ခေါင်းစဉ်၊ သတိပေးစာ ၂ ခုနှင့် တိုက်ရိုက် WhatsApp နံပါတ်ကို ပြင်ဆင်နိုင်ပါသည်
             </p>
           </div>
@@ -432,7 +431,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ဖသ်ဝါဌာန ခေါင်းစဉ်
             </label>
             <input
@@ -440,12 +439,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={200}
               value={draft.fatwaTitle}
               onChange={(e) => setDraft({ ...draft, fatwaTitle: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ဖသ်ဝါဌာန WhatsApp နံပါတ် (အလွတ်ထားပါက အဖွဲ့ဝင် ၁ ၏ နံပါတ်ကို သုံးမည်)
             </label>
             <input
@@ -454,12 +453,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               value={draft.fatwaWhatsappNumber}
               onChange={(e) => setDraft({ ...draft, fatwaWhatsappNumber: e.target.value })}
               placeholder="+959xxxxxxxxx"
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm font-mono text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-mono text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               ဖသ်ဝါဌာန မိတ်ဆက်စာသား
             </label>
             <textarea
@@ -467,12 +466,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={1000}
               value={draft.fatwaSubtitle}
               onChange={(e) => setDraft({ ...draft, fatwaSubtitle: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               အထူးသတိပေးချက် (၁) - လင်မယားနှင့် အမွေဆိုင်ရာ
             </label>
             <textarea
@@ -480,12 +479,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={1000}
               value={draft.fatwaNotice1}
               onChange={(e) => setDraft({ ...draft, fatwaNotice1: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               အထူးသတိပေးချက် (၂) - မဇ်ဟဗ် လမ်းစဉ်သတ်မှတ်ချက်
             </label>
             <textarea
@@ -493,20 +492,20 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={1000}
               value={draft.fatwaNotice2}
               onChange={(e) => setDraft({ ...draft, fatwaNotice2: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
         </div>
       </div>
 
       {/* 5. FOOTER & CONTACT INFO */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#E8DEC9] shadow-sm space-y-4">
-        <div className="flex items-center gap-2.5 pb-3 border-b border-[#EFE5D7]">
-          <div className="w-9 h-9 rounded-xl bg-[#8B5A2B]/10 text-[#8B5A2B] flex items-center justify-center shrink-0">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm sm:text-base font-bold text-[#2C1810]">
+            <h4 className="text-sm sm:text-base font-bold text-slate-900">
               Footer နှင့် တရားဝင် အီးမေးလ် အချက်အလက်များ
             </h4>
           </div>
@@ -514,7 +513,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               Footer မိတ်ဆက်စာပိုဒ်
             </label>
             <textarea
@@ -522,12 +521,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={1000}
               value={draft.footerDescription}
               onChange={(e) => setDraft({ ...draft, footerDescription: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               တရားဝင် ဆက်သွယ်ရန် Email
             </label>
             <input
@@ -535,12 +534,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={200}
               value={draft.contactEmail}
               onChange={(e) => setDraft({ ...draft, contactEmail: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm font-mono text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-mono text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               အောက်ခြေ ညာဘက် Tagline
             </label>
             <input
@@ -548,12 +547,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={200}
               value={draft.footerTagline}
               onChange={(e) => setDraft({ ...draft, footerTagline: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               Copyright စာသား
             </label>
             <input
@@ -561,15 +560,15 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               maxLength={200}
               value={draft.footerCopyright}
               onChange={(e) => setDraft({ ...draft, footerCopyright: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:bg-white"
             />
           </div>
         </div>
       </div>
 
       {/* Bottom Action Bar */}
-      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DEC9] shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="text-xs text-[#7A6353] flex items-center gap-2">
+      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="text-xs text-slate-500 flex items-center gap-2 tabular-nums">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>
             {siteConfig.updatedAt
@@ -583,7 +582,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="px-4 py-2.5 bg-[#FAF7F2] hover:bg-[#F0E6D8] text-[#633A18] rounded-xl text-xs font-semibold border border-[#D9C4AC] flex items-center gap-1.5"
+              className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold border border-slate-200 flex items-center gap-1.5"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>မူလအတိုင်း ပြန်ထားမည်</span>
@@ -602,7 +601,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="px-2 py-1 text-xs text-[#6B5240]"
+                className="px-2 py-1 text-xs text-slate-600"
               >
                 မလုပ်ပါ
               </button>
@@ -612,7 +611,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
           <button
             type="submit"
             disabled={isSaving}
-            className="px-6 py-2.5 bg-gradient-to-r from-[#8B5A2B] to-[#633A18] hover:from-[#9D6833] hover:to-[#74451E] disabled:opacity-60 text-white font-bold rounded-xl shadow-md text-xs sm:text-sm flex items-center gap-2"
+            className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm flex items-center gap-2"
           >
             <Save className="w-4 h-4" />
             <span>{isSaving ? 'Sync လုပ်နေသည်...' : 'ပြင်ဆင်ချက်များ အားလုံးထံ Sync သိမ်းမည်'}</span>

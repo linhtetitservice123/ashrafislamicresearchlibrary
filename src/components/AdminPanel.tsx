@@ -473,29 +473,28 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 font-burmese space-y-6">
       {/* Toast Notification */}
       {adminToast && (
-        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 bg-[#1B3F2B] text-[#E3F8EB] px-4 py-3 rounded-2xl shadow-2xl border border-[#4ADE80]/40 flex items-center gap-2 text-xs sm:text-sm font-semibold">
-          <CheckCircle2 className="w-5 h-5 text-[#4ADE80] shrink-0" />
+        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 bg-[#0B1917] text-emerald-50 px-4 py-3 rounded-2xl shadow-2xl border border-emerald-500/40 flex items-center gap-2 text-xs sm:text-sm font-semibold">
+          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           <span className="break-words">{adminToast}</span>
         </div>
       )}
 
       {/* Top Admin Header Bar */}
-      <div className="bg-gradient-to-r from-[#24130B] via-[#3B1E0F] to-[#1C0E07] text-white rounded-3xl p-5 sm:p-8 shadow-xl border border-[#5C381E] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+      <div className="bg-gradient-to-r from-[#0B1917] via-[#102622] to-[#0F172A] text-white rounded-3xl p-5 sm:p-8 shadow-xl border border-emerald-950 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
         <div className="flex items-start sm:items-center gap-4 min-w-0 w-full lg:w-auto">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#8B5A2B] to-[#5C361C] border border-[#D9A86B]/40 flex items-center justify-center shadow-lg shrink-0">
-            <ShieldCheck className="w-7 h-7 sm:w-8 sm:h-8 text-[#FAF2E6]" />
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shadow-lg shrink-0">
+            <ShieldCheck className="w-7 h-7 sm:w-8 sm:h-8 text-emerald-300" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-lg sm:text-2xl font-bold font-cinzel tracking-wider text-[#F5EFE6]">
+              <h1 className="text-lg sm:text-2xl font-bold font-cinzel tracking-wider text-white">
                 ADMIN CONTROL CENTER
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#10B981]/20 text-[#34D399] border border-[#10B981]/40 inline-flex items-center gap-1.5 max-w-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+              <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 inline-flex items-center gap-1.5 max-w-full">
                 <span className="truncate">{authUserEmail}</span>
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#D4B996] mt-1">
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
               ဝဘ်ဆိုက်တစ်ခုလုံး၏ စာအုပ်များ၊ Telegram ချိတ်ဆက်မှု၊ ဖသ်ဝါများ၊ အဖွဲ့ဝင်များနှင့် Admin အကောင့်များကို စီမံခန့်ခွဲခြင်း
             </p>
           </div>
@@ -505,7 +504,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         <div className="flex items-center gap-2.5 flex-wrap w-full lg:w-auto justify-end">
           <button
             onClick={onNavigateHome}
-            className="flex items-center gap-1.5 px-4 py-2 bg-white/10 hover:bg-white/15 text-[#EAD8B5] hover:text-white rounded-xl text-xs sm:text-sm font-semibold border border-white/20 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 bg-white/10 hover:bg-white/15 text-slate-100 hover:text-white rounded-xl text-xs sm:text-sm font-semibold border border-white/15 transition-all"
             title="စာဖတ်သူများမြင်တွေ့ရမည့် နေရာသို့ သွားကြည့်ရန်"
           >
             <Eye className="w-4 h-4 shrink-0" />
@@ -514,7 +513,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
           <button
             onClick={onLogout}
-            className="flex items-center gap-1.5 px-4 py-2 bg-[#7F1D1D]/70 hover:bg-[#991B1B] text-[#FEE2E2] rounded-xl text-xs sm:text-sm font-semibold border border-red-500/30 transition-all shadow-sm"
+            className="flex items-center gap-1.5 px-4 py-2 bg-rose-950/70 hover:bg-rose-900 text-rose-100 rounded-xl text-xs sm:text-sm font-semibold border border-rose-500/30 transition-all shadow-sm"
             title="Google အကောင့်မှ ထွက်မည်"
           >
             <LogOut className="w-4 h-4 shrink-0" />
@@ -525,66 +524,66 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
       {/* Admin Stats Overview Bar */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white rounded-2xl p-4 border border-[#E8DEC9] shadow-sm flex items-center gap-3 min-w-0">
-          <div className="p-2.5 sm:p-3 rounded-xl bg-[#8B5A2B]/10 text-[#8B5A2B] shrink-0">
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
+          <div className="p-2.5 sm:p-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">
             <BookOpen className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] sm:text-xs text-[#7A6353] truncate">တင်ထားသော စာအုပ်များ</div>
-            <div className="text-lg sm:text-xl font-bold font-cinzel text-[#2C1810]">
-              {papers.length} <span className="text-xs text-[#7A6353] font-normal">Books</span>
+            <div className="text-[11px] sm:text-xs text-slate-500 truncate">တင်ထားသော စာအုပ်များ</div>
+            <div className="text-lg sm:text-xl font-bold font-cinzel text-slate-900 tabular-nums">
+              {papers.length} <span className="text-xs text-slate-500 font-normal">Books</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 border border-[#E8DEC9] shadow-sm flex items-center gap-3 min-w-0">
-          <div className="p-2.5 sm:p-3 rounded-xl bg-[#0088CC]/10 text-[#0088CC] shrink-0">
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
+          <div className="p-2.5 sm:p-3 rounded-xl bg-sky-50 text-sky-600 border border-sky-100 shrink-0">
             <Send className="w-5 h-5 fill-current" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] sm:text-xs text-[#7A6353] truncate">Telegram ချိတ်ဆက်ပြီး</div>
-            <div className="text-lg sm:text-xl font-bold font-cinzel text-[#2C1810]">
+            <div className="text-[11px] sm:text-xs text-slate-500 truncate">Telegram ချိတ်ဆက်ပြီး</div>
+            <div className="text-lg sm:text-xl font-bold font-cinzel text-slate-900 tabular-nums">
               {papers.filter((p) => p.telegramLink).length}{' '}
-              <span className="text-xs text-[#7A6353] font-normal">Posts</span>
+              <span className="text-xs text-slate-500 font-normal">Posts</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 border border-[#E8DEC9] shadow-sm flex items-center gap-3 min-w-0">
-          <div className="p-2.5 sm:p-3 rounded-xl bg-[#047857]/10 text-[#047857] shrink-0">
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
+          <div className="p-2.5 sm:p-3 rounded-xl bg-teal-50 text-teal-700 border border-teal-100 shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] sm:text-xs text-[#7A6353] truncate">ဖသ်ဝါမေးခွန်းများ</div>
-            <div className="text-lg sm:text-xl font-bold font-cinzel text-[#2C1810]">
+            <div className="text-[11px] sm:text-xs text-slate-500 truncate">ဖသ်ဝါမေးခွန်းများ</div>
+            <div className="text-lg sm:text-xl font-bold font-cinzel text-slate-900 tabular-nums">
               {userFatwas.length}{' '}
-              <span className="text-xs text-[#7A6353] font-normal">Inquiries</span>
+              <span className="text-xs text-slate-500 font-normal">Inquiries</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 border border-[#E8DEC9] shadow-sm flex items-center gap-3 min-w-0">
-          <div className="p-2.5 sm:p-3 rounded-xl bg-[#8B5A2B]/10 text-[#8B5A2B] shrink-0">
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
+          <div className="p-2.5 sm:p-3 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
             <Users className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] sm:text-xs text-[#7A6353] truncate">အဖွဲ့ဝင် / ဖုန်းနံပါတ်</div>
-            <div className="text-lg sm:text-xl font-bold font-cinzel text-[#2C1810]">
+            <div className="text-[11px] sm:text-xs text-slate-500 truncate">အဖွဲ့ဝင် / ဖုန်းနံပါတ်</div>
+            <div className="text-lg sm:text-xl font-bold font-cinzel text-slate-900 tabular-nums">
               {teamMembers.length}{' '}
-              <span className="text-xs text-[#7A6353] font-normal">Members</span>
+              <span className="text-xs text-slate-500 font-normal">Members</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Main Navigation Tabs (Clean Responsive 6-Tab Grid) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-white rounded-2xl p-2 border border-[#DECCB5] shadow-sm">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-white rounded-2xl p-2 border border-slate-200 shadow-sm">
         <button
           onClick={() => setActiveTab('system')}
           className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all ${
             activeTab === 'system'
-              ? 'bg-[#24130B] text-[#FAF7F2] shadow-md border border-[#8B5A2B]'
-              : 'text-[#5C3B23] hover:bg-[#FAF7F2]'
+              ? 'bg-[#0B1917] text-white shadow-sm border border-emerald-800/60'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
           <Sliders className="w-4 h-4 shrink-0" />
@@ -593,10 +592,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
         <button
           onClick={() => setActiveTab('books')}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all ${
+          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all tabular-nums ${
             activeTab === 'books'
-              ? 'bg-[#8B5A2B] text-white shadow-md'
-              : 'text-[#5C3B23] hover:bg-[#FAF7F2]'
+              ? 'bg-emerald-700 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
           <BookOpen className="w-4 h-4 shrink-0" />
@@ -607,8 +606,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           onClick={() => setActiveTab('telegram')}
           className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all ${
             activeTab === 'telegram'
-              ? 'bg-[#0088CC] text-white shadow-md'
-              : 'text-[#5C3B23] hover:bg-[#FAF7F2]'
+              ? 'bg-sky-600 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
           <Send className="w-4 h-4 fill-current shrink-0" />
@@ -617,10 +616,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
         <button
           onClick={() => setActiveTab('fatwas')}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all ${
+          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all tabular-nums ${
             activeTab === 'fatwas'
-              ? 'bg-[#15803D] text-white shadow-md'
-              : 'text-[#5C3B23] hover:bg-[#FAF7F2]'
+              ? 'bg-teal-700 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
           <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -629,10 +628,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
         <button
           onClick={() => setActiveTab('team')}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all ${
+          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all tabular-nums ${
             activeTab === 'team'
-              ? 'bg-[#7C3AED] text-white shadow-md'
-              : 'text-[#5C3B23] hover:bg-[#FAF7F2]'
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
           <Users className="w-4 h-4 shrink-0" />
@@ -641,10 +640,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
         <button
           onClick={() => setActiveTab('admins')}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all ${
+          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all tabular-nums ${
             activeTab === 'admins'
-              ? 'bg-[#543014] text-[#FAF7F2] shadow-md border border-[#D9A86B]/50'
-              : 'text-[#5C3B23] hover:bg-[#FAF7F2]'
+              ? 'bg-slate-900 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
           <UserCheck className="w-4 h-4 shrink-0" />
@@ -670,22 +669,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {activeTab === 'books' && (
         <div className="space-y-5">
           {/* Action Bar: Add Book, Search, Filter */}
-          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DEC9] shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#998375]" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={bookSearch}
                 onChange={(e) => setBookSearch(e.target.value)}
                 placeholder="စာအုပ်အမည်၊ စာရေးသူ၊ မှတ်ပုံတင်အမှတ်ဖြင့် ရှာဖွေပါ..."
-                className="w-full pl-10 pr-4 py-2.5 bg-[#FAF7F2] border border-[#DECCB5] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#8B5A2B]"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-emerald-600"
               />
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={handleOpenAddBook}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#8B5A2B] to-[#6E421C] hover:from-[#9D6833] hover:to-[#7E4C21] text-white font-bold rounded-xl shadow-md border border-[#D9A86B]/40 transition-all text-xs sm:text-sm"
+                className="flex items-center gap-2 px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-sm transition-all text-xs sm:text-sm"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>စာအုပ်အသစ် တင်မည် (Upload)</span>
@@ -694,10 +693,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               {papers.length === 0 && (
                 <button
                   onClick={handleLoadSamplePaper}
-                  className="flex items-center gap-1.5 px-3 py-2.5 bg-[#FAF7F2] hover:bg-[#F2ECE1] text-[#8B5A2B] font-semibold rounded-xl border border-[#D9C4AC] text-xs transition-all"
+                  className="flex items-center gap-1.5 px-3 py-2.5 bg-slate-50 hover:bg-slate-100 text-emerald-700 font-semibold rounded-xl border border-slate-200 text-xs transition-all"
                   title="အစမ်းသဘော နမူနာစာတမ်း ၁ အုပ် ထည့်ကြည့်ရန်"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#D9A86B]" />
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
                   <span>နမူနာ ၁ အုပ် ထည့်ကြည့်ရန်</span>
                 </button>
               )}
@@ -706,19 +705,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
           {/* Books List Table / Cards */}
           {filteredPapers.length === 0 ? (
-            <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-[#DFD1BF]">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#FAF7F2] flex items-center justify-center text-[#8B5A2B]">
+            <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-slate-200">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-700">
                 <BookOpen className="w-8 h-8" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-[#34180A] mb-1">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">
                 {bookSearch ? 'ရှာဖွေမှုနှင့် ကိုက်ညီသော စာအုပ် မရှိပါ' : 'တင်ထားသော စာအုပ်စာတမ်းများ မရှိသေးပါ'}
               </h3>
-              <p className="text-xs sm:text-sm text-[#7A6353] max-w-md mx-auto mb-6">
+              <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6">
                 Demo စာအုပ်များကို အောင်မြင်စွာ ဖျက်ပစ်ပြီးဖြစ်ပါသည်။ ယခုအခါ Admin အနေဖြင့် မိမိတင်လိုသော အစ္စလာမ့်စာတမ်းများကို စတင်တင်သွင်းနိုင်ပါပြီ။
               </p>
               <button
                 onClick={handleOpenAddBook}
-                className="px-6 py-3 bg-[#8B5A2B] hover:bg-[#73431B] text-white font-bold rounded-xl shadow-md transition-all text-xs sm:text-sm inline-flex items-center gap-2"
+                className="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-sm transition-all text-xs sm:text-sm inline-flex items-center gap-2"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>ပထမဆုံး စာအုပ် စတင်တင်သွင်းမည်</span>
@@ -731,40 +730,40 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 return (
                   <div
                     key={paper.id}
-                    className="bg-white rounded-2xl p-5 border border-[#E8DEC9] shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                    className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                   >
                     <div className="flex-1 space-y-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-xs font-bold text-[#8B5A2B] px-2 py-0.5 rounded bg-[#8B5A2B]/10 border border-[#8B5A2B]/20">
+                        <span className="font-mono text-xs font-bold text-emerald-800 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 tabular-nums">
                           {paper.referenceNumber}
                         </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F4EFE6] text-[#70421B] border border-[#DECCB5]">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
                           {categoryConfig?.nameMy || paper.category}
                         </span>
-                        <span className="text-xs text-[#8C6D53] font-mono">
-                          {paper.publicationYear} • {paper.pages} မျက်နှာ • {paper.fileSize}
+                        <span className="text-xs text-slate-500 font-mono tabular-nums">
+                          {paper.publicationYear} · {paper.pages} မျက်နှာ · {paper.fileSize}
                         </span>
                         {paper.telegramLink ? (
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#E0F2FE] text-[#0284C7] border border-[#BAE6FD] flex items-center gap-1">
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1">
                             <Send className="w-3 h-3 fill-current" />
                             <span>Telegram Post ချိတ်ပြီး</span>
                           </span>
                         ) : (
-                          <span className="text-[11px] px-2 py-0.5 rounded bg-gray-100 text-gray-500 border border-gray-200">
+                          <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">
                             ပင်မ Channel သို့ ညွှန်ထားသည်
                           </span>
                         )}
                       </div>
 
-                      <h4 className="text-base sm:text-lg font-bold text-[#2C1810]">
+                      <h4 className="text-base sm:text-lg font-bold text-slate-900">
                         {paper.title}
                       </h4>
 
-                      <p className="text-xs text-[#6B5240]">
-                        ✍️ ရေးသားသူ: <strong>{paper.author}</strong> {paper.authorTitle && `(${paper.authorTitle})`}
+                      <p className="text-xs text-slate-600">
+                        ရေးသားသူ: <strong className="text-slate-900">{paper.author}</strong> {paper.authorTitle && `(${paper.authorTitle})`}
                       </p>
 
-                      <p className="text-xs text-[#7A6353] line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
                         {paper.abstract}
                       </p>
 
@@ -776,24 +775,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             value={inlineTelegramLink}
                             onChange={(e) => setInlineTelegramLink(e.target.value)}
                             placeholder="https://t.me/channel_name/123..."
-                            className="flex-1 px-3 py-1.5 text-xs font-mono bg-[#F0F8FD] border border-[#8CE0FF] rounded-lg outline-none"
+                            className="flex-1 px-3 py-1.5 text-xs font-mono bg-sky-50 border border-sky-200 rounded-lg outline-none focus:border-sky-500"
                           />
                           <button
                             onClick={() => handleSaveInlineTelegram(paper.id)}
-                            className="px-3 py-1.5 bg-[#0088CC] hover:bg-[#0077B5] text-white text-xs font-semibold rounded-lg"
+                            className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-lg"
                           >
                             သိမ်းမည်
                           </button>
                           <button
                             onClick={() => setEditingTelegramPaperId(null)}
-                            className="px-2 py-1.5 text-xs text-gray-500 hover:text-gray-700"
+                            className="px-2 py-1.5 text-xs text-slate-500 hover:text-slate-700"
                           >
                             မလုပ်တော့ပါ
                           </button>
                         </div>
                       ) : (
                         paper.telegramLink && (
-                          <div className="pt-1 text-[11px] text-[#0284C7] flex items-center gap-1 font-mono">
+                          <div className="pt-1 text-[11px] text-sky-600 flex items-center gap-1 font-mono">
                             <Link2 className="w-3 h-3 shrink-0" />
                             <a
                               href={paper.telegramLink}
@@ -815,7 +814,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           setEditingTelegramPaperId(paper.id);
                           setInlineTelegramLink(paper.telegramLink || '');
                         }}
-                        className="px-3 py-1.5 bg-[#F0F8FD] hover:bg-[#E1F3FD] text-[#0088CC] text-xs font-semibold rounded-xl border border-[#BAE6FD] flex items-center gap-1 transition-colors"
+                        className="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold rounded-xl border border-sky-200 flex items-center gap-1 transition-colors"
                         title="ဤစာအုပ်အတွက် Telegram Channel Post လင့်ခ် ထည့်/ပြင်ရန်"
                       >
                         <Send className="w-3.5 h-3.5 fill-current" />
@@ -824,7 +823,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                       <button
                         onClick={() => onOpenReader(paper)}
-                        className="p-2 bg-[#FAF7F2] hover:bg-[#F2ECE1] text-[#633A18] rounded-xl border border-[#D9C4AC] transition-colors"
+                        className="p-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl border border-slate-200 transition-colors"
                         title="ဖတ်ရှုကြည့်မည် (Preview Reader)"
                       >
                         <Eye className="w-4 h-4" />
@@ -832,7 +831,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                       <button
                         onClick={() => handleOpenEditBook(paper)}
-                        className="p-2 bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] rounded-xl border border-[#FCD34D] transition-colors"
+                        className="p-2 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl border border-amber-200 transition-colors"
                         title="အချက်အလက်များ ပြင်ဆင်မည် (Edit)"
                       >
                         <Edit className="w-4 h-4" />
@@ -840,7 +839,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                       <button
                         onClick={() => setDeletingPaperId(paper.id)}
-                        className="p-2 bg-[#FEE2E2] hover:bg-[#FCA5A5] text-[#991B1B] rounded-xl border border-[#F87171] transition-colors"
+                        className="p-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl border border-rose-200 transition-colors"
                         title="စာအုပ်အား ဖျက်ပစ်မည် (Delete)"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -859,16 +858,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* ---------------------------------------------------- */}
       {activeTab === 'telegram' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DFD1BF] shadow-sm space-y-6">
-            <div className="flex items-center gap-3 pb-4 border-b border-[#E8DEC9]">
-              <div className="w-12 h-12 rounded-2xl bg-[#0088CC]/10 text-[#0088CC] flex items-center justify-center">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+            <div className="flex items-center gap-3 pb-4 border-b border-slate-200">
+              <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center">
                 <Send className="w-6 h-6 fill-current" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-[#2C1810]">
+                <h3 className="text-lg font-bold text-slate-900">
                   ပင်မ Telegram Channel လင့်ခ် စီမံခန့်ခွဲမှု
                 </h3>
-                <p className="text-xs text-[#7A6353]">
+                <p className="text-xs text-slate-500">
                   စာဖတ်သူများ ဝဘ်ဆိုက်ရှိ Telegram ခလုတ်ကို နှိပ်လိုက်သည်နှင့် ဤ Channel ဆီသို့ တိုက်ရိုက်ရောက်ရှိသွားပါမည်
                 </p>
               </div>
@@ -876,7 +875,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
             <form onSubmit={handleSaveChannelUrl} className="space-y-4 max-w-2xl">
               <div>
-                <label className="block text-xs font-bold text-[#3B2211] mb-2">
+                <label className="block text-xs font-bold text-slate-800 mb-2">
                   တရားဝင် Telegram Channel / Database URL Link:
                 </label>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
@@ -886,11 +885,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={tgChannelInput}
                     onChange={(e) => setTgChannelInput(e.target.value)}
                     placeholder="https://t.me/Your_Telegram_Channel"
-                    className="flex-1 min-w-0 px-4 py-3 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl font-mono text-xs sm:text-sm text-[#0B4F6C] outline-none focus:border-[#0088CC]"
+                    className="flex-1 min-w-0 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs sm:text-sm text-sky-900 outline-none focus:border-sky-500"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-3 bg-[#0088CC] hover:bg-[#0077B5] text-white font-bold rounded-xl shadow-md text-xs sm:text-sm whitespace-nowrap active:scale-95"
+                    className="px-5 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm whitespace-nowrap active:scale-95"
                   >
                     လင့်ခ် သိမ်းမည်
                   </button>
@@ -902,7 +901,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   href={tgChannelInput || telegramDbUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#F0F8FD] text-[#0088CC] hover:bg-[#E1F3FD] rounded-xl text-xs font-semibold border border-[#BAE6FD]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-sky-50 text-sky-700 hover:bg-sky-100 rounded-xl text-xs font-semibold border border-sky-200"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Channel လင့်ခ် စမ်းသပ်ဖွင့်ကြည့်မည်</span>
@@ -910,9 +909,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
             </form>
 
-            <div className="p-4 bg-[#F0F8FF] rounded-2xl border border-[#BDE0FE] text-xs text-[#0B4F6C] space-y-2">
-              <p className="font-bold">💡 Telegram နှင့် Web အပြန်အလှန် ချိတ်ဆက်ပုံ စနစ်:</p>
-              <ul className="list-disc list-inside space-y-1 leading-relaxed">
+            <div className="p-4 bg-sky-50/70 rounded-2xl border border-sky-200 text-xs text-sky-900 space-y-2">
+              <p className="font-bold">Telegram နှင့် Web အပြန်အလှန် ချိတ်ဆက်ပုံ စနစ်:</p>
+              <ul className="list-disc list-inside space-y-1 leading-relaxed text-sky-800">
                 <li>စာအုပ်တစ်အုပ်ချင်းစီအလိုက် သီးသန့် Telegram Post link ရှိပါက ထိုပို့စ်ဆီသို့ တိုက်ရိုက် ဖွင့်ပေးမည် ဖြစ်ပါသည်။</li>
                 <li>သီးသန့် Post link မထည့်ထားသော စာအုပ်များအတွက် အထက်ပါ ပင်မ Channel လင့်ခ်ဆီသို့ အလိုအလျောက် ညွှန်ပြပေးမည် ဖြစ်ပါသည်။</li>
               </ul>
@@ -927,14 +926,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {activeTab === 'fatwas' && (
         <div className="space-y-5">
           {/* Sub-Tab Switcher */}
-          <div className="bg-white rounded-2xl p-2 border border-[#E8DEC9] shadow-sm grid grid-cols-2 gap-2">
+          <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-sm grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setFatwaSubTab('inquiries')}
-              className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+              className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all tabular-nums ${
                 fatwaSubTab === 'inquiries'
-                  ? 'bg-[#15803D] text-white shadow-sm'
-                  : 'text-[#5C3B23] hover:bg-[#FAF7F2]'
+                  ? 'bg-emerald-700 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -943,10 +942,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <button
               type="button"
               onClick={() => setFatwaSubTab('published')}
-              className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+              className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all tabular-nums ${
                 fatwaSubTab === 'published'
-                  ? 'bg-[#8B5A2B] text-white shadow-sm'
-                  : 'text-[#5C3B23] hover:bg-[#FAF7F2]'
+                  ? 'bg-[#0B1917] text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
               <BookMarked className="w-4 h-4 shrink-0" />
@@ -963,26 +962,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             />
           ) : (
           <>
-          <div className="bg-white rounded-2xl p-5 border border-[#E8DEC9] shadow-sm flex items-center justify-between gap-4">
+          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between gap-4">
             <div>
-              <h3 className="text-lg font-bold text-[#2C1810]">
+              <h3 className="text-lg font-bold text-slate-900">
                 ပြည်သူလူထု မေးမြန်းထားသော ဖသ်ဝါ ဓမ္မသတ် မေးခွန်းများ
               </h3>
-              <p className="text-xs text-[#7A6353]">
+              <p className="text-xs text-slate-500">
                 မေးမြန်းသူများ၏ မေးခွန်းများကို ကြည့်ရှု၍ အဖြေပေးခြင်း၊ တရားဝင်စာကြည့်တိုက်သို့ ထုတ်ပြန်ခြင်းနှင့် ဖျက်ပစ်ခြင်း (Real-Time Sync)
               </p>
             </div>
           </div>
 
           {userFatwas.length === 0 ? (
-            <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-[#DFD1BF]">
+            <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-slate-200">
               <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <ShieldCheck className="w-8 h-8" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-[#34180A] mb-1">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">
                 မေးမြန်းထားသော မေးခွန်းများ မရှိသေးပါ
               </h3>
-              <p className="text-xs sm:text-sm text-[#7A6353]">
+              <p className="text-xs sm:text-sm text-slate-500">
                 ပြည်သူများ ဖသ်ဝါကဏ္ဍမှတစ်ဆင့် မေးခွန်းများ ပေးပို့လာပါက ဤနေရာတွင် Real-Time ချက်ချင်း ပြသပေးမည် ဖြစ်ပါသည်။
               </p>
             </div>
@@ -993,23 +992,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="bg-white rounded-2xl p-5 border border-[#E8DEC9] shadow-sm space-y-3"
+                    className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                          className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${
                             isAnswered
-                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                              : 'bg-amber-100 text-amber-800 border border-amber-300'
+                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                              : 'bg-amber-50 text-amber-800 border border-amber-200'
                           }`}
                         >
-                          {isAnswered ? 'ဖြေကြားပြီး ✓' : 'ဖြေကြားရန် စောင့်ဆိုင်းဆဲ ⏳'}
+                          {isAnswered ? 'ဖြေကြားပြီး ✓' : 'ဖြေကြားရန် စောင့်ဆိုင်းဆဲ'}
                         </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 bg-[#FAF7F2] text-[#6E421B] rounded border border-[#DECCB5]">
+                        <span className="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-700 rounded border border-slate-200">
                           {item.category}
                         </span>
-                        <span className="text-xs text-gray-500 font-mono">
+                        <span className="text-xs text-slate-500 font-mono tabular-nums">
                           {item.submittedAt}
                         </span>
                       </div>
@@ -1017,11 +1016,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <div className="flex items-center gap-2 flex-wrap">
                         <button
                           onClick={() => handleOpenAnswerModal(item)}
-                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1B3F2B] hover:bg-[#153423] text-[#E3F8EB] border border-[#2E7D4E] shadow-sm flex items-center gap-1.5 transition-all active:scale-95"
+                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0B1917] hover:bg-emerald-950 text-emerald-50 border border-emerald-700 shadow-sm flex items-center gap-1.5 transition-all active:scale-95"
                           title="ဤမေးခွန်းအတွက် ဓမ္မသတ် အဖြေတော် တိုက်ရိုက်ရေးသားဖြေကြားမည်"
                         >
-                          <Edit className="w-3.5 h-3.5 text-[#4ADE80]" />
-                          <span>{item.answerText ? 'အဖြေ ပြန်လည်ပြင်ဆင်မည်' : '✍️ အဖြေ ဖြေကြားမည်'}</span>
+                          <Edit className="w-3.5 h-3.5 text-emerald-400" />
+                          <span>{item.answerText ? 'အဖြေ ပြန်လည်ပြင်ဆင်မည်' : 'အဖြေ ဖြေကြားမည်'}</span>
                         </button>
 
                         <button
@@ -1033,7 +1032,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           }
                           className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                             isAnswered
-                              ? 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                              ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                               : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
                           }`}
                         >
@@ -1042,7 +1041,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                         <button
                           onClick={() => onDeleteFatwa(item.id)}
-                          className="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition-colors"
+                          className="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl transition-colors"
                           title="မေးခွန်းအား ဖျက်ပစ်မည်"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1050,41 +1049,41 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       </div>
                     </div>
 
-                    <div className="text-xs text-[#7A6353]">
-                      👤 မေးမြန်းသူ: <strong>{item.inquirerName}</strong> ({item.city || 'မြန်မာ'}) •{' '}
-                      {item.contactType.toUpperCase()}: <span className="font-mono text-[#8B5A2B] font-semibold">{item.contactNumber}</span>
+                    <div className="text-xs text-slate-500">
+                      မေးမြန်းသူ: <strong className="text-slate-900">{item.inquirerName}</strong> ({item.city || 'မြန်မာ'}) ·{' '}
+                      {item.contactType.toUpperCase()}: <span className="font-mono text-emerald-700 font-semibold tabular-nums">{item.contactNumber}</span>
                     </div>
 
-                    <div className="p-3.5 bg-[#FAF7F2] rounded-xl border border-[#E8DEC9] text-xs sm:text-sm text-[#2C1810] leading-relaxed">
-                      <div className="text-[11px] font-bold text-[#8C6D53] mb-1">❓ မေးမြန်းထားသော မေးခွန်း:</div>
+                    <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 leading-relaxed">
+                      <div className="text-[11px] font-bold text-slate-500 mb-1">မေးမြန်းထားသော မေးခွန်း:</div>
                       {item.question}
                     </div>
 
                     {/* Official Answer Display */}
                     {item.answerText ? (
-                      <div className="p-4 bg-emerald-50/80 rounded-2xl border-2 border-emerald-300 text-xs sm:text-sm text-emerald-950 space-y-2">
+                      <div className="p-4 bg-emerald-50/70 rounded-2xl border border-emerald-200 text-xs sm:text-sm text-emerald-950 space-y-2">
                         <div className="flex items-center justify-between pb-2 border-b border-emerald-200">
                           <span className="font-bold text-emerald-900 flex items-center gap-1.5 text-xs sm:text-sm">
                             <ShieldCheck className="w-4 h-4 text-emerald-600" />
                             <span>ဒါရုလ်အိဖ်တာအ် တရားဝင် ဓမ္မသတ် အဖြေတော် (Ruling)</span>
                           </span>
                           {item.answeredAt && (
-                            <span className="text-[11px] text-emerald-700 font-mono">
+                            <span className="text-[11px] text-emerald-700 font-mono tabular-nums">
                               ဖြေကြားသည့်ရက်: {item.answeredAt}
                             </span>
                           )}
                         </div>
-                        <p className="whitespace-pre-line leading-relaxed font-burmese text-[#1C3B28]">
+                        <p className="whitespace-pre-line leading-relaxed font-burmese text-emerald-950">
                           {item.answerText}
                         </p>
                         <div className="pt-2 text-xs text-emerald-800 space-y-1 border-t border-emerald-200/60">
-                          <div>📚 <strong>အထောက်အထား ကျမ်းကိုး:</strong> {item.kitabReference || 'ဟနဖီ ဖိကဟ်ကျမ်းဂန်များ'}</div>
-                          <div>✍️ <strong>ဖြေကြားသူ:</strong> {item.scholarName || 'ဒါရုလ်အိဖ်တာအ် ဓမ္မသတ်အဖွဲ့'}</div>
+                          <div><strong>အထောက်အထား ကျမ်းကိုး:</strong> {item.kitabReference || 'ဟနဖီ ဖိကဟ်ကျမ်းဂန်များ'}</div>
+                          <div><strong>ဖြေကြားသူ:</strong> {item.scholarName || 'ဒါရုလ်အိဖ်တာအ် ဓမ္မသတ်အဖွဲ့'}</div>
                         </div>
                       </div>
                     ) : (
                       <div className="p-3 bg-amber-50/70 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-center justify-between">
-                        <span>⏳ ဤမေးခွန်းအတွက် ဓမ္မသတ် အဖြေတော် မရေးသားရသေးပါ။</span>
+                        <span>ဤမေးခွန်းအတွက် ဓမ္မသတ် အဖြေတော် မရေးသားရသေးပါ။</span>
                         <button
                           onClick={() => handleOpenAnswerModal(item)}
                           className="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition-colors"
@@ -1126,7 +1125,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               showAdminToast('ထုတ်ပြန်ရာတွင် အမှားအယွင်း ဖြစ်ပေါ်နေပါသည်။');
                             }
                           }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#8B5A2B] hover:bg-[#73431B] text-white rounded-xl text-xs font-bold shadow-sm transition-all"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-sm transition-all"
                         >
                           <Radio className="w-3.5 h-3.5" />
                           <span>ဖသ်ဝါစာကြည့်တိုက်သို့ ထုတ်ပြန်မည်</span>
@@ -1175,20 +1174,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* ---------------------------------------------------- */}
       {activeTab === 'team' && (
         <div className="space-y-5">
-          <div className="bg-white rounded-2xl p-5 border border-[#E8DEC9] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-lg font-bold text-[#2C1810] flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#7C3AED]" />
+              <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <Users className="w-5 h-5 text-indigo-600" />
                 <span>အဖွဲ့အစည်း တာဝန်ခံများနှင့် ဖုန်းနံပါတ်များ စီမံခန့်ခွဲမှု</span>
               </h3>
-              <p className="text-xs text-[#7A6353] mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 ဝဘ်ဆိုက်ရှိ "ဆက်သွယ်ရန်" စာမျက်နှာနှင့် Footer တွင် ပြသပေးမည့် အဖွဲ့ဝင်အမည်များ၊ ရာထူးနှင့် ဖုန်း/WhatsApp နံပါတ်များကို စိတ်ကြိုက်ပြင်ဆင်နိုင်ပါသည်
               </p>
             </div>
 
             <button
               onClick={handleOpenAddTeamMember}
-              className="px-5 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold rounded-xl shadow-md text-xs sm:text-sm flex items-center gap-2 transition-all active:scale-95 shrink-0"
+              className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm flex items-center gap-2 transition-all active:scale-95 shrink-0"
             >
               <UserPlus className="w-4 h-4" />
               <span>အဖွဲ့ဝင်အသစ် ထည့်မည်</span>
@@ -1196,20 +1195,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </div>
 
           {teamMembers.length === 0 ? (
-            <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-[#DFD1BF] space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+            <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-slate-200 space-y-4">
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                 <Users className="w-8 h-8" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-[#34180A]">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900">
                 ထည့်သွင်းထားသော အဖွဲ့ဝင်နှင့် ဖုန်းနံပါတ်များ မရှိသေးပါ
               </h3>
-              <p className="text-xs sm:text-sm text-[#7A6353] max-w-md mx-auto leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
                 Demo အချက်အလက်များ အားလုံးကို အောင်မြင်စွာ ပယ်ဖျက်ပြီးဖြစ်ပါသည်။ ယခုအခါ Admin အနေဖြင့် မိမိတို့ အဖွဲ့အစည်းဝင်များ၏ အမည်နှင့် ဖုန်းနံပါတ်များကို စိတ်ကြိုက်ထည့်သွင်းနိုင်ပါပြီ။
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <button
                   onClick={handleOpenAddTeamMember}
-                  className="px-6 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold rounded-xl shadow-md text-xs sm:text-sm inline-flex items-center gap-2"
+                  className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm inline-flex items-center gap-2"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>ပထမဆုံး အဖွဲ့ဝင် စတင်ထည့်သွင်းမည်</span>
@@ -1221,33 +1220,33 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               {teamMembers.map((member) => (
                 <div
                   key={member.id}
-                  className="bg-white rounded-2xl p-5 border border-[#E8DEC9] shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                  className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div>
-                        <span className="text-[11px] font-bold text-[#7C3AED] uppercase tracking-wider block">
+                        <span className="text-[11px] font-bold text-indigo-700 uppercase tracking-wider block">
                           {member.roleMy}
                         </span>
-                        <h4 className="text-base sm:text-lg font-bold text-[#2C1810]">
+                        <h4 className="text-base sm:text-lg font-bold text-slate-900">
                           {member.nameMy}
                         </h4>
                         {member.name && (
-                          <p className="text-xs text-[#7A6353] font-sans">{member.name}</p>
+                          <p className="text-xs text-slate-500 font-sans">{member.name}</p>
                         )}
                       </div>
 
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => handleOpenEditTeamMember(member)}
-                          className="p-2 bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] rounded-xl border border-[#FCD34D] transition-colors"
+                          className="p-2 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl border border-amber-200 transition-colors"
                           title="အချက်အလက် ပြင်ဆင်မည်"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => setDeletingMemberId(member.id)}
-                          className="p-2 bg-[#FEE2E2] hover:bg-[#FCA5A5] text-[#991B1B] rounded-xl border border-[#F87171] transition-colors"
+                          className="p-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl border border-rose-200 transition-colors"
                           title="အဖွဲ့ဝင်အား ဖျက်ပစ်မည်"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1255,30 +1254,30 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       </div>
                     </div>
 
-                    <div className="space-y-1.5 text-xs text-[#5C4535] bg-[#FAF7F2] p-3.5 rounded-xl border border-[#EFE5D7]">
+                    <div className="space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                       <div className="flex items-center gap-2">
-                        <Phone className="w-3.5 h-3.5 text-[#8B5A2B] shrink-0" />
-                        <span>ဖုန်းနံပါတ်: <strong className="font-mono text-[#2C1810]">{member.phoneNumber}</strong></span>
+                        <Phone className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                        <span>ဖုန်းနံပါတ်: <strong className="font-mono text-slate-900 tabular-nums">{member.phoneNumber}</strong></span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <MessageCircle className="w-3.5 h-3.5 text-[#22C55E] shrink-0" />
-                        <span>WhatsApp: <strong className="font-mono text-[#2C1810]">{member.whatsappNumber}</strong></span>
+                        <MessageCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>WhatsApp: <strong className="font-mono text-slate-900 tabular-nums">{member.whatsappNumber}</strong></span>
                       </div>
                       {member.email && (
                         <div className="flex items-center gap-2">
-                          <span className="text-[#8B5A2B]">✉️</span>
+                          <Mail className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                           <span>အီးမေးလ်: {member.email}</span>
                         </div>
                       )}
                       {member.activeHours && (
                         <div className="flex items-center gap-2">
-                          <Clock className="w-3.5 h-3.5 text-[#8B5A2B] shrink-0" />
+                          <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                           <span>ဆက်သွယ်ချိန်: {member.activeHours}</span>
                         </div>
                       )}
                       {member.specialization && (
                         <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#8B5A2B] shrink-0" />
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                           <span>တာဝန်: {member.specialization}</span>
                         </div>
                       )}
@@ -1288,18 +1287,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <div className="pt-1 flex items-center gap-2">
                     <a
                       href={`tel:${member.phoneNumber}`}
-                      className="flex-1 py-2 px-3 bg-[#FAF7F2] hover:bg-[#F0E6D8] text-[#3D2211] border border-[#D9C4AC] rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2 px-3 bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5"
                     >
-                      <Phone className="w-3.5 h-3.5 text-[#8B5A2B]" />
+                      <Phone className="w-3.5 h-3.5 text-emerald-700" />
                       <span>ဖုန်းခေါ်ကြည့်ရန်</span>
                     </a>
                     <a
                       href={`https://wa.me/${member.whatsappNumber.replace(/[^0-9]/g, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-2 px-3 bg-[#1B3F2B] hover:bg-[#153423] text-white rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2 px-3 bg-[#0B1917] hover:bg-emerald-950 text-white rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 text-[#4ADE80]" />
+                      <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
                       <span>WhatsApp စမ်းသပ်</span>
                     </a>
                   </div>
@@ -1316,16 +1315,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {activeTab === 'admins' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left: Add New Admin Gmail Form */}
-          <div className="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-7 border border-[#DFD1BF] shadow-sm space-y-5">
-            <div className="flex items-center gap-3 pb-4 border-b border-[#E8DEC9]">
-              <div className="w-11 h-11 rounded-2xl bg-[#24130B] text-[#D9A86B] flex items-center justify-center shrink-0">
+          <div className="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+            <div className="flex items-center gap-3 pb-4 border-b border-slate-200">
+              <div className="w-11 h-11 rounded-2xl bg-[#0B1917] text-emerald-300 flex items-center justify-center shrink-0">
                 <UserPlus className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-base sm:text-lg font-bold text-[#2C1810]">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
                   Admin အသစ် ခန့်အပ်ရန်
                 </h3>
-                <p className="text-xs text-[#7A6353]">
+                <p className="text-xs text-slate-500">
                   အခြား Gmail အကောင့်တစ်ခုသို့ Admin Control Panel ဝင်ရောက်ခွင့် ပေးအပ်ပါ
                 </p>
               </div>
@@ -1335,12 +1334,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <div
                 className={`p-3.5 rounded-xl border flex items-start gap-2 text-xs font-semibold ${
                   adminFormMessage.isError
-                    ? 'bg-red-50 border-red-200 text-red-700'
+                    ? 'bg-rose-50 border-rose-200 text-rose-700'
                     : 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 }`}
               >
                 {adminFormMessage.isError ? (
-                  <AlertTriangle className="w-4 h-4 shrink-0 text-red-500 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 shrink-0 text-rose-500 mt-0.5" />
                 ) : (
                   <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
                 )}
@@ -1350,24 +1349,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
             <form onSubmit={handleAddAdminSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+                <label className="block text-xs font-bold text-slate-800 mb-1.5">
                   ခန့်အပ်လိုသော Gmail လိပ်စာ *
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#8B5A2B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-emerald-700 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
                     value={newAdminEmail}
                     onChange={(e) => setNewAdminEmail(e.target.value)}
                     placeholder="example@gmail.com"
-                    className="w-full pl-10 pr-4 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B] font-mono"
+                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+                <label className="block text-xs font-bold text-slate-800 mb-1.5">
                   အမည် / တာဝန်မှတ်ချက် (Optional)
                 </label>
                 <input
@@ -1375,69 +1374,69 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   value={newAdminName}
                   onChange={(e) => setNewAdminName(e.target.value)}
                   placeholder="ဥပမာ - စာကြည့်တိုက် တာဝန်ခံ / မုဖ်သီ"
-                  className="w-full px-4 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isAddingAdmin}
-                className="w-full py-3 px-5 bg-[#8B5A2B] hover:bg-[#73431B] disabled:opacity-60 text-white font-bold rounded-xl shadow-md text-xs sm:text-sm transition-all flex items-center justify-center gap-2"
+                className="w-full py-3 px-5 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm transition-all flex items-center justify-center gap-2"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>{isAddingAdmin ? 'ခန့်အပ်နေပါသည်...' : 'Admin အဖြစ် ခန့်အပ်မည်'}</span>
               </button>
             </form>
 
-            <div className="p-3.5 bg-[#FAF7F2] rounded-2xl border border-[#E8DEC9] text-[11px] text-[#6E533F] leading-relaxed">
-              💡 ခန့်အပ်လိုက်သော Gmail အကောင့်ဖြင့် ဝဘ်ဆိုက်သို့ Login ဝင်ရောက်လိုက်သည်နှင့် Admin Control Panel ကို အလိုအလျောက် တိုက်ရိုက်မြင်တွေ့ရမည် ဖြစ်ပါသည်။ အခြားသာမန်အကောင့်များ ဝင်ရောက်ပါက Admin Panel ကို မြင်တွေ့ရမည် မဟုတ်ပါ။
+            <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+              ခန့်အပ်လိုက်သော Gmail အကောင့်ဖြင့် ဝဘ်ဆိုက်သို့ Login ဝင်ရောက်လိုက်သည်နှင့် Admin Control Panel ကို အလိုအလျောက် တိုက်ရိုက်မြင်တွေ့ရမည် ဖြစ်ပါသည်။ အခြားသာမန်အကောင့်များ ဝင်ရောက်ပါက Admin Panel ကို မြင်တွေ့ရမည် မဟုတ်ပါ။
             </div>
           </div>
 
           {/* Right: Authorized Admin List */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-7 border border-[#DFD1BF] shadow-sm space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E8DEC9]">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
-                <Shield className="w-5 h-5 text-[#8B5A2B]" />
-                <h3 className="text-base sm:text-lg font-bold text-[#2C1810]">
+                <Shield className="w-5 h-5 text-emerald-700" />
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
                   Admin အခွင့်အရေး ရရှိထားသော Gmail အကောင့်များ
                 </h3>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FAF7F2] text-[#7A491C] border border-[#D9C4AC]">
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 tabular-nums">
                 စုစုပေါင်း {secondaryAdmins.length + 1} ဦး
               </span>
             </div>
 
             <div className="space-y-3">
               {/* Primary Owner Admin Card (Always Protected) */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF7F2] to-[#F5EFE6] border-2 border-[#D9A86B]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-emerald-50/50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0 space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#24130B] text-[#EAD8B5]">
+                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#0B1917] text-emerald-200">
                       ပင်မပိုင်ရှင် Admin (Owner)
                     </span>
                     {authUserEmail.toLowerCase() === OWNER_ADMIN_EMAIL && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                         သင်၏လက်ရှိအကောင့်
                       </span>
                     )}
                   </div>
-                  <div className="font-mono text-sm font-bold text-[#2C1810] break-all">
+                  <div className="font-mono text-sm font-bold text-slate-900 break-all">
                     {OWNER_ADMIN_EMAIL}
                   </div>
-                  <p className="text-[11px] text-[#7A6353]">
+                  <p className="text-[11px] text-slate-500">
                     မူလပင်မ Admin အကောင့်ဖြစ်ပြီး အမြဲတမ်း ကာကွယ်ထားပါသည်။
                   </p>
                 </div>
 
-                <span className="self-start sm:self-center px-3 py-1 rounded-xl bg-white/80 border border-[#D9C4AC] text-[11px] font-semibold text-[#70421B] shrink-0">
+                <span className="self-start sm:self-center px-3 py-1 rounded-xl bg-white border border-slate-200 text-[11px] font-semibold text-emerald-800 shrink-0">
                   Protected
                 </span>
               </div>
 
               {/* Secondary Authorized Admin Cards */}
               {secondaryAdmins.length === 0 ? (
-                <div className="p-8 rounded-2xl border-2 border-dashed border-[#E8DEC9] text-center text-xs text-[#7A6353]">
+                <div className="p-8 rounded-2xl border-2 border-dashed border-slate-200 text-center text-xs text-slate-500">
                   အခြား Gmail အကောင့်များကို Admin အဖြစ် ထပ်မံခန့်အပ်ထားခြင်း မရှိသေးပါ။ ဘယ်ဘက်ရှိ ဖောင်မှတစ်ဆင့် ထည့်သွင်းနိုင်ပါသည်။
                 </div>
               ) : (
@@ -1446,35 +1445,35 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   return (
                     <div
                       key={admin.email}
-                      className="p-4 rounded-2xl bg-white border border-[#E8DEC9] hover:border-[#D9C4AC] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8B5A2B]/10 text-[#6E421B] border border-[#D9C4AC]">
+                          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                             ခန့်အပ်ထားသော Admin
                           </span>
                           {isCurrentUser && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                               သင်၏လက်ရှိအကောင့်
                             </span>
                           )}
                         </div>
-                        <div className="font-mono text-sm font-bold text-[#2C1810] break-all">
+                        <div className="font-mono text-sm font-bold text-slate-900 break-all">
                           {admin.email}
                         </div>
                         {admin.name && (
-                          <div className="text-xs font-semibold text-[#543825]">
+                          <div className="text-xs font-semibold text-slate-700">
                             {admin.name}
                           </div>
                         )}
-                        <div className="text-[11px] text-[#8C7667] break-all">
-                          ခန့်အပ်သူ: {admin.addedBy} • ရက်စွဲ: {admin.addedAt}
+                        <div className="text-[11px] text-slate-500 break-all tabular-nums">
+                          ခန့်အပ်သူ: {admin.addedBy} · ရက်စွဲ: {admin.addedAt}
                         </div>
                       </div>
 
                       <button
                         onClick={() => setRevokingAdminEmail(admin.email)}
-                        className="self-start sm:self-center px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded-xl border border-red-200 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
+                        className="self-start sm:self-center px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl border border-rose-200 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
                         title="ဤအကောင့်မှ Admin အခွင့်အရေး ရုပ်သိမ်းမည်"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1493,24 +1492,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* MODAL: ADD / EDIT BOOK MODAL                          */}
       {/* ---------------------------------------------------- */}
       {isAddBookModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-          <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-[#DFD1BF] flex flex-col max-h-[92vh] overflow-hidden animate-fade-in font-burmese">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+          <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden animate-fade-in font-burmese">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-gradient-to-r from-[#24130B] to-[#4A2613] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-gradient-to-r from-[#0B1917] via-[#102622] to-[#0F172A] text-white flex items-center justify-between border-b border-emerald-950">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#D9A86B]/20 flex items-center justify-center text-[#EAD8B5]">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold">
                     {editingPaper ? 'စာအုပ်စာတမ်း အချက်အလက် ပြင်ဆင်ခြင်း' : 'စာအုပ်စာတမ်း အသစ် တင်သွင်းခြင်း'}
                   </h3>
-                  <p className="text-xs text-[#D9A86B]">Islamic Research Archive Publication</p>
+                  <p className="text-xs text-slate-300">Islamic Research Archive Publication</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsAddBookModalOpen(false)}
-                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10"
+                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1520,7 +1519,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <form onSubmit={handleSaveBookForm} className="p-6 overflow-y-auto flex-1 space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာအုပ် / စာတမ်း ခေါင်းစဉ် (Book Title) *
                   </label>
                   <input
@@ -1529,12 +1528,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
                     placeholder="ဥပမာ - အစ္စလာမ့်ဘဏ်လုပ်ငန်းနှင့် ဖိကဟ်ပညတ်ချက်များ..."
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     မူရင်းဘာသာ ခေါင်းစဉ် (Original Arabic/Urdu Script)
                   </label>
                   <input
@@ -1542,12 +1541,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formTitleOriginal}
                     onChange={(e) => setFormTitleOriginal(e.target.value)}
                     placeholder="ဥပမာ - بحوث فقهية معاصرة..."
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none font-arabic"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 font-arabic"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     ရေးသားသူ ပညာရှင် (Author) *
                   </label>
                   <input
@@ -1556,12 +1555,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formAuthor}
                     onChange={(e) => setFormAuthor(e.target.value)}
                     placeholder="ဥပမာ - မုဖ်သီ အုမရ် ဖာရူးက်..."
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာရေးသူ ရာထူး/ဘွဲ့ (Author Designation)
                   </label>
                   <input
@@ -1569,18 +1568,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formAuthorTitle}
                     onChange={(e) => setFormAuthorTitle(e.target.value)}
                     placeholder="ဥပမာ - ဥက္ကဋ္ဌ၊ ဖိကဟ်သုတေသနဘုတ်အဖွဲ့..."
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     ကဏ္ဍ (Category) *
                   </label>
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value as PaperCategory)}
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   >
                     {Object.entries(CATEGORIES_CONFIG).map(([key, config]) => (
                       <option key={key} value={key}>
@@ -1591,15 +1590,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     ဘာသာစကား (Language) *
                   </label>
                   <select
                     value={formLanguage}
                     onChange={(e) => setFormLanguage(e.target.value as LanguageType)}
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   >
-                    <option value="myanmar">မြန်မာဘာသာ (Myanmar Unicode)</option>
+                    <option value="myanmar">မြန်မာဘာသာ (Myanmar Pyu Unicode)</option>
                     <option value="arabic">العربية (Arabic)</option>
                     <option value="urdu">اردو (Urdu)</option>
                     <option value="english">English</option>
@@ -1607,7 +1606,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     ထုတ်ဝေသည့်ခုနှစ် (Publication Year)
                   </label>
                   <input
@@ -1615,12 +1614,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formYear}
                     onChange={(e) => setFormYear(e.target.value)}
                     placeholder="2024"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာမျက်နှာ အရေအတွက် (Pages)
                   </label>
                   <input
@@ -1628,12 +1627,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     min={1}
                     value={formPages}
                     onChange={(e) => setFormPages(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     ဖိုင်အရွယ်အစား (File Size)
                   </label>
                   <input
@@ -1641,12 +1640,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formFileSize}
                     onChange={(e) => setFormFileSize(e.target.value)}
                     placeholder="3.2 MB"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#0088CC] mb-1 flex items-center gap-1.5">
+                  <label className="block text-xs font-bold text-sky-700 mb-1 flex items-center gap-1.5">
                     <Send className="w-3.5 h-3.5 fill-current" />
                     <span>Telegram Channel Post Link (ဤစာအုပ်အား Telegram တွင်တင်ထားသော လင့်ခ်)</span>
                   </label>
@@ -1655,15 +1654,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formTelegramLink}
                     onChange={(e) => setFormTelegramLink(e.target.value)}
                     placeholder="https://t.me/IslamicResearchAcademy_DB/123..."
-                    className="w-full px-3.5 py-2.5 bg-[#F0F8FD] border border-[#BAE6FD] rounded-xl font-mono text-xs sm:text-sm text-[#0B4F6C] outline-none focus:border-[#0088CC]"
+                    className="w-full px-3.5 py-2.5 bg-sky-50 border border-sky-200 rounded-xl font-mono text-xs sm:text-sm text-sky-900 outline-none focus:border-sky-500"
                   />
-                  <p className="text-[11px] text-[#5A7A8A] mt-1">
+                  <p className="text-[11px] text-slate-500 mt-1">
                     ဤနေရာတွင် ထည့်သွင်းထားပါက စာဖတ်သူ ခလုတ်နှိပ်လိုက်သည်နှင့် Telegram Channel ရှိ ထိုပို့စ်ဆီသို့ တန်းရောက်သွားပါမည်။
                   </p>
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာတမ်း အကျဉ်းချုပ် (Abstract) *
                   </label>
                   <textarea
@@ -1672,12 +1671,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formAbstract}
                     onChange={(e) => setFormAbstract(e.target.value)}
                     placeholder="စာအုပ်ပါ အဓိက အကြောင်းအရာ အကျဉ်းချုပ်..."
-                    className="w-full p-3 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#8B5A2B]"
+                    className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     စာအုပ် အပြည့်အစုံ စာသား (Full Reading Content)
                   </label>
                   <textarea
@@ -1685,12 +1684,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formFullContent}
                     onChange={(e) => setFormFullContent(e.target.value)}
                     placeholder="ဝဘ်ဆိုက်ပေါ်တွင် တိုက်ရိုက်ဖတ်ရှုနိုင်မည့် စာအုပ် စာပိုဒ်များ၊ အခန်းများကို ဤနေရာတွင် ထည့်သွင်းပါ..."
-                    className="w-full p-3 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none font-sans"
+                    className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     သော့ချက် စကားလုံးများ (Tags - ကော်မာခြား၍ ရေးပါ)
                   </label>
                   <input
@@ -1698,23 +1697,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={formTags}
                     onChange={(e) => setFormTags(e.target.value)}
                     placeholder="ဖိကဟ်, ဟဒီးစ်, ဓမ္မသတ်..."
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                   />
                 </div>
               </div>
 
               {/* Submit Buttons */}
-              <div className="pt-4 border-t border-[#E8DEC9] flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsAddBookModalOpen(false)}
-                  className="px-4 py-2.5 text-xs font-semibold text-gray-600 hover:text-gray-800"
+                  className="px-4 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
                 >
                   မလုပ်တော့ပါ
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-[#8B5A2B] hover:bg-[#73431B] text-white font-bold rounded-xl shadow-md text-xs sm:text-sm transition-all"
+                  className="px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm transition-all"
                 >
                   {editingPaper ? 'အချက်အလက် သိမ်းဆည်းမည် ✓' : 'စာအုပ်သစ် တင်သွင်းမည် ✓'}
                 </button>
@@ -1728,24 +1727,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* MODAL: ADD / EDIT TEAM MEMBER MODAL                   */}
       {/* ---------------------------------------------------- */}
       {isTeamModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-          <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-[#DFD1BF] flex flex-col max-h-[92vh] overflow-hidden animate-fade-in font-burmese">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+          <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden animate-fade-in font-burmese">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-gradient-to-r from-[#24130B] via-[#3B1E0F] to-[#1C0E07] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-gradient-to-r from-[#0B1917] via-[#102622] to-[#0F172A] text-white flex items-center justify-between border-b border-emerald-950">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-300">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/25 flex items-center justify-center text-indigo-300">
                   <UserPlus className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold">
                     {editingMember ? 'အဖွဲ့ဝင်အချက်အလက် ပြင်ဆင်ခြင်း' : 'အဖွဲ့ဝင်အသစ် ထည့်သွင်းခြင်း'}
                   </h3>
-                  <p className="text-xs text-[#D9A86B]">အဖွဲ့အစည်းနှင့် ဆက်သွယ်ရေး စီမံခန့်ခွဲမှု</p>
+                  <p className="text-xs text-slate-300">အဖွဲ့အစည်းနှင့် ဆက်သွယ်ရေး စီမံခန့်ခွဲမှု</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsTeamModalOpen(false)}
-                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10"
+                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1755,7 +1754,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <form onSubmit={handleSaveTeamMemberForm} className="p-6 overflow-y-auto flex-1 space-y-4">
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     အဖွဲ့ဝင် အမည် (မြန်မာဘာသာ) *
                   </label>
                   <input
@@ -1764,13 +1763,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={memberFormNameMy}
                     onChange={(e) => setMemberFormNameMy(e.target.value)}
                     placeholder="ဥပမာ - မော်လာနာ / ဦးဇော်မင်း..."
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#7C3AED]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-indigo-600"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                    <label className="block text-xs font-bold text-slate-800 mb-1">
                       အမည် (English)
                     </label>
                     <input
@@ -1778,12 +1777,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       value={memberFormNameEn}
                       onChange={(e) => setMemberFormNameEn(e.target.value)}
                       placeholder="e.g. Maulana Zaw Min"
-                      className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#7C3AED]"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-indigo-600"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                    <label className="block text-xs font-bold text-slate-800 mb-1">
                       ရာထူး / တာဝန် *
                     </label>
                     <input
@@ -1792,14 +1791,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       value={memberFormRoleMy}
                       onChange={(e) => setMemberFormRoleMy(e.target.value)}
                       placeholder="ဥပမာ - အထွေထွေတာဝန်ခံ Admin"
-                      className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#7C3AED]"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-indigo-600"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                    <label className="block text-xs font-bold text-slate-800 mb-1">
                       ဖုန်းနံပါတ် (Phone Number) *
                     </label>
                     <input
@@ -1808,12 +1807,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       value={memberFormPhone}
                       onChange={(e) => setMemberFormPhone(e.target.value)}
                       placeholder="09-xxxxxxxxx"
-                      className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl font-mono text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#7C3AED]"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs sm:text-sm text-slate-900 outline-none focus:border-indigo-600"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#22C55E] mb-1 flex items-center gap-1">
+                    <label className="block text-xs font-bold text-emerald-700 mb-1 flex items-center gap-1">
                       <MessageCircle className="w-3.5 h-3.5" />
                       <span>WhatsApp နံပါတ် *</span>
                     </label>
@@ -1823,14 +1822,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       value={memberFormWhatsapp}
                       onChange={(e) => setMemberFormWhatsapp(e.target.value)}
                       placeholder="+959xxxxxxxxx"
-                      className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl font-mono text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#22C55E]"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                    <label className="block text-xs font-bold text-slate-800 mb-1">
                       အီးမေးလ် (Email)
                     </label>
                     <input
@@ -1838,12 +1837,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       value={memberFormEmail}
                       onChange={(e) => setMemberFormEmail(e.target.value)}
                       placeholder="admin@islamicresearch.org"
-                      className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#7C3AED]"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-indigo-600"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                    <label className="block text-xs font-bold text-slate-800 mb-1">
                       ဆက်သွယ်နိုင်သော အချိန် (Active Hours)
                     </label>
                     <input
@@ -1851,13 +1850,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       value={memberFormActiveHours}
                       onChange={(e) => setMemberFormActiveHours(e.target.value)}
                       placeholder="မနက် ၉:၀၀ မှ ညနေ ၅:၀၀ ထိ"
-                      className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#7C3AED]"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-indigo-600"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     တာဝန်ယူမှု နယ်ပယ် (Specialization / Duty)
                   </label>
                   <input
@@ -1865,23 +1864,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={memberFormSpecialization}
                     onChange={(e) => setMemberFormSpecialization(e.target.value)}
                     placeholder="ဥပမာ - စာတမ်းစိစစ်ရေး၊ ဖသ်ဝါမေးမြန်းမှု၊ စာအုပ်ဒေတာဘေ့စ်"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] outline-none focus:border-[#7C3AED]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 outline-none focus:border-indigo-600"
                   />
                 </div>
               </div>
 
               {/* Submit Buttons */}
-              <div className="pt-4 border-t border-[#E8DEC9] flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsTeamModalOpen(false)}
-                  className="px-4 py-2.5 text-xs font-semibold text-gray-600 hover:text-gray-800"
+                  className="px-4 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
                 >
                   မလုပ်တော့ပါ
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold rounded-xl shadow-md text-xs sm:text-sm transition-all"
+                  className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm transition-all"
                 >
                   {editingMember ? 'အချက်အလက် သိမ်းဆည်းမည် ✓' : 'အဖွဲ့ဝင်သစ် ထည့်သွင်းမည် ✓'}
                 </button>
@@ -1895,20 +1894,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* MODAL: ANSWER FATWA MODAL (မေးခွန်းအဖြေ ဖြေကြားခြင်း) */}
       {/* ---------------------------------------------------- */}
       {answeringFatwa && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-[#DFD1BF] overflow-hidden animate-scale-up font-burmese my-8">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-scale-up font-burmese my-8">
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-[#1B3F2B] via-[#244E36] to-[#153423] px-6 py-5 text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#0B1917] via-[#102622] to-[#0F172A] px-6 py-5 text-white flex items-center justify-between border-b border-emerald-950">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#4ADE80]">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#E3F8EB]">
+                  <h3 className="text-base sm:text-lg font-bold text-white">
                     ဖသ်ဝါ ဓမ္မသတ် အဖြေလွှာ ရေးသားဖြေကြားခြင်း
                   </h3>
-                  <p className="text-xs text-[#A7F3D0]">
-                    ဒါရုလ်အိဖ်တာအ် • အဟ်လေစွန္နသ်ဝလ်ဂျမာအသ် ဟနဖီလမ်းစဉ်
+                  <p className="text-xs text-emerald-300">
+                    ဒါရုလ်အိဖ်တာအ် · အဟ်လေစွန္နသ်ဝလ်ဂျမာအသ် ဟနဖီလမ်းစဉ်
                   </p>
                 </div>
               </div>
@@ -1921,29 +1920,29 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             </div>
 
             {/* Original Question Box */}
-            <div className="p-5 bg-[#FAF7F2] border-b border-[#E8DEC9] space-y-2">
+            <div className="p-5 bg-slate-50 border-b border-slate-200 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-[#6E421B] px-2.5 py-0.5 rounded-full bg-white border border-[#D9C4AC]">
+                <span className="font-bold text-emerald-800 px-2.5 py-0.5 rounded-md bg-white border border-slate-200">
                   ကဏ္ဍ: {answeringFatwa.category}
                 </span>
-                <span className="text-gray-500 font-mono">
+                <span className="text-slate-500 font-mono tabular-nums">
                   မေးမြန်းရက်: {answeringFatwa.submittedAt}
                 </span>
               </div>
-              <div className="text-xs text-[#7A6353]">
-                👤 မေးမြန်းသူ: <strong>{answeringFatwa.inquirerName}</strong> ({answeringFatwa.city || 'မြန်မာ'}) •{' '}
-                {answeringFatwa.contactType.toUpperCase()}: <span className="font-mono text-[#8B5A2B]">{answeringFatwa.contactNumber}</span>
+              <div className="text-xs text-slate-600">
+                မေးမြန်းသူ: <strong className="text-slate-900">{answeringFatwa.inquirerName}</strong> ({answeringFatwa.city || 'မြန်မာ'}) ·{' '}
+                {answeringFatwa.contactType.toUpperCase()}: <span className="font-mono text-emerald-700 font-semibold tabular-nums">{answeringFatwa.contactNumber}</span>
               </div>
-              <div className="p-3 bg-white rounded-xl border border-[#D9C4AC] text-xs sm:text-sm text-[#2C1810] font-semibold leading-relaxed">
-                ❓ {answeringFatwa.question}
+              <div className="p-3 bg-white rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 font-semibold leading-relaxed">
+                {answeringFatwa.question}
               </div>
             </div>
 
             {/* Answer Form */}
             <form onSubmit={handleSaveAnswerSubmit} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-[#2C1810] mb-1.5">
-                  ၁။ ဒါရုလ်အိဖ်တာအ် ဓမ္မသတ် အဖြေတော် (Ruling & Explanation) <span className="text-red-500">*</span>
+                <label className="block text-xs sm:text-sm font-bold text-slate-900 mb-1.5">
+                  ၁။ ဒါရုလ်အိဖ်တာအ် ဓမ္မသတ် အဖြေတော် (Ruling & Explanation) <span className="text-rose-500">*</span>
                 </label>
                 <textarea
                   required
@@ -1951,13 +1950,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   value={answerTextInput}
                   onChange={(e) => setAnswerTextInput(e.target.value)}
                   placeholder="ဥပမာ - မေးမြန်းထားသော ကိစ္စနှင့် ပတ်သက်၍ အဟ်လေစွန္နသ်ဝလ်ဂျမာအသ် ဟနဖီဖိကဟ် ဓမ္မသတ်အရ အောက်ပါအတိုင်း ဆုံးဖြတ်ဖြေကြားအပ်ပါသည်..."
-                  className="w-full px-4 py-3 bg-[#FAF7F2] border-2 border-[#D9C4AC] rounded-2xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#1B3F2B] leading-relaxed transition-all"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-emerald-600 leading-relaxed transition-all"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#2C1810] mb-1.5">
+                  <label className="block text-xs font-bold text-slate-800 mb-1.5">
                     ၂။ အထောက်အထား ကျမ်းကိုးများ (Kitab References)
                   </label>
                   <input
@@ -1965,12 +1964,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={kitabReferenceInput}
                     onChange={(e) => setKitabReferenceInput(e.target.value)}
                     placeholder="ဥပမာ - ရဒ်ဒုလ်မုဟ်တာရ် အတွဲ ၁၊ ဖတာဝါ ဟိန္ဒီယာ..."
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#1B3F2B]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-emerald-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#2C1810] mb-1.5">
+                  <label className="block text-xs font-bold text-slate-800 mb-1.5">
                     ၃။ ဖြေကြားသူ မုဖ်သီ / ဓမ္မသတ်အဖွဲ့ အမည်
                   </label>
                   <input
@@ -1978,17 +1977,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={scholarNameInput}
                     onChange={(e) => setScholarNameInput(e.target.value)}
                     placeholder="ဥပမာ - ဒါရုလ်အိဖ်တာအ် ဓမ္မသတ်အဖွဲ့"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#D9C4AC] rounded-xl text-xs sm:text-sm text-[#2C1810] focus:outline-none focus:border-[#1B3F2B]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-emerald-600"
                   />
                 </div>
               </div>
 
               {/* Submit Action Buttons */}
-              <div className="pt-4 border-t border-[#E8DEC9] flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setAnsweringFatwa(null)}
-                  className="px-4 py-2.5 text-xs font-semibold text-gray-600 hover:text-gray-800"
+                  className="px-4 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
                 >
                   မလုပ်တော့ပါ
                 </button>
@@ -2017,9 +2016,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                   <button
                     type="submit"
-                    className="px-6 py-2.5 bg-[#1B3F2B] hover:bg-[#153423] text-white font-bold rounded-xl shadow-md text-xs sm:text-sm transition-all flex items-center gap-2 active:scale-95"
+                    className="px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm transition-all flex items-center gap-2 active:scale-95"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-200" />
                     <span>အဖြေ သိမ်းဆည်း/ထုတ်ပြန်မည် ✓</span>
                   </button>
                 </div>
@@ -2033,27 +2032,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* MODAL: DELETE BOOK CONFIRMATION MODAL                 */}
       {/* ---------------------------------------------------- */}
       {deletingPaperId && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl border border-red-200 animate-scale-up font-burmese">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-red-100 text-red-600 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl border border-rose-200 animate-scale-up font-burmese">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
               <Trash2 className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-bold text-slate-900">
               ဤစာအုပ်အား အပြီးအပိုင် ဖျက်ပစ်ရန် သေချာပါသလား?
             </h3>
-            <p className="text-xs text-gray-500 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               စာအုပ်ကို ဖျက်ပစ်လိုက်ပါက ဝဘ်ဆိုက်နှင့် စာကြည့်တိုက်စာရင်းမှ အပြီးအပိုင် ပျောက်ကွယ်သွားမည် ဖြစ်ပါသည်။
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
                 onClick={() => setDeletingPaperId(null)}
-                className="px-4 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 မဖျက်တော့ပါ
               </button>
               <button
                 onClick={handleConfirmDeleteBook}
-                className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md"
+                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm"
               >
                 သေချာပါသည်၊ ဖျက်မည်
               </button>
@@ -2066,27 +2065,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* MODAL: DELETE TEAM MEMBER CONFIRMATION MODAL          */}
       {/* ---------------------------------------------------- */}
       {deletingMemberId && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl border border-red-200 animate-scale-up font-burmese">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-red-100 text-red-600 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl border border-rose-200 animate-scale-up font-burmese">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
               <Trash2 className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-bold text-slate-900">
               ဤအဖွဲ့ဝင်အား စာရင်းမှ ဖယ်ရှားရန် သေချာပါသလား?
             </h3>
-            <p className="text-xs text-gray-500 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               အဖွဲ့ဝင်အချက်အလက်ကို ဖျက်ပစ်လိုက်ပါက ဝဘ်ဆိုက်နှင့် ဆက်သွယ်ရေးစာမျက်နှာများမှ ပျောက်ကွယ်သွားမည် ဖြစ်ပါသည်။
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
                 onClick={() => setDeletingMemberId(null)}
-                className="px-4 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 မဖျက်တော့ပါ
               </button>
               <button
                 onClick={handleConfirmDeleteTeamMember}
-                className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md"
+                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm"
               >
                 သေချာပါသည်၊ ဖျက်မည်
               </button>
@@ -2099,27 +2098,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* MODAL: REVOKE ADMIN CONFIRMATION MODAL                */}
       {/* ---------------------------------------------------- */}
       {revokingAdminEmail && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl border border-red-200 animate-scale-up font-burmese">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-red-100 text-red-600 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl border border-rose-200 animate-scale-up font-burmese">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
               <AlertTriangle className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-bold text-slate-900">
               Admin အခွင့်အရေး ရုပ်သိမ်းရန် သေချာပါသလား?
             </h3>
-            <p className="text-xs text-gray-600 leading-relaxed break-all">
-              <strong className="font-mono text-gray-900">{revokingAdminEmail}</strong> သည် Admin Control Panel သို့ ဝင်ရောက်ခွင့် မရှိတော့ပါ။
+            <p className="text-xs text-slate-600 leading-relaxed break-all">
+              <strong className="font-mono text-slate-900">{revokingAdminEmail}</strong> သည် Admin Control Panel သို့ ဝင်ရောက်ခွင့် မရှိတော့ပါ။
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
                 onClick={() => setRevokingAdminEmail(null)}
-                className="px-4 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 မရုပ်သိမ်းတော့ပါ
               </button>
               <button
                 onClick={handleConfirmRevokeAdmin}
-                className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md"
+                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm"
               >
                 သေချာပါသည်၊ ရုပ်သိမ်းမည်
               </button>

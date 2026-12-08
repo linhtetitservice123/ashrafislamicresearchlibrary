@@ -38,28 +38,28 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#FAF7F2] text-[#2C1810] flex items-center justify-center p-4 font-burmese">
-          <div className="max-w-md w-full bg-white rounded-2xl shadow-xl border border-[#DFD1BF] p-6 text-center space-y-4">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-[#8B5A2B]/10 text-[#8B5A2B] flex items-center justify-center">
+        <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-4 font-burmese">
+          <div className="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-200 p-6 text-center space-y-4">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
               <BookOpen className="w-7 h-7" />
             </div>
 
             <div className="space-y-1">
-              <h2 className="text-xl font-bold text-[#2C1810]">
+              <h2 className="text-xl font-bold text-slate-900">
                 Islamic Research Academy
               </h2>
-              <p className="text-xs text-[#8C7667]">
+              <p className="text-xs text-slate-500">
                 အစ္စလာမ့် သုတေသန အကယ်ဒမီ
               </p>
             </div>
 
-            <div className="bg-[#FAF7F2] p-3 rounded-xl border border-[#E8DEC9] text-xs text-[#664E3D] leading-relaxed">
+            <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-600 leading-relaxed">
               စာမျက်နှာ ဖွင့်လှစ်ရာတွင် ယာယီအမှားအယွင်း ဖြစ်ပေါ်ခဲ့ပါသည်။ အောက်ပါခလုတ်ကို နှိပ်၍ စာမျက်နှာကို ပြန်လည်စတင်နိုင်ပါပြီ။
             </div>
 
             <button
               onClick={this.handleReset}
-              className="w-full flex items-center justify-center gap-2 py-3 bg-[#8B5A2B] hover:bg-[#6E421C] text-white rounded-xl text-sm font-semibold shadow-md transition-all"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold shadow-sm transition-all"
             >
               <RefreshCw className="w-4 h-4" />
               <span>စာမျက်နှာ ပြန်လည်စတင်မည် (Restart)</span>

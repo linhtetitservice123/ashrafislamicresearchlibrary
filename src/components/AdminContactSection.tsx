@@ -11,6 +11,7 @@ import {
   MapPin,
   ShieldCheck,
   UserCheck,
+  CheckCircle2,
 } from 'lucide-react';
 import { AdminContact } from '../types';
 
@@ -71,17 +72,16 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
   return (
     <div className={`font-burmese ${isModal ? 'p-4 sm:p-6' : 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8'}`}>
       {/* Academy Contact Title Banner */}
-      <div className="bg-gradient-to-r from-[#2C1810] via-[#432312] to-[#26150C] rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-[#633A18] mb-8 relative overflow-hidden">
-        <div className="absolute right-0 top-0 bottom-0 w-64 opacity-10 bg-islamic-pattern"></div>
+      <div className="bg-gradient-to-br from-[#0B1917] via-[#102622] to-[#0F172A] rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-emerald-950/80 mb-8 relative overflow-hidden">
         <div className="relative z-10 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8B5A2B]/40 border border-[#D9A86B]/30 text-xs text-[#EAD8B5] mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#E5B57A]" />
+          <div className="inline-flex items-center gap-2 text-xs text-emerald-300 font-medium mb-2.5">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
             <span>တရားဝင် ဆက်သွယ်ရေးနှင့် အကူအညီဌာန</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold mb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-2 leading-snug">
             Admin နှင့် ပညာရှင်များထံ တိုက်ရိုက်ဆက်သွယ်ရန်
           </h2>
-          <p className="text-xs sm:text-sm text-[#D9C4AC] leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             သာသနာရေးရာ စာတမ်းများ၊ ဖသ်ဝါဓမ္မသတ် မေးမြန်းစုံစမ်းချက်များနှင့် ပညာရပ်ဆိုင်ရာ မေးမြန်းမှုများကို
             သက်ဆိုင်ရာ တာဝန်ခံ အဖွဲ့ဝင်များထံ WhatsApp နှင့် ဖုန်းနံပါတ်များဖြင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။
           </p>
@@ -91,23 +91,23 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Side: Admin Contact Cards (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
-          <h3 className="text-base font-bold text-[#2C1810] flex items-center gap-2">
-            <PhoneCall className="w-4 h-4 text-[#8B5A2B]" />
+          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+            <PhoneCall className="w-4 h-4 text-emerald-600" />
             <span>တာဝန်ခံ Admin အဖွဲ့ဝင်များ၏ WhatsApp & ဖုန်းနံပါတ်များ</span>
           </h3>
 
           {contacts.length === 0 ? (
-            <div className="bg-white rounded-2xl border-2 border-dashed border-[#DFD1BF] p-8 text-center space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-xl bg-[#FAF7F2] text-[#8B5A2B] flex items-center justify-center">
+            <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-3">
+              <div className="w-12 h-12 mx-auto rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
                 <UserCheck className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-[#2C1810]">
+              <h4 className="text-base font-bold text-slate-900">
                 တာဝန်ခံ အဖွဲ့ဝင်များအား Admin Panel တွင် ထည့်သွင်းစီမံနိုင်ပါသည်
               </h4>
-              <p className="text-xs text-[#7A6353] max-w-md mx-auto leading-relaxed">
-                Demo အဖွဲ့ဝင်များကို အောင်မြင်စွာ ဖယ်ရှားပြီးဖြစ်ပါသည်။ Admin အနေဖြင့် မိမိတို့ အဖွဲ့အစည်း၏ အဖွဲ့ဝင်အမည်များနှင့် ဖုန်းနံပါတ်များကို Admin Panel ရှိ "အဖွဲ့ဝင်နှင့် ဖုန်းနံပါတ်များ" ကဏ္ဍတွင် စိတ်ကြိုက်ထည့်သွင်းပြင်ဆင်နိုင်ပါသည်။
+              <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                Admin အနေဖြင့် မိမိတို့ အဖွဲ့အစည်း၏ အဖွဲ့ဝင်အမည်များနှင့် ဖုန်းနံပါတ်များကို Admin Panel ရှိ "အဖွဲ့ဝင်နှင့် ဖုန်းနံပါတ်များ" ကဏ္ဍတွင် စိတ်ကြိုက်ထည့်သွင်းပြင်ဆင်နိုင်ပါသည်။
               </p>
-              <div className="pt-2 text-xs text-[#8B5A2B]">
+              <div className="pt-2 text-xs text-emerald-700">
                 အရေးပေါ်စုံစမ်းလိုပါက ဝဘ်ဆိုက်ရှိ "ဖသ်ဝါနှင့် ဓမ္မသတ်" ကဏ္ဍမှတစ်ဆင့်လည်း မေးမြန်းနိုင်ပါသည်။
               </div>
             </div>
@@ -116,33 +116,33 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
               {contacts.map((admin) => (
                 <div
                   key={admin.id}
-                  className="bg-white rounded-2xl border border-[#DFD1BF] p-5 shadow-sm hover:shadow-md transition-all hover:border-[#8B5A2B]/60"
+                  className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-all hover:border-emerald-400/60"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
                     <div>
-                      <span className="text-[11px] font-semibold text-[#8B5A2B] uppercase tracking-wider block mb-0.5">
+                      <span className="text-[11px] font-semibold text-emerald-700 tracking-wide block mb-0.5">
                         {admin.roleMy}
                       </span>
-                      <h4 className="text-base font-bold text-[#2C1810]">{admin.nameMy}</h4>
-                      {admin.name && <p className="text-xs text-[#7A6253] font-sans">{admin.name}</p>}
+                      <h4 className="text-base font-bold text-slate-900">{admin.nameMy}</h4>
+                      {admin.name && <p className="text-xs text-slate-500 font-sans">{admin.name}</p>}
                     </div>
 
-                    <span className="self-start px-2.5 py-1 rounded-full text-[11px] bg-[#E8F5E9] text-[#1E5638] font-medium border border-[#C8E6C9] flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-[#22C55E]"></span>
-                      <span>အွန်လိုင်း ရရှိနိုင်သည်</span>
+                    <span className="self-start text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>ဆက်သွယ်နိုင်သည်</span>
                     </span>
                   </div>
 
-                  <div className="text-xs text-[#614E41] mb-4 space-y-1 bg-[#FAF7F2] p-3 rounded-xl border border-[#EFE5D7]">
+                  <div className="text-xs text-slate-600 mb-4 space-y-1.5 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
                     {admin.specialization && (
                       <div className="flex items-center gap-2">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#8B5A2B] shrink-0" />
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                         <span>တာဝန်ယူမှု: {admin.specialization}</span>
                       </div>
                     )}
                     {admin.activeHours && (
                       <div className="flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-[#8B5A2B] shrink-0" />
+                        <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                         <span>ဆက်သွယ်ချိန်: {admin.activeHours}</span>
                       </div>
                     )}
@@ -150,44 +150,42 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
 
                   {/* WhatsApp & Call Action Buttons */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                    {/* WhatsApp Direct */}
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => handleOpenWhatsapp(admin)}
-                        className="flex-1 flex items-center justify-center gap-2 py-2 px-3 bg-[#1B3F2B] hover:bg-[#153423] text-white rounded-xl text-xs font-semibold shadow-sm transition-all"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-semibold shadow-sm transition-all"
                       >
-                        <MessageCircle className="w-4 h-4 text-[#4ADE80]" />
+                        <MessageCircle className="w-4 h-4 text-emerald-100" />
                         <span>WhatsApp ဆက်သွယ်မည်</span>
                       </button>
                       <button
                         onClick={() => copyToClipboard(admin.displayWhatsapp || admin.whatsappNumber, `${admin.id}-wa`)}
-                        className="p-2 bg-[#FAF7F2] hover:bg-[#F0E6D8] text-[#633A18] rounded-xl border border-[#D9C4AC] transition-colors"
+                        className="p-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-xl border border-slate-200 transition-colors"
                         title="WhatsApp နံပါတ် ကူးယူရန်"
                       >
                         {copiedId === `${admin.id}-wa` ? (
-                          <Check className="w-4 h-4 text-[#2E7D4E]" />
+                          <Check className="w-4 h-4 text-emerald-600" />
                         ) : (
                           <Copy className="w-4 h-4" />
                         )}
                       </button>
                     </div>
 
-                    {/* Direct Phone Call */}
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1.5">
                       <a
                         href={`tel:${admin.phoneNumber}`}
-                        className="flex-1 flex items-center justify-center gap-2 py-2 px-3 bg-[#FAF7F2] hover:bg-[#F2E8DA] text-[#3D2211] border border-[#D9C4AC] rounded-xl text-xs font-semibold shadow-sm transition-all"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl text-xs font-semibold shadow-sm transition-all tabular-nums"
                       >
-                        <Phone className="w-4 h-4 text-[#8B5A2B]" />
-                        <span>ဖုန်းခေါ်မည် ({admin.displayPhone || admin.phoneNumber})</span>
+                        <Phone className="w-4 h-4 text-emerald-600" />
+                        <span className="truncate">ဖုန်းခေါ်မည် ({admin.displayPhone || admin.phoneNumber})</span>
                       </a>
                       <button
                         onClick={() => copyToClipboard(admin.phoneNumber, `${admin.id}-ph`)}
-                        className="p-2 bg-[#FAF7F2] hover:bg-[#F0E6D8] text-[#633A18] rounded-xl border border-[#D9C4AC] transition-colors"
+                        className="p-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-xl border border-slate-200 transition-colors"
                         title="ဖုန်းနံပါတ် ကူးယူရန်"
                       >
                         {copiedId === `${admin.id}-ph` ? (
-                          <Check className="w-4 h-4 text-[#2E7D4E]" />
+                          <Check className="w-4 h-4 text-emerald-600" />
                         ) : (
                           <Copy className="w-4 h-4" />
                         )}
@@ -202,27 +200,27 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
 
         {/* Right Side: Quick WhatsApp Message Composer (5 cols) */}
         <div className="lg:col-span-5">
-          <div className="sticky top-28 bg-white rounded-2xl border border-[#DFD1BF] p-6 shadow-md">
-            <div className="flex items-center gap-2.5 text-[#1B3F2B] mb-3 pb-3 border-b border-[#F0E8DC]">
-              <div className="p-2 bg-[#EAF7EE] rounded-xl">
-                <MessageCircle className="w-5 h-5 text-[#22C55E]" />
+          <div className="sticky top-24 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div className="flex items-center gap-2.5 text-slate-900 mb-4 pb-3 border-b border-slate-100">
+              <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-xl">
+                <MessageCircle className="w-5 h-5 text-emerald-600" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#1F2937]">WhatsApp အမြန်မေးမြန်းမှု</h3>
-                <p className="text-xs text-[#6B7280]">Direct WhatsApp Message Composer</p>
+                <h3 className="text-base font-bold text-slate-900">WhatsApp အမြန်မေးမြန်းမှု</h3>
+                <p className="text-xs text-slate-500">Direct WhatsApp Message Composer</p>
               </div>
             </div>
 
             <form onSubmit={handleSendCustomMessage} className="space-y-4">
               {contacts.length > 0 && (
                 <div>
-                  <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
                     မေးမြန်းလိုသော Admin ရွေးချယ်ပါ
                   </label>
                   <select
                     value={selectedAdminId}
                     onChange={(e) => setSelectedAdminId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#D9C8B4] text-xs text-[#2C1810] bg-white focus:outline-none focus:border-[#8B5A2B]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:outline-none focus:border-emerald-600"
                   >
                     {contacts.map((admin) => (
                       <option key={admin.id} value={admin.id}>
@@ -234,7 +232,7 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
               )}
 
               <div>
-                <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
                   သင်၏ အမည် (Your Name)
                 </label>
                 <input
@@ -242,12 +240,12 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
                   placeholder="ဥပမာ - မောင်မောင် (ရန်ကုန်)"
-                  className="w-full px-3 py-2 rounded-xl border border-[#D9C8B4] text-xs text-[#2C1810] focus:outline-none focus:border-[#8B5A2B]"
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:outline-none focus:border-emerald-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#3B2211] mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
                   မေးမြန်းလိုသည့် အကြောင်းအရာ
                 </label>
                 <div className="grid grid-cols-2 gap-1.5 mb-2">
@@ -256,36 +254,36 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                     onClick={() => {
                       setCustomMessage('မင်္ဂလာပါဆရာ၊ စာတမ်းတင်သွင်းမှု စိစစ်ရေးနှင့်ပတ်သက်၍ မေးမြန်းလိုပါသည်။');
                     }}
-                    className="p-1.5 text-[11px] rounded-lg border border-[#D9C8B4] text-left hover:bg-[#FAF7F2] text-[#543F31]"
+                    className="p-2 text-[11px] rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
                   >
-                    📝 စာတမ်းတင်သွင်းမှု
+                    စာတမ်းတင်သွင်းမှု
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       setCustomMessage('မင်္ဂလာပါဆရာ၊ သာသနာရေးရာ ဖသ်ဝါဓမ္မသတ်နှင့် ပတ်သက်၍ အကြံဉာဏ်တောင်းခံလိုပါသည်။');
                     }}
-                    className="p-1.5 text-[11px] rounded-lg border border-[#D9C8B4] text-left hover:bg-[#FAF7F2] text-[#543F31]"
+                    className="p-2 text-[11px] rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
                   >
-                    ⚖️ ဖသ်ဝါမေးမြန်းချက်
+                    ဖသ်ဝါမေးမြန်းချက်
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       setCustomMessage('မင်္ဂလာပါဆရာ၊ Islamic Research Academy အကြောင်း သိရှိလိုပါသည်။');
                     }}
-                    className="p-1.5 text-[11px] rounded-lg border border-[#D9C8B4] text-left hover:bg-[#FAF7F2] text-[#543F31]"
+                    className="p-2 text-[11px] rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
                   >
-                    🏛️ အကယ်ဒမီအကြောင်း
+                    အကယ်ဒမီအကြောင်း
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       setCustomMessage('မင်္ဂလာပါဆရာ၊ Islamic Research Academy နှင့်ပတ်သက်၍ စုံစမ်းလိုပါသည်။');
                     }}
-                    className="p-1.5 text-[11px] rounded-lg border border-[#D9C8B4] text-left hover:bg-[#FAF7F2] text-[#543F31]"
+                    className="p-2 text-[11px] rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
                   >
-                    💬 အထွေထွေ
+                    အထွေထွေ
                   </button>
                 </div>
 
@@ -295,31 +293,31 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
                   placeholder="မေးမြန်းလိုသည့် အကြောင်းအရာကို ရေးသားပါ..."
-                  className="w-full px-3 py-2 rounded-xl border border-[#D9C8B4] text-xs text-[#2C1810] focus:outline-none focus:border-[#8B5A2B]"
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:outline-none focus:border-emerald-600"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
                 disabled={contacts.length === 0}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-[#1B3F2B] hover:bg-[#153423] disabled:opacity-50 text-white rounded-xl text-sm font-semibold shadow-md transition-all"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-700 hover:bg-emerald-600 disabled:opacity-50 text-white rounded-xl text-sm font-semibold shadow-sm transition-all"
               >
-                <MessageCircle className="w-4 h-4 text-[#4ADE80]" />
+                <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp တွင် မက်ဆေ့ခ်ျဖွင့်မည်</span>
               </button>
 
-              <div className="text-[11px] text-[#8C7667] text-center">
-                * ခလုတ်နှိပ်လိုက်ပါက သင်၏ WhatsApp တွင် မက်ဆေ့ခ်ျ အဆင်သင့် ပွင့်လာပါမည်။
+              <div className="text-[11px] text-slate-400 text-center">
+                ခလုတ်နှိပ်လိုက်ပါက သင်၏ WhatsApp တွင် မက်ဆေ့ခ်ျ အဆင်သင့် ပွင့်လာပါမည်။
               </div>
             </form>
 
             {/* Academy Office Card */}
-            <div className="mt-6 pt-5 border-t border-[#F0E8DC] text-xs text-[#6E533F] space-y-2">
-              <div className="font-bold text-[#3B2211] flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#8B5A2B]" /> အကယ်ဒမီ ဗဟိုရုံးစိုက်ရာ
+            <div className="mt-6 pt-5 border-t border-slate-100 text-xs text-slate-600 space-y-2">
+              <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-emerald-600" /> အကယ်ဒမီ ဗဟိုရုံးစိုက်ရာ
               </div>
               <p>အမှတ် (၁၂၈)၊ မဟာဗန္ဓုလလမ်းမကြီး၊ ကျောက်တံတားမြို့နယ်၊ ရန်ကုန်မြို့။</p>
-              <div className="flex items-center gap-1.5 text-[#8B5A2B]">
+              <div className="flex items-center gap-1.5 text-emerald-700">
                 <Mail className="w-3.5 h-3.5" />
                 <span>contact@islamicresearch.org</span>
               </div>
