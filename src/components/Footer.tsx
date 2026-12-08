@@ -41,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               {siteConfig.footerDescription}
             </p>
           </div>
@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({
             <h4 className="text-sm font-bold text-white tracking-wide mb-4 border-b border-slate-800 pb-2">
               သုတေသန ကဏ္ဍများ
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2.5 text-xs text-slate-300">
               {Object.entries(CATEGORIES_CONFIG).slice(0, 5).map(([key, config]) => (
                 <li key={key}>
                   <button
@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({
             <h4 className="text-sm font-bold text-white tracking-wide mb-4 border-b border-slate-800 pb-2">
               အကယ်ဒမီ ဝန်ဆောင်မှုများ
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2.5 text-xs text-slate-300">
               {openFatwaSection && siteConfig.enableFatwaSection && (
                 <li>
                   <button
@@ -92,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
               )}
               <li>
-                <span className="text-slate-500">
+                <span className="text-slate-400">
                   • အဟ်လေစွန္နသ်ဝလ်ဂျမာအသ် ဟနဖီလမ်းစဉ်
                 </span>
               </li>
@@ -146,12 +146,12 @@ export const Footer: React.FC<FooterProps> = ({
       </div>
 
       {/* Bottom Copyright */}
-      <div className="bg-[#040A09] border-t border-slate-900 py-4 px-4 text-xs text-slate-500">
+      <div className="bg-[#040A09] border-t border-slate-900 py-4 px-4 text-xs text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <div>
             © {new Date().getFullYear()} {siteConfig.footerCopyright}
           </div>
-          <div className="text-[11px] text-slate-500">
+          <div className="text-xs text-slate-400">
             {siteConfig.footerTagline}
           </div>
         </div>

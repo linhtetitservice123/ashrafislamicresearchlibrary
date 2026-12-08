@@ -271,7 +271,7 @@ export const UploadPaperModal: React.FC<UploadPaperModalProps> = ({
                 <span className="text-xs sm:text-sm font-semibold text-slate-800">
                   {fileName ? `ရွေးချယ်ထားသောဖိုင်: ${fileName} (${fileSize})` : 'ဖိုင်ရွေးရန် နှိပ်ပါ (သို့မဟုတ် ဖိုင်ဆွဲထည့်ပါ)'}
                 </span>
-                <span className="text-[11px] text-slate-500">PDF, DOCX, DOC, TXT (အများဆုံး 25MB)</span>
+                <span className="text-xs text-slate-600">PDF, DOCX, DOC, TXT (အများဆုံး 25MB)</span>
               </label>
             </div>
           </div>
@@ -347,7 +347,7 @@ export const UploadPaperModal: React.FC<UploadPaperModalProps> = ({
               placeholder="https://t.me/IslamicResearchAcademy_DB/... သို့မဟုတ် Telegram Post Link"
               className="w-full px-3.5 py-2.5 rounded-lg border border-sky-200 focus:outline-none focus:border-sky-500 text-xs font-mono text-sky-900 bg-white"
             />
-            <p className="text-[11px] text-sky-700 mt-1">
+            <p className="text-xs text-sky-700 mt-1">
               * စာဖတ်သူများသည် ဤစာအုပ်ကို နှိပ်လိုက်သည်နှင့် သင်ထည့်ထားသော Telegram Database သို့ တန်းရောက်သွားပါမည်။
             </p>
           </div>

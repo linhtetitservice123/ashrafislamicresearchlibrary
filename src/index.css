@@ -12,6 +12,21 @@
   --font-sans: 'Myanmar Pyu', 'Plus Jakarta Sans', 'Noto Sans Myanmar', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Myanmar Pyu', 'Playfair Display', 'Noto Sans Myanmar', ui-serif, Georgia, serif;
   --font-mono: 'Myanmar Pyu', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.65;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.7;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.75;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.65;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.55;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.45;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.35;
 }
 
 @layer base {
@@ -20,9 +35,9 @@
     overflow-x: hidden;
     max-width: 100%;
     font-family: 'Myanmar Pyu', 'Plus Jakarta Sans', 'Noto Sans Myanmar', 'Pyidaungsu', 'Padauk', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    text-rendering: geometricPrecision;
     font-feature-settings: "kern" 1, "liga" 1;
   }
 
@@ -66,7 +81,7 @@
   .font-burmese {
     font-family: 'Myanmar Pyu', 'Noto Sans Myanmar', 'Pyidaungsu', 'Padauk', system-ui, sans-serif;
     line-height: 1.85;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.012em;
   }
 }
 

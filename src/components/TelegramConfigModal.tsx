@@ -111,7 +111,7 @@ export const TelegramConfigModal: React.FC<TelegramConfigModalProps> = ({
                 </button>
               </div>
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               ဥပမာ - https://t.me/IslamicResearchAcademy_DB သို့မဟုတ် သင်၏ Telegram Channel link
             </p>
           </div>

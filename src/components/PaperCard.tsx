@@ -147,8 +147,8 @@ export const PaperCard: React.FC<PaperCardProps> = ({
         </h3>
 
         {/* Direct Telegram subtle indicator */}
-        <div className="mb-2.5 inline-flex items-center gap-1.5 text-[11px] text-sky-700 font-medium font-burmese w-fit">
-          <Send className="w-3 h-3 text-sky-600" />
+        <div className="mb-2.5 inline-flex items-center gap-1.5 text-xs text-sky-700 font-medium font-burmese w-fit">
+          <Send className="w-3.5 h-3.5 text-sky-600 shrink-0" />
           <span>{paper.telegramLink ? 'TG Post ချိတ်ဆက်ပြီး · တန်းဖွင့်ရန်နှိပ်ပါ' : 'Telegram Database သို့ တန်းသွားရန် နှိပ်ပါ'}</span>
         </div>
 
@@ -168,34 +168,34 @@ export const PaperCard: React.FC<PaperCardProps> = ({
         )}
 
         {/* Author / Scholar */}
-        <div className="flex items-center gap-2 mb-2.5 text-xs sm:text-sm text-slate-700">
+        <div className="flex items-center gap-2 mb-2.5 text-sm text-slate-800">
           <span className="font-semibold font-burmese">{paper.author}</span>
           {paper.authorTitle && (
-            <span className="text-[11px] text-slate-500 truncate">
+            <span className="text-xs text-slate-600 truncate">
               ({paper.authorTitle})
             </span>
           )}
         </div>
 
         {/* Abstract */}
-        <p className="text-xs sm:text-sm text-slate-600 font-burmese leading-relaxed line-clamp-3 mb-4 flex-1">
+        <p className="text-sm text-slate-700 font-burmese leading-relaxed line-clamp-3 mb-4 flex-1">
           {paper.abstract}
         </p>
 
         {/* Quiet Inline Tags */}
         {paper.tags && paper.tags.length > 0 && (
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-3 text-[11px] text-slate-500 font-burmese">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-3 text-xs text-slate-600 font-burmese">
             {paper.tags.slice(0, 3).map((tag, idx) => (
               <span key={idx}>#{tag}</span>
             ))}
             {paper.tags.length > 3 && (
-              <span className="text-slate-400">+{paper.tags.length - 3}</span>
+              <span className="text-slate-500">+{paper.tags.length - 3}</span>
             )}
           </div>
         )}
 
         {/* Metadata Footer */}
-        <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between tabular-nums">
+        <div className="pt-3 border-t border-slate-100 text-xs text-slate-600 flex items-center justify-between tabular-nums">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <FileText className="w-3.5 h-3.5 text-slate-400" />

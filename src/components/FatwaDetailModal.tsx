@@ -94,7 +94,7 @@ export const FatwaDetailModal: React.FC<FatwaDetailModalProps> = ({
           {/* Hanafi Mazhab Warning Notice Banner */}
           <div className="bg-amber-50 border border-amber-200 p-4 rounded-2xl flex items-start gap-3">
             <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-[13px] text-amber-950 leading-relaxed font-medium">
+            <div className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
               {MANDATORY_FATWA_NOTICES.hanafiWarningNotice}
             </div>
           </div>
@@ -157,7 +157,7 @@ export const FatwaDetailModal: React.FC<FatwaDetailModalProps> = ({
             {/* Arabic Reference Quotation if present */}
             {fatwa.arabicReference && (
               <div className="bg-[#0B1917] text-slate-100 p-4 rounded-xl border border-emerald-950 space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] text-emerald-300 pb-1.5 border-b border-white/10 font-sans">
+                <div className="flex items-center justify-between text-xs text-emerald-300 pb-1.5 border-b border-white/10 font-sans">
                   <span>الأدلة الشرعية من كتب الفقه الحنفي (Arabic Kitab Text)</span>
                   <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
                 </div>
@@ -186,7 +186,7 @@ export const FatwaDetailModal: React.FC<FatwaDetailModalProps> = ({
                 <span className="font-bold text-slate-800">ဖြေကြားအတည်ပြုသူ: </span>
                 <span>{fatwa.scholarName} ({fatwa.scholarTitle})</span>
               </div>
-              <div className="text-[11px] text-slate-400 tabular-nums">
+              <div className="text-xs text-slate-500 tabular-nums">
                 ဖတ်ရှုပြီးကြိမ်: {fatwa.viewsCount.toLocaleString()} ကြိမ်
               </div>
             </div>

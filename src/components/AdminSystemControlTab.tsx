@@ -157,12 +157,12 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
               <h3 className="text-base sm:text-lg font-bold text-slate-900">
                 စနစ်တစ်ခုလုံး ထိန်းချုပ်မှု (Real-Time System Control)
               </h3>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 <Radio className="w-3 h-3 text-emerald-600" />
                 <span>Live Sync Active</span>
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               ဤနေရာမှ ပြင်ဆင်သိမ်းဆည်းလိုက်သမျှ အားလုံးသည် ဝဘ်ဆိုက်ဖွင့်ထားသူ အားလုံး၏ ဖုန်းနှင့် ကွန်ပျူတာများတွင် စက္ကန့်ပိုင်းအတွင်း အလိုအလျောက် ပြောင်းလဲသွားမည် ဖြစ်ပါသည်။
             </p>
           </div>
@@ -284,7 +284,7 @@ export const AdminSystemControlTab: React.FC<AdminSystemControlTabProps> = ({
                   <div className="text-xs sm:text-sm font-bold text-slate-900">
                     {item.label}
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>

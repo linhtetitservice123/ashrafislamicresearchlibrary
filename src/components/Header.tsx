@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="font-cinzel text-sm sm:text-base font-bold tracking-wide text-white group-hover:text-emerald-300 transition-colors truncate leading-tight">
                 {siteConfig.siteNameEn}
               </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-burmese font-medium truncate leading-snug">
+              <div className="text-xs sm:text-sm text-slate-300 font-burmese font-medium truncate leading-snug">
                 {siteConfig.siteNameMy}
               </div>
             </div>
@@ -102,20 +102,20 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   key={item.id}
                   onClick={() => setCurrentTab(item.id)}
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs xl:text-sm font-medium transition-all whitespace-nowrap shrink-0 ${
+                  className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-medium transition-all whitespace-nowrap shrink-0 ${
                     isActive
                       ? isAdminNav
                         ? 'bg-emerald-600 text-white shadow-sm'
                         : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
                       : isAdminNav
                       ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-800/70 hover:bg-emerald-900/70'
-                      : 'text-slate-300 hover:bg-white/5 hover:text-white border border-transparent'
+                      : 'text-slate-200 hover:bg-white/5 hover:text-white border border-transparent'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-300' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-300' : 'text-slate-300'}`} />
                   <span className="font-burmese">{item.label}</span>
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span className="ml-0.5 px-1.5 py-0.5 bg-emerald-600 text-white text-[10px] font-bold rounded-md tabular-nums">
+                    <span className="ml-0.5 px-1.5 py-0.5 bg-emerald-600 text-white text-xs font-bold rounded-md tabular-nums leading-none">
                       {item.badge}
                     </span>
                   )}
@@ -161,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({
                       referrerPolicy="no-referrer"
                     />
                   ) : (
-                    <div className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
                       {(authUser.displayName || authUser.email || 'U').charAt(0).toUpperCase()}
                     </div>
                   )}
@@ -213,7 +213,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="text-xs font-semibold text-white truncate">
                   {authUser.displayName || 'User'}
                 </div>
-                <div className="text-[11px] text-slate-400 truncate">{authUser.email}</div>
+                <div className="text-xs text-slate-300 truncate">{authUser.email}</div>
               </div>
             </div>
           )}

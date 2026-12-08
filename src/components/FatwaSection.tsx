@@ -380,7 +380,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                 placeholder="ဥပမာ - ခရီးထွက်ရာတွင် မိုင်မည်မျှဝေးပါက ကဆရ်ပြုရမည်နည်း သို့မဟုတ် ရိုဇာထားစဉ် ဆေးထိုးခွင့်ရှိမရှိ ဓမ္မသတ် သိလိုပါသည်..."
                 className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:bg-white transition-all"
               />
-              <p className="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1.5">
+              <p className="text-xs text-slate-600 mt-1.5 flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span>သတိပေးချက် - လင်မယားကွာရှင်းခြင်းနှင့် အမွေဆိုင်ရာကိစ္စများကို ပြင်ပဓမ္မသတ်ရုံးများသို့သာ လူကိုယ်တိုင်သွားရောက် မေးမြန်းရပါမည်။</span>
               </p>
@@ -409,7 +409,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                       onChange={(e) => setIsAnonymous(e.target.checked)}
                       className="w-3.5 h-3.5 rounded accent-emerald-600 cursor-pointer"
                     />
-                    <label htmlFor="anonCheck" className="text-[11px] text-slate-600 cursor-pointer">
+                    <label htmlFor="anonCheck" className="text-xs text-slate-700 cursor-pointer">
                       အမည်မဖော်လိုပါ (Anonymous)
                     </label>
                   </div>
@@ -427,7 +427,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                   placeholder="09-xxxxxxxxx သို့မဟုတ် WhatsApp"
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:bg-white"
                 />
-                <div className="mt-1.5 flex items-center gap-3 text-[11px] text-slate-600">
+                <div className="mt-1.5 flex items-center gap-3 text-xs text-slate-700">
                   <label className="flex items-center gap-1 cursor-pointer">
                     <input
                       type="radio"
@@ -615,7 +615,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                     }`}
                   >
                     <span>{config.nameMy.replace(' ဆိုင်ရာ ဓမ္မသတ်များ', '')}</span>
-                    <span className={`text-[11px] tabular-nums ${isSelected ? 'text-emerald-100' : 'text-slate-400'}`}>
+                    <span className={`text-xs tabular-nums ${isSelected ? 'text-emerald-100' : 'text-slate-500'}`}>
                       ({count})
                     </span>
                   </button>
@@ -788,7 +788,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                       <p className="text-sm font-semibold text-slate-900 leading-relaxed">
                         {item.question}
                       </p>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-xs text-slate-600">
                         မေးမြန်းသူ: {item.inquirerName} {item.city ? `(${item.city})` : ''}
                       </div>
                     </div>
@@ -828,7 +828,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                           <span>ဒါရုလ်အိဖ်တာအ် တရားဝင် ဓမ္မသတ် အဖြေတော်</span>
                         </span>
                         {item.answeredAt && (
-                          <span className="text-[11px] text-slate-400 tabular-nums">
+                          <span className="text-xs text-slate-500 tabular-nums">
                             ရက်စွဲ: {item.answeredAt}
                           </span>
                         )}
@@ -885,42 +885,42 @@ const FatwaCard: React.FC<FatwaCardProps> = ({
   return (
     <div className="bg-slate-50/50 rounded-2xl p-5 border border-slate-200 hover:border-emerald-400/70 hover:bg-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
       <div>
-        <div className="flex items-center justify-between text-xs text-slate-500 pb-2.5 mb-3 border-b border-slate-100">
+        <div className="flex items-center justify-between text-xs text-slate-600 pb-2.5 mb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold text-slate-800 tabular-nums">
+            <span className="font-mono text-xs font-bold text-slate-800 tabular-nums">
               {fatwa.fatwaNumber}
             </span>
             <span className="text-slate-300">·</span>
-            <span className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+            <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>စိစစ်ပြီး</span>
             </span>
           </div>
 
-          <span className="text-[11px] text-slate-400 tabular-nums">
+          <span className="text-xs text-slate-500 tabular-nums">
             {fatwa.answeredDate}
           </span>
         </div>
 
         <h4
           onClick={onOpenModal}
-          className="text-sm sm:text-base font-bold text-slate-900 hover:text-emerald-700 transition-colors cursor-pointer leading-[1.6] mb-2"
+          className="text-base font-bold text-slate-900 hover:text-emerald-700 transition-colors cursor-pointer leading-[1.6] mb-2"
         >
           {fatwa.question}
         </h4>
 
-        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3">
+        <p className="text-sm text-slate-700 leading-relaxed line-clamp-3">
           {fatwa.answerSummary}
         </p>
 
         {isExpanded && (
           <div className="mt-4 pt-3 border-t border-slate-100 space-y-3">
-            <div className="p-3.5 bg-white rounded-xl text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line border border-slate-200">
+            <div className="p-3.5 bg-white rounded-xl text-sm text-slate-800 leading-relaxed whitespace-pre-line border border-slate-200">
               {fatwa.answerDetail}
             </div>
 
-            <div className="text-[11px] text-slate-600 bg-slate-100 p-2.5 rounded-lg border border-slate-200">
-              <span className="font-bold text-slate-800">ကျမ်းကိုး: </span>
+            <div className="text-xs text-slate-700 bg-slate-100 p-3 rounded-lg border border-slate-200">
+              <span className="font-bold text-slate-900">ကျမ်းကိုး: </span>
               <span>{fatwa.kitabReference}</span>
             </div>
           </div>

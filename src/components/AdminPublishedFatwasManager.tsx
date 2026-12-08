@@ -196,7 +196,7 @@ export const AdminPublishedFatwasManager: React.FC<AdminPublishedFatwasManagerPr
                 <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                   {item.answerSummary}
                 </p>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-xs text-slate-600">
                   {item.kitabReference} · {item.scholarName}
                 </div>
               </div>

@@ -980,8 +980,8 @@ export default function App() {
                     >
                       <span>{config.nameMy}</span>
                       <span
-                        className={`text-[11px] tabular-nums ${
-                          isSelected ? 'text-emerald-100' : 'text-slate-400'
+                        className={`text-xs tabular-nums ${
+                          isSelected ? 'text-emerald-100' : 'text-slate-500'
                         }`}
                       >
                         ({count})

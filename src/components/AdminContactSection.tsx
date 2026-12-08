@@ -81,7 +81,7 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
           <h2 className="text-2xl sm:text-3xl font-bold mb-2 leading-snug">
             Admin နှင့် ပညာရှင်များထံ တိုက်ရိုက်ဆက်သွယ်ရန်
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="text-sm text-slate-200 leading-relaxed">
             သာသနာရေးရာ စာတမ်းများ၊ ဖသ်ဝါဓမ္မသတ် မေးမြန်းစုံစမ်းချက်များနှင့် ပညာရပ်ဆိုင်ရာ မေးမြန်းမှုများကို
             သက်ဆိုင်ရာ တာဝန်ခံ အဖွဲ့ဝင်များထံ WhatsApp နှင့် ဖုန်းနံပါတ်များဖြင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။
           </p>
@@ -120,14 +120,14 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
                     <div>
-                      <span className="text-[11px] font-semibold text-emerald-700 tracking-wide block mb-0.5">
+                      <span className="text-xs font-semibold text-emerald-700 tracking-wide block mb-0.5">
                         {admin.roleMy}
                       </span>
                       <h4 className="text-base font-bold text-slate-900">{admin.nameMy}</h4>
-                      {admin.name && <p className="text-xs text-slate-500 font-sans">{admin.name}</p>}
+                      {admin.name && <p className="text-xs text-slate-600 font-sans">{admin.name}</p>}
                     </div>
 
-                    <span className="self-start text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+                    <span className="self-start text-xs text-emerald-700 font-semibold flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       <span>ဆက်သွယ်နိုင်သည်</span>
                     </span>
@@ -254,7 +254,7 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                     onClick={() => {
                       setCustomMessage('မင်္ဂလာပါဆရာ၊ စာတမ်းတင်သွင်းမှု စိစစ်ရေးနှင့်ပတ်သက်၍ မေးမြန်းလိုပါသည်။');
                     }}
-                    className="p-2 text-[11px] rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
+                    className="p-2.5 text-xs rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
                   >
                     စာတမ်းတင်သွင်းမှု
                   </button>
@@ -263,7 +263,7 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                     onClick={() => {
                       setCustomMessage('မင်္ဂလာပါဆရာ၊ သာသနာရေးရာ ဖသ်ဝါဓမ္မသတ်နှင့် ပတ်သက်၍ အကြံဉာဏ်တောင်းခံလိုပါသည်။');
                     }}
-                    className="p-2 text-[11px] rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
+                    className="p-2.5 text-xs rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
                   >
                     ဖသ်ဝါမေးမြန်းချက်
                   </button>
@@ -272,7 +272,7 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                     onClick={() => {
                       setCustomMessage('မင်္ဂလာပါဆရာ၊ Islamic Research Academy အကြောင်း သိရှိလိုပါသည်။');
                     }}
-                    className="p-2 text-[11px] rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
+                    className="p-2.5 text-xs rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
                   >
                     အကယ်ဒမီအကြောင်း
                   </button>
@@ -281,7 +281,7 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                     onClick={() => {
                       setCustomMessage('မင်္ဂလာပါဆရာ၊ Islamic Research Academy နှင့်ပတ်သက်၍ စုံစမ်းလိုပါသည်။');
                     }}
-                    className="p-2 text-[11px] rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
+                    className="p-2.5 text-xs rounded-lg border border-slate-200 text-left hover:bg-slate-50 text-slate-700 transition-colors"
                   >
                     အထွေထွေ
                   </button>
@@ -306,7 +306,7 @@ export const AdminContactSection: React.FC<AdminContactSectionProps> = ({
                 <span>WhatsApp တွင် မက်ဆေ့ခ်ျဖွင့်မည်</span>
               </button>
 
-              <div className="text-[11px] text-slate-400 text-center">
+              <div className="text-xs text-slate-500 text-center">
                 ခလုတ်နှိပ်လိုက်ပါက သင်၏ WhatsApp တွင် မက်ဆေ့ခ်ျ အဆင်သင့် ပွင့်လာပါမည်။
               </div>
             </form>

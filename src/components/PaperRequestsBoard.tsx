@@ -182,12 +182,12 @@ export const PaperRequestsBoard: React.FC<PaperRequestsBoardProps> = ({
                 <div>
                   {/* Status & Category */}
                   <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <span className="text-[11px] px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="text-xs px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
                       {categoryMeta?.nameMy || req.category}
                     </span>
 
                     <span
-                      className={`inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-md font-medium border ${statusInfo.badgeClass}`}
+                      className={`inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-md font-medium border ${statusInfo.badgeClass}`}
                     >
                       <StatusIcon className="w-3 h-3" />
                       <span>{statusInfo.label}</span>
@@ -220,7 +220,7 @@ export const PaperRequestsBoard: React.FC<PaperRequestsBoardProps> = ({
                   <div className="text-slate-500 truncate tabular-nums">
                     <span className="font-medium text-slate-800">{req.requesterName}</span>
                     <span className="mx-1.5 text-slate-300">·</span>
-                    <span className="text-[11px]">{req.submittedAt}</span>
+                    <span className="text-xs">{req.submittedAt}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">

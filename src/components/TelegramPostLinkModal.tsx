@@ -256,7 +256,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                 <h2 className="text-base sm:text-lg font-bold">
                   Telegram Post & Web တိုက်ရိုက်လင့်ခ် ထုတ်ပေးစနစ်
                 </h2>
-                <span className="text-[10px] bg-white/15 px-2 py-0.5 rounded-md font-mono uppercase tracking-wider">
+                <span className="text-xs bg-white/15 px-2 py-0.5 rounded-md font-mono uppercase tracking-wider">
                   Direct Link Engine
                 </span>
               </div>
@@ -286,7 +286,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
           >
             <BookOpen className="w-4 h-4 text-sky-600" />
             <span>စာကြည့်တိုက်ရှိ စာအုပ်များမှ Link ထုတ်ယူရန်</span>
-            <span className="text-[11px] bg-sky-50 text-sky-700 px-2 py-0.5 rounded-md font-mono tabular-nums">
+            <span className="text-xs bg-sky-50 text-sky-700 px-2 py-0.5 rounded-md font-mono tabular-nums">
               {papers.length}
             </span>
           </button>
@@ -327,7 +327,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
               <div>
                 <label className="block text-xs font-bold text-slate-800 mb-1.5 flex items-center justify-between">
                   <span>၁။ စာအုပ်ရွေးချယ်ပါ (Select Book)</span>
-                  <span className="text-[11px] text-slate-500 font-normal tabular-nums">
+                  <span className="text-xs text-slate-600 font-normal tabular-nums">
                     စာအုပ် {papers.length} အုပ် ရရှိနိုင်ပါသည်
                   </span>
                 </label>
@@ -368,7 +368,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                           ဤစာအုပ်သို့ တန်းရောက်မည့် Direct Web Link
                         </span>
                       </div>
-                      <span className="text-[10px] bg-[#0088CC] text-white px-2 py-0.5 rounded-full font-mono">
+                      <span className="text-xs bg-[#0088CC] text-white px-2.5 py-0.5 rounded-full font-mono">
                         Instant Web Direct
                       </span>
                     </div>
@@ -403,7 +403,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                       </button>
                     </div>
 
-                    <p className="mt-2 text-[11px] text-[#296D8C] leading-relaxed">
+                    <p className="mt-2 text-xs text-[#296D8C] leading-relaxed">
                       💡 ဤ Link အား နှိပ်လိုက်သူတိုင်း Web စာမျက်နှာဖွင့်ပြီးသည်နှင့် ဤစာအုပ်အသေးစိတ် ဖတ်ရှုရန်နေရာသို့ တန်းရောက်ရှိပါမည်။
                     </p>
                   </div>
@@ -417,12 +417,12 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                           Telegram Channel Post Link ထည့်သွင်းသိမ်းဆည်းရန်
                         </span>
                       </div>
-                      <span className="text-[10px] bg-[#16A34A] text-white px-2.5 py-0.5 rounded-full font-semibold">
+                      <span className="text-xs bg-[#16A34A] text-white px-2.5 py-0.5 rounded-full font-semibold">
                         Two-Way Sync (Web ↔ Telegram)
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-[#166534] mb-2.5 leading-relaxed">
+                    <p className="text-xs text-[#166534] mb-2.5 leading-relaxed">
                       Telegram Channel တွင် ပို့စ်တင်ပြီးပါက ထို Post ၏ Link (ဥပမာ <span className="font-mono font-semibold">https://t.me/channel_name/123</span>) ကို ဤနေရာတွင် သိမ်းထားနိုင်ပါသည်။ ဝဘ်ဆိုက်ရှိ ခလုတ်နှိပ်သူတိုင်း Telegram Channel ရှိ ဤပို့စ်ဆီသို့ တိုက်ရိုက်ရောက်သွားပါမည်။
                     </p>
 
@@ -550,7 +550,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
                     <Sparkles className="w-4 h-4 text-sky-600" />
                     <span>Telegram Post မှ စာသားကူးထည့်ပြီး အလိုအလျောက် ခွဲထုတ်ယူပါ (Auto Parse)</span>
                   </div>
-                  <span className="text-[10px] text-sky-700 bg-white px-2 py-0.5 rounded-md font-medium border border-sky-200">
+                  <span className="text-xs text-sky-700 bg-white px-2.5 py-0.5 rounded-md font-medium border border-sky-200">
                     အမြန်ဖတ်စနစ်
                   </span>
                 </div>
@@ -696,7 +696,7 @@ export const TelegramPostLinkModal: React.FC<TelegramPostLinkModalProps> = ({
         </div>
 
         {/* Modal Footer Note */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-500">
+        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-600">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span>Web Direct Link သည် ကလစ်တစ်ချက်ဖြင့် စာအုပ်ဆီ တန်းရောက်ပါသည်</span>

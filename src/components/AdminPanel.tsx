@@ -490,7 +490,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <h1 className="text-lg sm:text-2xl font-bold font-cinzel tracking-wider text-white">
                 ADMIN CONTROL CENTER
               </h1>
-              <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 inline-flex items-center gap-1.5 max-w-full">
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 inline-flex items-center gap-1.5 max-w-full">
                 <span className="truncate">{authUserEmail}</span>
               </span>
             </div>
@@ -529,7 +529,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <BookOpen className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] sm:text-xs text-slate-500 truncate">တင်ထားသော စာအုပ်များ</div>
+            <div className="text-xs text-slate-600 truncate">တင်ထားသော စာအုပ်များ</div>
             <div className="text-lg sm:text-xl font-bold font-cinzel text-slate-900 tabular-nums">
               {papers.length} <span className="text-xs text-slate-500 font-normal">Books</span>
             </div>
@@ -541,7 +541,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <Send className="w-5 h-5 fill-current" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] sm:text-xs text-slate-500 truncate">Telegram ချိတ်ဆက်ပြီး</div>
+            <div className="text-xs text-slate-600 truncate">Telegram ချိတ်ဆက်ပြီး</div>
             <div className="text-lg sm:text-xl font-bold font-cinzel text-slate-900 tabular-nums">
               {papers.filter((p) => p.telegramLink).length}{' '}
               <span className="text-xs text-slate-500 font-normal">Posts</span>
@@ -554,7 +554,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] sm:text-xs text-slate-500 truncate">ဖသ်ဝါမေးခွန်းများ</div>
+            <div className="text-xs text-slate-600 truncate">ဖသ်ဝါမေးခွန်းများ</div>
             <div className="text-lg sm:text-xl font-bold font-cinzel text-slate-900 tabular-nums">
               {userFatwas.length}{' '}
               <span className="text-xs text-slate-500 font-normal">Inquiries</span>
@@ -567,7 +567,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <Users className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] sm:text-xs text-slate-500 truncate">အဖွဲ့ဝင် / ဖုန်းနံပါတ်</div>
+            <div className="text-xs text-slate-600 truncate">အဖွဲ့ဝင် / ဖုန်းနံပါတ်</div>
             <div className="text-lg sm:text-xl font-bold font-cinzel text-slate-900 tabular-nums">
               {teamMembers.length}{' '}
               <span className="text-xs text-slate-500 font-normal">Members</span>
@@ -744,12 +744,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           {paper.publicationYear} · {paper.pages} မျက်နှာ · {paper.fileSize}
                         </span>
                         {paper.telegramLink ? (
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1">
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1">
                             <Send className="w-3 h-3 fill-current" />
                             <span>Telegram Post ချိတ်ပြီး</span>
                           </span>
                         ) : (
-                          <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">
+                          <span className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
                             ပင်မ Channel သို့ ညွှန်ထားသည်
                           </span>
                         )}
@@ -792,7 +792,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       ) : (
                         paper.telegramLink && (
-                          <div className="pt-1 text-[11px] text-sky-600 flex items-center gap-1 font-mono">
+                          <div className="pt-1 text-xs text-sky-600 flex items-center gap-1 font-mono">
                             <Link2 className="w-3 h-3 shrink-0" />
                             <a
                               href={paper.telegramLink}
@@ -1055,7 +1055,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     </div>
 
                     <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 leading-relaxed">
-                      <div className="text-[11px] font-bold text-slate-500 mb-1">မေးမြန်းထားသော မေးခွန်း:</div>
+                      <div className="text-xs font-bold text-slate-600 mb-1">မေးမြန်းထားသော မေးခွန်း:</div>
                       {item.question}
                     </div>
 
@@ -1068,7 +1068,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <span>ဒါရုလ်အိဖ်တာအ် တရားဝင် ဓမ္မသတ် အဖြေတော် (Ruling)</span>
                           </span>
                           {item.answeredAt && (
-                            <span className="text-[11px] text-emerald-700 font-mono tabular-nums">
+                            <span className="text-xs text-emerald-700 font-mono tabular-nums">
                               ဖြေကြားသည့်ရက်: {item.answeredAt}
                             </span>
                           )}
@@ -1225,7 +1225,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div>
-                        <span className="text-[11px] font-bold text-indigo-700 uppercase tracking-wider block">
+                        <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider block">
                           {member.roleMy}
                         </span>
                         <h4 className="text-base sm:text-lg font-bold text-slate-900">
@@ -1388,7 +1388,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </button>
             </form>
 
-            <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+            <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-700 leading-relaxed">
               ခန့်အပ်လိုက်သော Gmail အကောင့်ဖြင့် ဝဘ်ဆိုက်သို့ Login ဝင်ရောက်လိုက်သည်နှင့် Admin Control Panel ကို အလိုအလျောက် တိုက်ရိုက်မြင်တွေ့ရမည် ဖြစ်ပါသည်။ အခြားသာမန်အကောင့်များ ဝင်ရောက်ပါက Admin Panel ကို မြင်တွေ့ရမည် မဟုတ်ပါ။
             </div>
           </div>
@@ -1412,11 +1412,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-emerald-50/50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0 space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#0B1917] text-emerald-200">
+                    <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#0B1917] text-emerald-200">
                       ပင်မပိုင်ရှင် Admin (Owner)
                     </span>
                     {authUserEmail.toLowerCase() === OWNER_ADMIN_EMAIL && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                      <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                         သင်၏လက်ရှိအကောင့်
                       </span>
                     )}
@@ -1424,12 +1424,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <div className="font-mono text-sm font-bold text-slate-900 break-all">
                     {OWNER_ADMIN_EMAIL}
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-600">
                     မူလပင်မ Admin အကောင့်ဖြစ်ပြီး အမြဲတမ်း ကာကွယ်ထားပါသည်။
                   </p>
                 </div>
 
-                <span className="self-start sm:self-center px-3 py-1 rounded-xl bg-white border border-slate-200 text-[11px] font-semibold text-emerald-800 shrink-0">
+                <span className="self-start sm:self-center px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-emerald-800 shrink-0">
                   Protected
                 </span>
               </div>
@@ -1449,11 +1449,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                             ခန့်အပ်ထားသော Admin
                           </span>
                           {isCurrentUser && (
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                               သင်၏လက်ရှိအကောင့်
                             </span>
                           )}
@@ -1466,7 +1466,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             {admin.name}
                           </div>
                         )}
-                        <div className="text-[11px] text-slate-500 break-all tabular-nums">
+                        <div className="text-xs text-slate-600 break-all tabular-nums">
                           ခန့်အပ်သူ: {admin.addedBy} · ရက်စွဲ: {admin.addedAt}
                         </div>
                       </div>
@@ -1656,7 +1656,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     placeholder="https://t.me/IslamicResearchAcademy_DB/123..."
                     className="w-full px-3.5 py-2.5 bg-sky-50 border border-sky-200 rounded-xl font-mono text-xs sm:text-sm text-sky-900 outline-none focus:border-sky-500"
                   />
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-600 mt-1">
                     ဤနေရာတွင် ထည့်သွင်းထားပါက စာဖတ်သူ ခလုတ်နှိပ်လိုက်သည်နှင့် Telegram Channel ရှိ ထိုပို့စ်ဆီသို့ တန်းရောက်သွားပါမည်။
                   </p>
                 </div>

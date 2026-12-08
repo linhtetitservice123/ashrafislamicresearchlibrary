@@ -95,11 +95,11 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                 <h2 className="text-base sm:text-lg font-bold text-white">
                   ဖုန်းဖြင့် Website ပြုလုပ်/လွှင့်တင်နည်း
                 </h2>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-md border border-emerald-400/25 font-sans">
+                <span className="text-xs bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-md border border-emerald-400/25 font-sans">
                   Mobile Guide
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-slate-300">
+              <p className="text-xs text-slate-300">
                 ကွန်ပျူတာမလိုဘဲ ဖုန်းထဲမှ အလွယ်ဆုံး Website လုပ်နည်းနှင့် လွှင့်တင်နည်း
               </p>
             </div>
@@ -205,7 +205,7 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
 
                 <div className="space-y-3 text-xs text-slate-600">
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex gap-2.5">
-                    <span className="w-5 h-5 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
+                    <span className="w-6 h-6 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-xs font-bold">
                       ၁
                     </span>
                     <div>
@@ -224,7 +224,7 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                   </div>
 
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex gap-2.5">
-                    <span className="w-5 h-5 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
+                    <span className="w-6 h-6 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-xs font-bold">
                       ၂
                     </span>
                     <div>
@@ -234,7 +234,7 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                   </div>
 
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex gap-2.5">
-                    <span className="w-5 h-5 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-[10px] font-bold">
+                    <span className="w-6 h-6 rounded-md bg-emerald-700 text-white shrink-0 flex items-center justify-center text-xs font-bold">
                       ၃
                     </span>
                     <div>
@@ -280,10 +280,10 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
 
               <div className="bg-slate-950 text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto space-y-1.5 border border-slate-800">
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 mb-2">
-                  <span className="text-[11px] text-emerald-400">Terminal Commands:</span>
+                  <span className="text-xs text-emerald-400">Terminal Commands:</span>
                   <button
                     onClick={() => handleCopyCommand(gitCommands.join('\n'), 99)}
-                    className="text-[10px] text-white bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded"
+                    className="text-xs text-white bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded"
                   >
                     {copiedCommandIndex === 99 ? 'အားလုံး ကူးယူပြီး ✓' : 'အားလုံး Copy ကူးရန်'}
                   </button>
@@ -293,7 +293,7 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
                     <code>{cmd}</code>
                     <button
                       onClick={() => handleCopyCommand(cmd, idx)}
-                      className="opacity-70 group-hover:opacity-100 text-[10px] bg-white/15 hover:bg-white/25 text-white px-2 py-0.5 rounded"
+                      className="opacity-80 group-hover:opacity-100 text-xs bg-white/15 hover:bg-white/25 text-white px-2.5 py-0.5 rounded"
                     >
                       {copiedCommandIndex === idx ? '✓' : 'Copy'}
                     </button>
