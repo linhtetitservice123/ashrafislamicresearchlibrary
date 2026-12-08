@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Download,
@@ -24,6 +24,7 @@ interface PaperReaderModalProps {
   onPaperDownloaded?: (paperId: string) => void;
   onOpenTelegramPostLink?: (paper: Paper) => void;
   telegramDbUrl?: string;
+  isDarkMode?: boolean;
 }
 
 export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
@@ -33,11 +34,18 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
   onPaperDownloaded,
   onOpenTelegramPostLink,
   telegramDbUrl,
+  isDarkMode = false,
 }) => {
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
-  const [readingTheme, setReadingTheme] = useState<'white' | 'slate' | 'sepia' | 'dark'>('white');
+  const [readingTheme, setReadingTheme] = useState<'white' | 'slate' | 'sepia' | 'dark'>(
+    isDarkMode ? 'dark' : 'white'
+  );
   const [copiedCitation, setCopiedCitation] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
+
+  useEffect(() => {
+    setReadingTheme(isDarkMode ? 'dark' : 'white');
+  }, [isDarkMode]);
 
   if (!paper) return null;
 
@@ -145,19 +153,19 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
   const themeClasses = getThemeClasses();
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fade-in">
-      <div className={`relative w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200/80 flex flex-col max-h-[92vh] overflow-hidden transition-colors ${themeClasses.bg}`}>
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fade-in">
+      <div className={`relative w-full max-w-4xl rounded-2xl shadow-2xl border flex flex-col max-h-[92vh] overflow-hidden transition-colors ${themeClasses.border} ${themeClasses.bg}`}>
         {/* Modal Header */}
         <div className={`px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 ${themeClasses.header}`}>
           <div className="flex items-center gap-2.5 truncate">
-            <div className="p-1.5 bg-emerald-500/15 rounded-lg text-emerald-600">
+            <div className="p-1.5 bg-emerald-500/15 rounded-lg text-emerald-500">
               <BookOpen className="w-5 h-5" />
             </div>
             <div className="truncate">
-              <span className="text-xs font-mono font-bold text-emerald-600 tabular-nums">
+              <span className="text-xs font-mono font-bold text-emerald-500 tabular-nums">
                 {paper.referenceNumber}
               </span>
-              <span className="mx-2 text-slate-300">·</span>
+              <span className="mx-2 text-slate-400">·</span>
               <span className={`text-xs font-burmese ${themeClasses.muted}`}>
                 {categoryMeta?.nameMy || 'စာတမ်းမော်ကွန်း'}
               </span>
@@ -167,24 +175,48 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
           {/* Quick Reader Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Font Size Selector */}
-            <div className="flex items-center bg-slate-200/60 dark:bg-slate-800 rounded-lg p-0.5 border border-slate-300/60">
+            <div
+              className={`flex items-center rounded-lg p-0.5 border ${
+                readingTheme === 'dark'
+                  ? 'bg-slate-800 border-slate-700'
+                  : 'bg-slate-200/60 border-slate-300/60'
+              }`}
+            >
               <button
                 onClick={() => setFontSize('sm')}
-                className={`px-2 py-0.5 text-xs font-bold rounded ${fontSize === 'sm' ? 'bg-emerald-600 text-white' : 'text-slate-700'}`}
+                className={`px-2 py-0.5 text-xs font-bold rounded ${
+                  fontSize === 'sm'
+                    ? 'bg-emerald-600 text-white'
+                    : readingTheme === 'dark'
+                    ? 'text-slate-200 hover:bg-slate-700'
+                    : 'text-slate-700'
+                }`}
                 title="Small Font"
               >
                 A-
               </button>
               <button
                 onClick={() => setFontSize('base')}
-                className={`px-2 py-0.5 text-xs font-bold rounded ${fontSize === 'base' ? 'bg-emerald-600 text-white' : 'text-slate-700'}`}
+                className={`px-2 py-0.5 text-xs font-bold rounded ${
+                  fontSize === 'base'
+                    ? 'bg-emerald-600 text-white'
+                    : readingTheme === 'dark'
+                    ? 'text-slate-200 hover:bg-slate-700'
+                    : 'text-slate-700'
+                }`}
                 title="Normal Font"
               >
                 A
               </button>
               <button
                 onClick={() => setFontSize('lg')}
-                className={`px-2 py-0.5 text-xs font-bold rounded ${fontSize === 'lg' ? 'bg-emerald-600 text-white' : 'text-slate-700'}`}
+                className={`px-2 py-0.5 text-xs font-bold rounded ${
+                  fontSize === 'lg'
+                    ? 'bg-emerald-600 text-white'
+                    : readingTheme === 'dark'
+                    ? 'text-slate-200 hover:bg-slate-700'
+                    : 'text-slate-700'
+                }`}
                 title="Large Font"
               >
                 A+
@@ -192,7 +224,13 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
             </div>
 
             {/* Reading Background Color Switcher */}
-            <div className="hidden sm:flex items-center gap-1.5 bg-slate-200/60 rounded-lg p-1 border border-slate-300/60">
+            <div
+              className={`hidden sm:flex items-center gap-1.5 rounded-lg p-1 border ${
+                readingTheme === 'dark'
+                  ? 'bg-slate-800 border-slate-700'
+                  : 'bg-slate-200/60 border-slate-300/60'
+              }`}
+            >
               <button
                 onClick={() => setReadingTheme('white')}
                 className={`w-5 h-5 rounded-full bg-white border ${readingTheme === 'white' ? 'ring-2 ring-emerald-600' : 'border-slate-300'}`}
@@ -218,7 +256,11 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-200/60 hover:text-slate-800 transition-colors"
+              className={`p-1.5 rounded-lg transition-colors ${
+                readingTheme === 'dark'
+                  ? 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                  : 'text-slate-500 hover:bg-slate-200/60 hover:text-slate-900'
+              }`}
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -286,7 +328,7 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
 
           {/* Abstract Highlight Box */}
           <div className={`rounded-2xl p-5 mb-8 font-burmese ${themeClasses.abstract}`}>
-            <h4 className="text-xs tracking-wide font-bold text-emerald-700 mb-2 flex items-center gap-1.5">
+            <h4 className={`text-xs tracking-wide font-bold mb-2 flex items-center gap-1.5 ${readingTheme === 'dark' ? 'text-emerald-400' : 'text-emerald-700'}`}>
               <ShieldCheck className="w-4 h-4" /> စာတမ်းအကျဉ်းချုပ် (Abstract)
             </h4>
             <p className="text-sm leading-relaxed">
@@ -303,7 +345,7 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
           <div className={`mt-10 pt-6 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs ${themeClasses.border} ${themeClasses.muted}`}>
             <div>
               <div className="font-semibold mb-1">Academy Citation Ref:</div>
-              <code className="bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20 font-mono text-emerald-700 tabular-nums">
+              <code className={`bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20 font-mono tabular-nums ${readingTheme === 'dark' ? 'text-emerald-300' : 'text-emerald-700'}`}>
                 {paper.referenceNumber}
               </code>
             </div>
@@ -311,11 +353,11 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopyCitation}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 font-medium font-burmese transition-colors"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 font-medium font-burmese transition-colors ${readingTheme === 'dark' ? 'text-emerald-300' : 'text-emerald-700'}`}
               >
                 {copiedCitation ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <Check className="w-3.5 h-3.5 text-emerald-500" />
                     <span>ကိုးကားကူးယူပြီး</span>
                   </>
                 ) : (
@@ -332,7 +374,7 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
         {/* Modal Footer with Actions */}
         <div className={`px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 ${themeClasses.footer}`}>
           <div className={`text-xs font-burmese flex items-center gap-2 tabular-nums ${themeClasses.muted}`}>
-            <FileText className="w-4 h-4 text-emerald-600" />
+            <FileText className="w-4 h-4 text-emerald-500" />
             <span>စာမျက်နှာ {paper.pages} မျက်နှာ ({paper.fileSize})</span>
           </div>
 
@@ -340,10 +382,14 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
             {onOpenTelegramPostLink && (
               <button
                 onClick={() => onOpenTelegramPostLink(paper)}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-xl text-xs sm:text-sm font-medium font-burmese border border-sky-200 shadow-sm transition-all"
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium font-burmese border shadow-sm transition-all ${
+                  readingTheme === 'dark'
+                    ? 'bg-sky-950/60 hover:bg-sky-900/70 text-sky-300 border-sky-800'
+                    : 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200'
+                }`}
                 title="Telegram Post & Web တိုက်ရိုက်လင့်ခ် ထုတ်ယူရန်"
               >
-                <Link2 className="w-4 h-4 text-sky-600" />
+                <Link2 className="w-4 h-4 text-sky-500" />
                 <span className="hidden sm:inline">Telegram Link ထုတ်ရန်</span>
               </button>
             )}
@@ -368,7 +414,7 @@ export const PaperReaderModal: React.FC<PaperReaderModalProps> = ({
 
             <button
               onClick={handleSimulatedDownload}
-              className="flex items-center gap-2 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs sm:text-sm font-medium font-burmese shadow-sm transition-all"
+              className="flex items-center gap-2 px-3.5 py-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white rounded-xl text-xs sm:text-sm font-medium font-burmese border border-transparent dark:border-slate-700 shadow-sm transition-all"
             >
               <Download className="w-4 h-4" />
               <span>{downloadSuccess ? 'ဒေါင်းလုဒ်ပြီးပါပြီ ✓' : `ဒေါင်းလုဒ် (${paper.fileFormat})`}</span>

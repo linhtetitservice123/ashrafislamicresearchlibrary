@@ -10,6 +10,8 @@ import {
   LogIn,
   LogOut,
   SlidersHorizontal,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { SiteConfig } from '../types';
@@ -25,6 +27,8 @@ interface HeaderProps {
   onLogin: () => void;
   onLogout: () => void;
   siteConfig: SiteConfig;
+  isDarkMode: boolean;
+  onToggleDarkMode: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -38,6 +42,8 @@ export const Header: React.FC<HeaderProps> = ({
   onLogin,
   onLogout,
   siteConfig,
+  isDarkMode,
+  onToggleDarkMode,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -124,8 +130,25 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Right Actions: WhatsApp + Google Login/Logout */}
+          {/* Right Actions: Dark Mode Toggle + WhatsApp + Google Login/Logout */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onToggleDarkMode}
+              className="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-100 border border-white/15 transition-all whitespace-nowrap shrink-0"
+              title={isDarkMode ? 'အလင်းရောင် (Light Mode) သို့ ပြောင်းမည်' : 'အမှောင်မုဒ် (Dark Mode) သို့ ပြောင်းမည်'}
+              aria-label={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {isDarkMode ? (
+                <Sun className="w-4 h-4 text-amber-300 shrink-0" />
+              ) : (
+                <Moon className="w-4 h-4 text-emerald-300 shrink-0" />
+              )}
+              <span className="hidden xl:inline text-xs font-medium">
+                {isDarkMode ? 'Light' : 'Dark'}
+              </span>
+            </button>
+
             {(siteConfig.enableWhatsappFloat || isAdmin) && (
               <button
                 onClick={openAdminModal}

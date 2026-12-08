@@ -198,9 +198,9 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
   };
 
   return (
-    <div className="space-y-10 pb-16 font-burmese text-slate-900">
+    <div className="space-y-10 pb-16 font-burmese text-slate-900 dark:text-slate-100">
       {/* 1. TOP HERO BANNER & MANDATORY WARNINGS */}
-      <div className="relative rounded-3xl bg-gradient-to-br from-[#0B1917] via-[#102622] to-[#0F172A] text-slate-100 p-6 sm:p-8 md:p-10 border border-emerald-950 shadow-xl overflow-hidden">
+      <div className="relative rounded-3xl bg-gradient-to-br from-[#0B1917] via-[#102622] to-[#0F172A] text-slate-100 p-6 sm:p-8 md:p-10 border border-emerald-950 dark:border-emerald-900/60 shadow-xl overflow-hidden">
         <div className="relative z-10 max-w-4xl">
           <div className="flex flex-wrap items-center gap-3 mb-3 text-xs">
             <span className="text-emerald-300 font-semibold flex items-center gap-1.5">
@@ -257,21 +257,21 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
       {siteConfig.enableFatwaSubmission ? (
       <section
         id="ask-fatwa-section"
-        className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden"
+        className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden"
       >
         <div className="max-w-4xl mx-auto space-y-6">
           {/* Header of Ask Fatwa Form */}
-          <div className="border-b border-slate-100 pb-5">
+          <div className="border-b border-slate-100 dark:border-slate-800 pb-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <FileQuestion className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
                     အစ္စလာမ် ဓမ္မသတ် ဖသ်ဝါ မေးမြန်ရန်
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-500">
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                     မေးမြန်းလိုသည့် ဖသ်ဝါ ဓမ္မသတ် မေးခွန်းများကို ဤနေရာတွင် တင်သွင်းမေးမြန်းနိုင်ပါသည်
                   </p>
                 </div>
@@ -293,14 +293,14 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
           </div>
 
           {formSubmitted && (
-            <div className="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl space-y-3">
-              <div className="flex items-center gap-3 text-emerald-900">
-                <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+            <div className="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 p-5 rounded-2xl space-y-3">
+              <div className="flex items-center gap-3 text-emerald-900 dark:text-emerald-100">
+                <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <div>
                   <h4 className="text-sm sm:text-base font-bold">
                     သင်၏ ဖသ်ဝါ မေးခွန်းကို အောင်မြင်စွာ တင်သွင်းပြီးပါပြီ!
                   </h4>
-                  <p className="text-xs text-emerald-700">
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300">
                     ဒါရုလ်အိဖ်တာအ် ဓမ္မသတ်မှူးများက စိစစ်ပြီး ဟနဖီဖိကဟ်ကျမ်းကိုးနှင့်တကွ ဖြေကြားပေးပါမည်။
                   </p>
                 </div>
@@ -321,7 +321,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                     setFormSubmitted(false);
                     setFormQuestion('');
                   }}
-                  className="px-4 py-2 bg-white text-emerald-800 border border-emerald-300 rounded-xl text-xs font-semibold hover:bg-emerald-50 transition-colors"
+                  className="px-4 py-2 bg-white dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 rounded-xl text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors"
                 >
                   အခြားမေးခွန်း အသစ်မေးမည်
                 </button>
@@ -333,8 +333,8 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
           <form onSubmit={handleAskFatwaSubmit} className="space-y-5">
             {/* 1. Category Selection */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
-                ၁။ သက်ဆိုင်ရာ ဓမ္မသတ် ကဏ္ဍ ရွေးချယ်ပါ <span className="text-rose-600">*</span>
+              <label className="block text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 mb-2">
+                ၁။ သက်ဆိုင်ရာ ဓမ္မသတ် ကဏ္ဍ ရွေးချယ်ပါ <span className="text-rose-600 dark:text-rose-400">*</span>
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
                 {(Object.entries(FATWA_CATEGORIES_CONFIG) as [FatwaCategory, typeof FATWA_CATEGORIES_CONFIG[FatwaCategory]][]).map(
@@ -348,11 +348,11 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                         className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition-all ${
                           isSelected
                             ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm ring-2 ring-emerald-500/20'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                            : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <span className={`${isSelected ? 'text-emerald-200' : 'text-emerald-600'}`}>
+                          <span className={`${isSelected ? 'text-emerald-200' : 'text-emerald-600 dark:text-emerald-400'}`}>
                             {getCategoryIcon(config.iconName)}
                           </span>
                           {isSelected && <Check className="w-3.5 h-3.5 text-emerald-200" />}
@@ -369,8 +369,8 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
 
             {/* 2. Question Textarea */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
-                ၂။ မေးမြန်းလိုသည့် ဖသ်ဝါ ဓမ္မသတ် မေးခွန်း (ရှင်းလင်းပြည့်စုံစွာ ရေးသားပါ) <span className="text-rose-600">*</span>
+              <label className="block text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 mb-2">
+                ၂။ မေးမြန်းလိုသည့် ဖသ်ဝါ ဓမ္မသတ် မေးခွန်း (ရှင်းလင်းပြည့်စုံစွာ ရေးသားပါ) <span className="text-rose-600 dark:text-rose-400">*</span>
               </label>
               <textarea
                 required
@@ -378,9 +378,9 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                 value={formQuestion}
                 onChange={(e) => setFormQuestion(e.target.value)}
                 placeholder="ဥပမာ - ခရီးထွက်ရာတွင် မိုင်မည်မျှဝေးပါက ကဆရ်ပြုရမည်နည်း သို့မဟုတ် ရိုဇာထားစဉ် ဆေးထိုးခွင့်ရှိမရှိ ဓမ္မသတ် သိလိုပါသည်..."
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:bg-white transition-all"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 transition-all"
               />
-              <p className="text-xs text-slate-600 mt-1.5 flex items-center gap-1.5">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span>သတိပေးချက် - လင်မယားကွာရှင်းခြင်းနှင့် အမွေဆိုင်ရာကိစ္စများကို ပြင်ပဓမ္မသတ်ရုံးများသို့သာ လူကိုယ်တိုင်သွားရောက် မေးမြန်းရပါမည်။</span>
               </p>
@@ -389,7 +389,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
             {/* 3. Inquirer Details */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
               <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
                   မေးမြန်းသူ အမည်
                 </label>
                 <div className="relative">
@@ -399,7 +399,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                     value={isAnonymous ? 'အမည်မဖော်လိုသူ' : formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="ဥပမာ - ကိုမုဟမ္မဒ်"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:bg-white disabled:bg-slate-100 disabled:text-slate-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-500 dark:disabled:text-slate-400"
                   />
                   <div className="mt-1.5 flex items-center gap-1.5">
                     <input
@@ -409,7 +409,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                       onChange={(e) => setIsAnonymous(e.target.checked)}
                       className="w-3.5 h-3.5 rounded accent-emerald-600 cursor-pointer"
                     />
-                    <label htmlFor="anonCheck" className="text-xs text-slate-700 cursor-pointer">
+                    <label htmlFor="anonCheck" className="text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
                       အမည်မဖော်လိုပါ (Anonymous)
                     </label>
                   </div>
@@ -417,7 +417,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
                   အဖြေပြန်လည်ပို့ပေးရန် ဖုန်း/WhatsApp
                 </label>
                 <input
@@ -425,9 +425,9 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                   value={formContact}
                   onChange={(e) => setFormContact(e.target.value)}
                   placeholder="09-xxxxxxxxx သို့မဟုတ် WhatsApp"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:bg-white"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900"
                 />
-                <div className="mt-1.5 flex items-center gap-3 text-xs text-slate-700">
+                <div className="mt-1.5 flex items-center gap-3 text-xs text-slate-700 dark:text-slate-300">
                   <label className="flex items-center gap-1 cursor-pointer">
                     <input
                       type="radio"
@@ -462,7 +462,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
                   မြို့နယ် / ဒေသ
                 </label>
                 <input
@@ -470,15 +470,15 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                   value={formCity}
                   onChange={(e) => setFormCity(e.target.value)}
                   placeholder="ဥပမာ - ရန်ကုန်မြို့၊ မန္တလေးမြို့"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:bg-white"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900"
                 />
               </div>
             </div>
 
             {/* Buttons */}
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
-              <div className="flex items-center gap-2 text-xs text-slate-500">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>အဟ်လေစွန္နသ်ဝလ်ဂျမာအသ် ဟနဖီလမ်းစဉ်အတိုင်း စိစစ်ဖြေကြားပါသည်</span>
               </div>
 
@@ -488,7 +488,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                     type="button"
                     onClick={handleSendViaWhatsApp}
                     disabled={!formQuestion.trim()}
-                    className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all disabled:opacity-50"
+                    className="px-4 py-2.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all disabled:opacity-50"
                     title="မုဖ်သီထံ WhatsApp ဖြင့် တိုက်ရိုက်မေးမည်"
                   >
                     <MessageCircle className="w-4 h-4 text-emerald-400" />
@@ -510,24 +510,24 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
         </div>
       </section>
       ) : (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-center text-xs sm:text-sm text-amber-900">
+        <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl p-5 text-center text-xs sm:text-sm text-amber-900 dark:text-amber-200">
           လက်ရှိတွင် ဖသ်ဝါမေးခွန်းအသစ် တင်သွင်းခြင်းကို Admin မှ ယာယီပိတ်ထားပါသည်။ ဖြေကြားထားပြီးသော ဖသ်ဝါများကို ဆက်လက်ဖတ်ရှုနိုင်ပါသည်။
         </div>
       )}
 
       {/* 3. ANSWERED FATWAS DISPLAY */}
       <section className="space-y-6">
-        <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
                 ဖြေထားပြီးသော ဓမ္မသတ် ဖသ်ဝါများ
               </h2>
-              <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                 · {filteredFatwas.length} ခု
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
               နမားဇ်၊ ရိုဇာ၊ ဟဂ်ျ၊ ဇကားသ်၊ စီးပွားရောင်းဝယ်ရေးနှင့် အအ်မာလ် ကဏ္ဍအကန့်များအလိုက် ရှာဖွေဖတ်ရှုနိုင်ပါသည်
             </p>
           </div>
@@ -541,7 +541,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
                 viewMode === 'shelves' && selectedCategory === 'all'
                   ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
               }`}
             >
               အကန့်အလိုက် ကြည့်မည် (Shelves)
@@ -570,12 +570,12 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ဖသ်ဝါမေးခွန်းများ၊ ဓမ္မသတ်အဖြေများ၊ ကျမ်းကိုးများ (ဥပမာ - ကဆရ်၊ ရိုဇာပျက်၊ အတိုး၊ ဇကားသ်၊ ဟိန္ဒီယာ)..."
-              className="w-full pl-11 pr-24 py-3.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 shadow-sm"
+              className="w-full pl-11 pr-24 py-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 shadow-sm"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
               >
                 ရှင်းလင်းမည်
               </button>
@@ -591,7 +591,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
                 selectedCategory === 'all'
                   ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
               ကဏ္ဍအားလုံး ({fatwas.length})
@@ -611,11 +611,11 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                     className={`px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 border flex items-center gap-1.5 transition-all ${
                       isSelected
                         ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <span>{config.nameMy.replace(' ဆိုင်ရာ ဓမ္မသတ်များ', '')}</span>
-                    <span className={`text-xs tabular-nums ${isSelected ? 'text-emerald-100' : 'text-slate-500'}`}>
+                    <span className={`text-xs tabular-nums ${isSelected ? 'text-emerald-100' : 'text-slate-500 dark:text-slate-400'}`}>
                       ({count})
                     </span>
                   </button>
@@ -627,12 +627,12 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
 
         {/* 4. FATWAS RENDERING */}
         {filteredFatwas.length === 0 ? (
-          <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-500 space-y-3">
-            <BookOpen className="w-12 h-12 mx-auto text-slate-300" />
-            <h3 className="text-base font-bold text-slate-900">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-12 text-center border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 space-y-3">
+            <BookOpen className="w-12 h-12 mx-auto text-slate-300 dark:text-slate-600" />
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
               ကိုက်ညီသော ဖသ်ဝါ ဓမ္မသတ် မတွေ့ရှိပါ
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               အကယ်၍ သင်သိလိုသော အကြောင်းအရာအတွက် ဓမ္မသတ်အဖြေ မရှိသေးပါက အထက်ပါမေးခွန်းမေးမြန်းလွှာတွင် မေးမြန်းနိုင်ပါသည်။
             </p>
             <button
@@ -655,23 +655,23 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                 return (
                   <div
                     key={catKey}
-                    className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm relative overflow-hidden space-y-5"
+                    className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-5"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                       <div className="flex items-center gap-3.5">
-                        <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                        <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
                           {getCategoryIcon(config.iconName)}
                         </div>
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
                               {config.nameMy}
                             </h3>
-                            <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+                            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                               · {catFatwas.length} ခု
                             </span>
                           </div>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-slate-500 dark:text-slate-400">
                             {config.description}
                           </p>
                         </div>
@@ -683,7 +683,7 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                             setSelectedCategory(catKey);
                             setViewMode('single_category');
                           }}
-                          className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl border border-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors"
+                          className="px-3.5 py-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors"
                         >
                           <span>ဤအကန့်သီးသန့်ကြည့်မည်</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -736,15 +736,15 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
 
       {/* 5. RECENTLY ASKED QUESTIONS LOG */}
       {submittedList.length > 0 && (
-        <section className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <section className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2.5">
-              <Clock className="w-5 h-5 text-emerald-600" />
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              <Clock className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
                 မကြာသေးမီက မေးမြန်းထားသော ဖသ်ဝါမေးခွန်းများ
               </h3>
             </div>
-            <span className="text-xs text-slate-500 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               တင်သွင်းထားပြီး: {submittedList.length} ခု
             </span>
           </div>
@@ -759,36 +759,36 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                   key={item.id}
                   className={`p-4 rounded-2xl border transition-all text-xs ${
                     isAnswered
-                      ? 'bg-emerald-50/50 border-emerald-200'
-                      : 'bg-slate-50 border-slate-200'
+                      ? 'bg-emerald-50/50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/80'
+                      : 'bg-slate-50 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-semibold text-emerald-700">
+                        <span className="font-semibold text-emerald-700 dark:text-emerald-400">
                           {FATWA_CATEGORIES_CONFIG[item.category]?.nameMy || item.category}
                         </span>
-                        <span className="text-slate-300">·</span>
-                        <span className="text-slate-500 tabular-nums">
+                        <span className="text-slate-300 dark:text-slate-700">·</span>
+                        <span className="text-slate-500 dark:text-slate-400 tabular-nums">
                           ရက်စွဲ: {item.submittedAt}
                         </span>
-                        <span className="text-slate-300">·</span>
+                        <span className="text-slate-300 dark:text-slate-700">·</span>
                         {isAnswered ? (
-                          <span className="text-emerald-700 font-bold inline-flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-700 dark:text-emerald-400 font-bold inline-flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                             <span>မုဖ်သီ ဖြေကြားပြီး</span>
                           </span>
                         ) : (
-                          <span className="text-amber-700 font-semibold">
+                          <span className="text-amber-700 dark:text-amber-400 font-semibold">
                             မုဖ်သီထံ စိစစ်ဆဲ
                           </span>
                         )}
                       </div>
-                      <p className="text-sm font-semibold text-slate-900 leading-relaxed">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
                         {item.question}
                       </p>
-                      <div className="text-xs text-slate-600">
+                      <div className="text-xs text-slate-600 dark:text-slate-400">
                         မေးမြန်းသူ: {item.inquirerName} {item.city ? `(${item.city})` : ''}
                       </div>
                     </div>
@@ -811,9 +811,9 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3 py-2 bg-white text-emerald-800 hover:bg-emerald-50 rounded-xl font-semibold border border-emerald-200 flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-2 bg-white dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-slate-700 rounded-xl font-semibold border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5 transition-colors"
                         >
-                          <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+                          <MessageCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                           <span>မေးမြန်းမည်</span>
                         </a>
                       )}
@@ -821,22 +821,22 @@ export const FatwaSection: React.FC<FatwaSectionProps> = ({
                   </div>
 
                   {isExpanded && item.answerText && (
-                    <div className="mt-3.5 pt-3.5 border-t border-emerald-200 bg-white rounded-xl p-4 space-y-2 text-xs sm:text-sm">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                        <span className="font-bold text-emerald-800 flex items-center gap-1.5 text-xs sm:text-sm">
-                          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                    <div className="mt-3.5 pt-3.5 border-t border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+                      <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                        <span className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 text-xs sm:text-sm">
+                          <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                           <span>ဒါရုလ်အိဖ်တာအ် တရားဝင် ဓမ္မသတ် အဖြေတော်</span>
                         </span>
                         {item.answeredAt && (
-                          <span className="text-xs text-slate-500 tabular-nums">
+                          <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                             ရက်စွဲ: {item.answeredAt}
                           </span>
                         )}
                       </div>
-                      <p className="whitespace-pre-line leading-relaxed font-burmese text-slate-800">
+                      <p className="whitespace-pre-line leading-relaxed font-burmese text-slate-800 dark:text-slate-200">
                         {item.answerText}
                       </p>
-                      <div className="pt-2 text-xs text-slate-600 space-y-1 border-t border-slate-100 font-medium">
+                      <div className="pt-2 text-xs text-slate-600 dark:text-slate-400 space-y-1 border-t border-slate-100 dark:border-slate-800 font-medium">
                         <div><strong>ကျမ်းကိုး:</strong> {item.kitabReference || 'ဟနဖီ ဖိကဟ်ကျမ်းဂန်များ'}</div>
                         <div><strong>ဖြေကြားသူ:</strong> {item.scholarName || 'ဒါရုလ်အိဖ်တာအ် ဓမ္မသတ်အဖွဲ့'}</div>
                       </div>
@@ -883,51 +883,51 @@ const FatwaCard: React.FC<FatwaCardProps> = ({
   showTelegram,
 }) => {
   return (
-    <div className="bg-slate-50/50 rounded-2xl p-5 border border-slate-200 hover:border-emerald-400/70 hover:bg-white shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+    <div className="bg-slate-50/50 dark:bg-slate-950/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 hover:border-emerald-400/70 dark:hover:border-emerald-500/60 hover:bg-white dark:hover:bg-slate-900 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
       <div>
-        <div className="flex items-center justify-between text-xs text-slate-600 pb-2.5 mb-3 border-b border-slate-100">
+        <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 pb-2.5 mb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-slate-800 tabular-nums">
+            <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 tabular-nums">
               {fatwa.fatwaNumber}
             </span>
-            <span className="text-slate-300">·</span>
-            <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+            <span className="text-slate-300 dark:text-slate-700">·</span>
+            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>စိစစ်ပြီး</span>
             </span>
           </div>
 
-          <span className="text-xs text-slate-500 tabular-nums">
+          <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
             {fatwa.answeredDate}
           </span>
         </div>
 
         <h4
           onClick={onOpenModal}
-          className="text-base font-bold text-slate-900 hover:text-emerald-700 transition-colors cursor-pointer leading-[1.6] mb-2"
+          className="text-base font-bold text-slate-900 dark:text-slate-100 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors cursor-pointer leading-[1.6] mb-2"
         >
           {fatwa.question}
         </h4>
 
-        <p className="text-sm text-slate-700 leading-relaxed line-clamp-3">
+        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed line-clamp-3">
           {fatwa.answerSummary}
         </p>
 
         {isExpanded && (
-          <div className="mt-4 pt-3 border-t border-slate-100 space-y-3">
-            <div className="p-3.5 bg-white rounded-xl text-sm text-slate-800 leading-relaxed whitespace-pre-line border border-slate-200">
+          <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-xl text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line border border-slate-200 dark:border-slate-800">
               {fatwa.answerDetail}
             </div>
 
-            <div className="text-xs text-slate-700 bg-slate-100 p-3 rounded-lg border border-slate-200">
-              <span className="font-bold text-slate-900">ကျမ်းကိုး: </span>
+            <div className="text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+              <span className="font-bold text-slate-900 dark:text-slate-100">ကျမ်းကိုး: </span>
               <span>{fatwa.kitabReference}</span>
             </div>
           </div>
         )}
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={onOpenModal}
@@ -939,7 +939,7 @@ const FatwaCard: React.FC<FatwaCardProps> = ({
 
           <button
             onClick={onToggleExpand}
-            className="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 rounded-lg border border-slate-200 font-semibold flex items-center gap-1 transition-colors"
+            className="px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold flex items-center gap-1 transition-colors"
           >
             {isExpanded ? (
               <>
@@ -958,10 +958,10 @@ const FatwaCard: React.FC<FatwaCardProps> = ({
         <div className="flex items-center gap-1">
           <button
             onClick={onCopy}
-            className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+            className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
             title="အဖြေ ကူးယူမည်"
           >
-            {isCopied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+            {isCopied ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
           </button>
 
           {showTelegram && (
@@ -969,7 +969,7 @@ const FatwaCard: React.FC<FatwaCardProps> = ({
               href={telegramDbUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 text-sky-600 hover:bg-sky-50 rounded-lg transition-colors"
+              className="p-1.5 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/60 rounded-lg transition-colors"
               title="Telegram Database တွင် ကြည့်မည်"
             >
               <Send className="w-4 h-4 fill-current" />

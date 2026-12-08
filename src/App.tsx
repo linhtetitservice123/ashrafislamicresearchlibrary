@@ -205,6 +205,25 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<PaperCategory | 'all'>('all');
   const [sortBy, setSortBy] = useState<'recent' | 'popular' | 'downloads' | 'pages'>('recent');
   const [viewMode, setViewMode] = useState<'categories' | 'grid'>('categories');
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('ira_theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      document.documentElement.classList.toggle('dark', isDarkMode);
+      localStorage.setItem('ira_theme', isDarkMode ? 'dark' : 'light');
+    } catch (e) {
+      console.error(e);
+    }
+  }, [isDarkMode]);
 
   // Modals (store readerPaperId so reader reflects real-time edits immediately)
   const [readerPaperId, setReaderPaperId] = useState<string | null>(null);
@@ -827,7 +846,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 bg-slate-900 text-slate-50 border border-sky-500/60 px-4 py-3 rounded-xl shadow-2xl flex items-center justify-between gap-2.5 text-xs sm:text-sm font-burmese">
@@ -860,6 +879,8 @@ export default function App() {
         onLogin={handleGoogleLogin}
         onLogout={handleLogout}
         siteConfig={siteConfig}
+        isDarkMode={isDarkMode}
+        onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
       />
 
       {/* Live Global Announcement Banner (Real-Time Synced by Admin) */}
@@ -890,17 +911,17 @@ export default function App() {
       {/* Maintenance Screen for Public Visitors */}
       {siteConfig.maintenanceMode && !isAdmin ? (
         <main className="flex-1 flex items-center justify-center px-4 py-16 font-burmese">
-          <div className="max-w-lg w-full bg-white rounded-3xl border border-slate-200 shadow-xl p-8 sm:p-10 text-center space-y-5">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-[#0B1917] text-emerald-400 flex items-center justify-center shadow-lg">
+          <div className="max-w-lg w-full bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl p-8 sm:p-10 text-center space-y-5">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-[#0B1917] text-emerald-400 flex items-center justify-center shadow-lg border border-emerald-900/50">
               <Wrench className="w-8 h-8" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
               {siteConfig.siteNameMy}
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {siteConfig.maintenanceMessage}
             </p>
-            <div className="text-xs text-slate-400 pt-3 border-t border-slate-100">
+            <div className="text-xs text-slate-400 dark:text-slate-500 pt-3 border-t border-slate-100 dark:border-slate-800">
               {siteConfig.siteNameEn}
             </div>
           </div>
@@ -929,21 +950,21 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 font-burmese">
             {/* Header info bar for Bookmarks tab */}
             {currentTab === 'bookmarks' && (
-              <div className="mb-6 p-4 sm:p-5 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-3 text-emerald-700 min-w-0">
-                  <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-200 shrink-0">
-                    <Bookmark className="w-5 h-5 fill-emerald-600 text-emerald-600" />
+              <div className="mb-6 p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3 text-emerald-700 dark:text-emerald-400 min-w-0">
+                  <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                    <Bookmark className="w-5 h-5 fill-emerald-600 dark:fill-emerald-400 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900 truncate tabular-nums">
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 truncate tabular-nums">
                       သင်သိမ်းဆည်းထားသော စာအုပ်စာတမ်းများ ({bookmarks.length})
                     </h2>
-                    <p className="text-xs text-slate-500">Saved Research Treatises</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Saved Research Treatises</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setCurrentTab('papers')}
-                  className="self-start sm:self-auto px-4 py-2 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl border border-slate-200 shrink-0 transition-colors"
+                  className="self-start sm:self-auto px-4 py-2 text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl border border-slate-200 dark:border-slate-700 shrink-0 transition-colors"
                 >
                   စာတမ်းအားလုံးသို့ ပြန်သွားမည်
                 </button>
@@ -959,7 +980,7 @@ export default function App() {
                   className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border ${
                     selectedCategory === 'all'
                       ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   ကဏ္ဍအားလုံး (All)
@@ -975,13 +996,13 @@ export default function App() {
                       className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border flex items-center gap-1.5 ${
                         isSelected
                           ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
                       <span>{config.nameMy}</span>
                       <span
                         className={`text-xs tabular-nums ${
-                          isSelected ? 'text-emerald-100' : 'text-slate-500'
+                          isSelected ? 'text-emerald-100' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         ({count})
@@ -992,18 +1013,18 @@ export default function App() {
               </div>
 
               {/* View Mode Toggle & Secondary Controls Bar */}
-              <div className="bg-white rounded-2xl p-3 border border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs sm:text-sm shadow-sm">
-                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-3 border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs sm:text-sm shadow-sm">
+                <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start">
                   <button
                     onClick={() => setViewMode('categories')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       viewMode === 'categories'
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                     }`}
                     title="စာအုပ်များကို ကဏ္ဍအလိုက် သပ်သပ်စီခွဲ၍ စာအုပ်စင်များအဖြစ် ကြည့်ရှုရန်"
                   >
-                    <FolderKanban className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <FolderKanban className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>ကဏ္ဍအလိုက် စာအုပ်စင်များ</span>
                   </button>
 
@@ -1011,22 +1032,22 @@ export default function App() {
                     onClick={() => setViewMode('grid')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       viewMode === 'grid'
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                     }`}
                     title="စာအုပ်အားလုံးကို ဇယားကွက်ပြားဖြင့် ကြည့်ရှုရန်"
                   >
-                    <LayoutGrid className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <LayoutGrid className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>ဇယားကွက်ဖြင့် (Grid)</span>
                   </button>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3">
-                  <div className="flex items-center gap-2 text-slate-600">
-                    <Layers className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                    <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>
                       တွေ့ရှိသော စာအုပ်စာတမ်း:{' '}
-                      <strong className="text-slate-900 font-semibold text-base tabular-nums">{filteredPapers.length}</strong> အုပ်
+                      <strong className="text-slate-900 dark:text-slate-100 font-semibold text-base tabular-nums">{filteredPapers.length}</strong> အုပ်
                     </span>
                     {(selectedCategory !== 'all' || searchQuery) && (
                       <button
@@ -1034,7 +1055,7 @@ export default function App() {
                           setSelectedCategory('all');
                           setSearchQuery('');
                         }}
-                        className="ml-1 px-2.5 py-1 bg-slate-100 text-emerald-700 hover:bg-slate-200 border border-slate-200 rounded-lg font-semibold text-xs"
+                        className="ml-1 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg font-semibold text-xs"
                       >
                         ရှင်းမည်
                       </button>
@@ -1043,13 +1064,13 @@ export default function App() {
 
                   {/* Sort Option */}
                   <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <span className="text-xs text-slate-500 flex items-center gap-1 shrink-0">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 shrink-0">
                       <ArrowUpDown className="w-3.5 h-3.5" /> စီစဉ်ရန်:
                     </span>
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as any)}
-                      className="flex-1 sm:flex-initial bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600 font-medium"
+                      className="flex-1 sm:flex-initial bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 font-medium"
                     >
                       <option value="recent">နောက်ဆုံးတင်ထားသော စာတမ်းများ</option>
                       <option value="popular">ဖတ်ရှုသူ အများဆုံး (Most Read)</option>
@@ -1063,16 +1084,16 @@ export default function App() {
 
             {/* Papers Display Area */}
             {filteredPapers.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-14 text-center text-slate-500 shadow-sm max-w-2xl mx-auto my-6">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+              <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-14 text-center text-slate-500 dark:text-slate-400 shadow-sm max-w-2xl mx-auto my-6">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-400">
                   <BookOpen className="w-8 h-8" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
                   {papers.length === 0
                     ? 'အစ္စလာမ့် သုတေသန စာကြည့်တိုက်သို့ ကြိုဆိုပါသည်'
                     : 'ရှာဖွေမှုနှင့် ကိုက်ညီသော စာအုပ် မရှိပါ'}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-2 mb-6 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 mb-6 leading-relaxed">
                   {papers.length === 0
                     ? 'ကျမ်းစာစာတမ်းသစ်များအား မကြာမီ စနစ်တကျ တင်ပေးပါမည်။ သာသနာရေးရာ ဖသ်ဝါဓမ္မသတ်များကို ဖသ်ဝါကဏ္ဍတွင် မေးမြန်းစုံစမ်းနိုင်ပါသည်။'
                     : 'သင်ရှာဖွေလိုသော အချက်အလက်နှင့် ကိုက်ညီသော စာအုပ်မရှိသေးပါ။'}
@@ -1084,7 +1105,7 @@ export default function App() {
                         setSelectedCategory('all');
                         setSearchQuery('');
                       }}
-                      className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 rounded-xl text-xs font-semibold"
+                      className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold"
                     >
                       ရှာဖွေမှု ပြန်လည်ရှင်းလင်းမည်
                     </button>
@@ -1108,24 +1129,24 @@ export default function App() {
                   return (
                     <section
                       key={catKey}
-                      className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm relative overflow-hidden"
+                      className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden"
                     >
                       {/* Category Header Shelf Bar */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100 dark:border-slate-800">
                         <div className="flex items-center gap-3.5">
-                          <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
+                          <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center shrink-0">
                             {getCategoryIcon(config.iconName)}
                           </div>
                           <div>
                             <div className="flex items-center gap-2.5 flex-wrap">
-                              <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
                                 {config.nameMy}
                               </h3>
-                              <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+                              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                                 · {catPapers.length} အုပ်
                               </span>
                             </div>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
                               {config.nameEn}
                             </p>
                           </div>
@@ -1135,7 +1156,7 @@ export default function App() {
                         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
                           <button
                             onClick={() => setSelectedCategory(catKey as PaperCategory)}
-                            className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl border border-slate-200 text-xs font-semibold flex items-center gap-1 transition-colors"
+                            className="px-3.5 py-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors"
                             title="ဤကဏ္ဍတစ်ခုတည်းကို သီးသန့်ရွေးချယ်ကြည့်ရန်"
                           >
                             <span>ဤကဏ္ဍသီးသန့်ကြည့်မည်</span>
@@ -1305,6 +1326,7 @@ export default function App() {
             : undefined
         }
         telegramDbUrl={telegramDbUrl}
+        isDarkMode={isDarkMode}
       />
 
       {isAdmin && (

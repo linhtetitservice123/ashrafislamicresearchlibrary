@@ -28,7 +28,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   siteConfig,
 }) => {
   return (
-    <section className="relative bg-gradient-to-b from-[#0B1917] via-[#102622] to-slate-50 pt-10 sm:pt-14 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+    <section className="relative bg-gradient-to-b from-[#0B1917] via-[#102622] to-slate-50 dark:from-[#040B0A] dark:via-[#081714] dark:to-slate-950 pt-10 sm:pt-14 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b border-slate-200 dark:border-slate-800">
       <div className="max-w-4xl mx-auto text-center relative z-10">
         {/* Hero Title */}
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4 break-words">
@@ -46,8 +46,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Search Bar */}
         <div className="max-w-2xl mx-auto mb-6">
-          <div className="relative flex items-center bg-white rounded-2xl shadow-lg border border-slate-200 focus-within:border-emerald-600 focus-within:ring-4 focus-within:ring-emerald-500/15 transition-all p-1.5">
-            <div className="pl-3.5 pr-2 text-emerald-600 shrink-0">
+          <div className="relative flex items-center bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 focus-within:border-emerald-600 dark:focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/15 transition-all p-1.5">
+            <div className="pl-3.5 pr-2 text-emerald-600 dark:text-emerald-400 shrink-0">
               <Search className="w-5 h-5" />
             </div>
             <input
@@ -55,19 +55,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={siteConfig.searchPlaceholder || 'စာတမ်းခေါင်းစဉ်၊ ရေးသားသူပညာရှင်၊ သော့ချက်စကားလုံးဖြင့် ရှာဖွေပါ...'}
-              className="w-full min-w-0 bg-transparent text-slate-900 placeholder-slate-500 text-sm sm:text-base py-2.5 pr-2 focus:outline-none font-burmese"
+              className="w-full min-w-0 bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 text-sm sm:text-base py-2.5 pr-2 focus:outline-none font-burmese"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="p-1.5 mr-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 shrink-0"
+                className="p-1.5 mr-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
             <div className="hidden sm:block pr-1 shrink-0">
-              <span className="px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 whitespace-nowrap">
+              <span className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 whitespace-nowrap">
                 အမြန်ရှာ
               </span>
             </div>
@@ -89,33 +89,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Quick Academy Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
-          <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-left flex flex-col justify-between">
-            <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold mb-1.5 font-burmese">
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-left flex flex-col justify-between">
+            <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-1.5 font-burmese">
               <BookOpen className="w-4 h-4 shrink-0" />
               <span className="truncate">စုစုပေါင်းစာတမ်း</span>
             </div>
-            <div className="text-xl sm:text-2xl font-bold font-cinzel text-slate-900 tabular-nums">
-              {totalPapers} <span className="text-xs text-slate-600 font-normal font-sans">Papers</span>
+            <div className="text-xl sm:text-2xl font-bold font-cinzel text-slate-900 dark:text-slate-100 tabular-nums">
+              {totalPapers} <span className="text-xs text-slate-600 dark:text-slate-400 font-normal font-sans">Papers</span>
             </div>
           </div>
 
-          <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-left flex flex-col justify-between">
-            <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold mb-1.5 font-burmese">
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-left flex flex-col justify-between">
+            <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-1.5 font-burmese">
               <Award className="w-4 h-4 shrink-0" />
               <span className="truncate">စိစစ်အတည်ပြုပြီး</span>
             </div>
-            <div className="text-xl sm:text-2xl font-bold font-cinzel text-slate-900 tabular-nums">
-              100% <span className="text-xs text-slate-600 font-normal font-sans">Verified</span>
+            <div className="text-xl sm:text-2xl font-bold font-cinzel text-slate-900 dark:text-slate-100 tabular-nums">
+              100% <span className="text-xs text-slate-600 dark:text-slate-400 font-normal font-sans">Verified</span>
             </div>
           </div>
 
-          <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-left flex flex-col justify-between">
-            <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold mb-1.5 font-burmese">
+          <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-left flex flex-col justify-between">
+            <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-1.5 font-burmese">
               <Layers className="w-4 h-4 shrink-0" />
               <span className="truncate">သုတေသန ကဏ္ဍ</span>
             </div>
-            <div className="text-lg sm:text-xl font-bold font-burmese text-slate-900">
-              ၇ ကဏ္ဍ <span className="text-xs text-slate-600 font-normal font-sans">Categories</span>
+            <div className="text-lg sm:text-xl font-bold font-burmese text-slate-900 dark:text-slate-100">
+              ၇ ကဏ္ဍ <span className="text-xs text-slate-600 dark:text-slate-400 font-normal font-sans">Categories</span>
             </div>
           </div>
 
@@ -123,23 +123,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={openAdminModal}
-              className="bg-white hover:bg-emerald-50/40 rounded-xl p-4 border border-slate-200 hover:border-emerald-400 shadow-sm text-left flex flex-col justify-between transition-colors"
+              className="bg-white dark:bg-slate-900 hover:bg-emerald-50/40 dark:hover:bg-slate-800/80 rounded-xl p-4 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm text-left flex flex-col justify-between transition-colors"
             >
-              <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold mb-1.5 font-burmese">
-                <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-1.5 font-burmese">
+                <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span className="truncate">အကူအညီ / ဆွေးနွေး</span>
               </div>
-              <div className="text-sm font-bold text-slate-900 font-burmese truncate">
+              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 font-burmese truncate">
                 WhatsApp တိုက်ရိုက် →
               </div>
             </button>
           ) : (
-            <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-left flex flex-col justify-between">
-              <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold mb-1.5 font-burmese">
+            <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-left flex flex-col justify-between">
+              <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-1.5 font-burmese">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
                 <span className="truncate">တရားဝင် မော်ကွန်း</span>
               </div>
-              <div className="text-sm font-bold text-slate-900 font-burmese truncate">
+              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 font-burmese truncate">
                 {siteConfig.siteNameMy}
               </div>
             </div>

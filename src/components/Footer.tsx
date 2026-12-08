@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
   const primaryContact = teamMembers.length > 0 ? teamMembers[0] : null;
 
   return (
-    <footer className="bg-[#07110F] border-t border-emerald-950/70 text-slate-300 font-burmese">
+    <footer className="bg-[#07110F] border-t border-emerald-950/70 dark:border-emerald-900/50 text-slate-300 font-burmese">
       {/* Main Footer Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
